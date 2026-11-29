@@ -5,7 +5,8 @@ import sys, os, subprocess, numpy as np, cv2, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]; WORK = sys.argv[2] if len(sys.argv) > 2 else "/tmp/reel_work"
 os.makedirs(WORK, exist_ok=True)
-CHROME = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
+import glob
+CHROME = os.environ.get("CHROME") or next(iter(sorted(glob.glob("/opt/pw-browsers/chromium-*/chrome-linux*/chrome"))[::-1]), "/opt/pw-browsers/chromium-1194/chrome-linux/chrome")
 W, H, FPS, XF = 1080, 1920, 30, 0.35
 P = lambda *a: os.path.join(ROOT, *a)
 S100 = P("brochures", "suite-100-staged"); S101 = P("brochures", "suite-101-staged")
@@ -57,11 +58,22 @@ if os.environ.get("REEL") == "new":   # both suites, fresh cut with the new walk
  ("img", f"{S100}/suite-100-staged-roundtable-original.jpg", 2.6, "Free parking.<br>Near<br><em><span style=\"white-space:nowrap\">I-75 &amp; M-59</span></em>", "NEAR HENRY FORD ROCHESTER HOSPITAL", True, -1),
  ("end", None, 3.6, "", "", False, 0),
 ]
+if os.environ.get("REEL") == "leased":   # "Just leased" reel: Suite 101 leased, Suite 100 still available
+    SCENES = [
+ ("img", f"{S101}/suite-101-staged-boucle-original.jpg", 3.0, "Suite <em>101</em><br>is leased<span class=\"stampL\">Leased</span>", "2490 WALTON BLVD · ROCHESTER HILLS", True, 1),
+ ("img", f"{S101}/suite-101-staged-conference-original.jpg", 2.6, "Leased in<br><em>Rochester Hills</em>", "SUITE 101 · 956 SQ FT", True, -1),
+ ("img", f"{S100}/suite-100-staged-workspace-original.jpg", 3.0, "Suite <em>100</em><br>is still available", "725 SQ FT · LOWER LEVEL", True, 1),
+ ("img", f"{S100}/suite-100-staged-longtable-original.jpg", 2.4, "Room for the<br><em>whole team</em>", "SUITE 100 · OPEN LAYOUT", True, -1),
+ ("img", f"{S100}/suite-100-staged-gray-original.jpg", 2.4, "Flexible<br><em>layout options</em>", "SUITE 100", True, 1),
+ ("img", f"{S100}/suite-100-staged-roundtable-original.jpg", 2.6, "Free parking.<br>Near<br><em><span style=\"white-space:nowrap\">I-75 &amp; M-59</span></em>", "NEAR HENRY FORD ROCHESTER HOSPITAL", True, -1),
+ ("end", None, 3.6, "", "", False, 0),
+]
 FONTS = f"""@font-face{{font-family:CG;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-normal.woff2')})}}
 @font-face{{font-family:CGI;font-style:italic;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-italic.woff2')})}}
 @font-face{{font-family:Jost;font-weight:100 900;src:url(file://{P('site/assets/fonts/jost-normal.woff2')})}}"""
 BASE = FONTS + """html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
-.t{position:absolute;left:0;right:0;text-align:center;color:#fff}"""
+.t{position:absolute;left:0;right:0;text-align:center;color:#fff}
+.stampL{position:absolute;left:50%;top:600px;transform:translateX(-50%) rotate(-8deg);background:rgba(138,63,49,.94);color:#fff;border:8px double #fff;font:600 150px/1 CG,serif;letter-spacing:.16em;text-transform:uppercase;padding:14px 56px 14px 70px;text-shadow:none;white-space:nowrap}"""
 def overlay(i, big, small, staged):
     hh = f"""<style>{BASE}
 .g1{{position:absolute;left:0;right:0;top:0;height:1080px;background:linear-gradient(rgba(0,0,0,.78) 0%,rgba(0,0,0,.66) 55%,rgba(0,0,0,0) 100%)}}
@@ -76,7 +88,11 @@ def overlay(i, big, small, staged):
 <img class="logo" src="file://{P('site/assets/logo-cr-gold.png')}">
 <div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+STG+'</div>' if staged else ''}"""
     return hh
-DETAIL = "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
+DETAIL = "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
+LV = os.environ.get("REEL") == "leased"
+TAG = "Available Now" if LV else "Now Leasing"
+HEAD = "Suite 100<br><em>725 sq ft</em>" if LV else "Office space at<br><em>2490 Walton Blvd</em>"
+URL = "centralerealty.com/suite-100" if LV else "centralerealty.com/2490"
 def end_html():
     return f"""<style>{BASE}
 body{{background:#0b0b0b}}
@@ -91,10 +107,10 @@ body{{background:#0b0b0b}}
 .c{{top:1560px;font:500 34px/1 Jost,sans-serif;letter-spacing:.2em;color:#fff}}
 </style><img class="logo" src="file://{P('site/assets/logo-cr-gold.png')}">
 <div class="t nm">Centrale</div><div class="t rl">REALTY</div>
-<div class="tag">Now Leasing</div>
-<div class="t h">Office space at<br><em>2490 Walton Blvd</em></div>
+<div class="tag">{TAG}</div>
+<div class="t h">{HEAD}</div>
 <div class="t d">{DETAIL}</div>
-<div class="t u">DM &ldquo;TOUR&rdquo;</div><div class="t c">centralerealty.com/2490 · (248) 656-8830</div>"""
+<div class="t u">DM &ldquo;TOUR&rdquo;</div><div class="t c">{URL} · (248) 656-8830</div>"""
 def render_png(i, htm, transparent=True):
     hp = os.path.join(WORK, f"ov{i}.html"); op = os.path.join(WORK, f"ov{i}.png")
     open(hp, "w").write("<!doctype html><meta charset=utf-8>" + htm)
