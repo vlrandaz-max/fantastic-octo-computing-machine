@@ -1,30 +1,14 @@
-"""Turns brochures/8424-annsbury-brochure.html (the $2,100 print brochure) into the public web version
-tools/annsbury_brochure_web.html (rent shown as "Call for Pricing", all CSS scoped under .bro).
+"""Turns brochures/8424-annsbury-brochure.html (the print brochure) into the web version
+tools/annsbury_brochure_web.html (all CSS scoped under .bro).
 Run: python3 tools/make_web_brochure.py   (then python3 tools/build_site.py)"""
 import re,os
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE)
 src=open(os.path.join(ROOT,'brochures','8424-annsbury-brochure.html'),encoding='utf-8').read()
 css=re.search(r'<style>(.*?)</style>',src,re.S).group(1)
 body=re.search(r'<body>(.*)</body>',src,re.S).group(1)
-CLS="sheet top brand rule pricebox tag sub photos a stats soon body lbl hi move tot foot row agent contact qrbox qr disc hd plans gal note col".split()
+CLS="sheet top brand rule pricebox tag sub photos a stats soon body lbl hi move tot foot row agent contact qrbox qr disc hd plans gal note col mls mlsbtn".split()
 # ---- body: no prices, scoped class names ----
-body=body.replace('<div class="pricebox"><small>Rent</small><strong>$2,100<span style="font-size:.45em;letter-spacing:.06em"> / month</span></strong><em>1-year minimum &middot; No pets</em></div>',
-                  '<div class="pricebox"><small>Rent</small><strong class="cfp">Call for Pricing</strong><em>1-year minimum &middot; No pets</em></div>')
-mv=re.search(r'<div class="move">.*?</div>\n      <div class="lbl">Lease Details</div>',body,re.S).group(0)
-newmv='''<div class="move">
-        <div class="lbl">Move-In Requirements</div>
-        <table>
-          <tr><td>First Month&rsquo;s Rent</td><td>Due at move-in</td></tr>
-          <tr><td>Security Deposit</td><td>1.5 months&rsquo; rent</td></tr>
-          <tr><td>Cleaning Fee</td><td>$350</td></tr>
-        </table>
-        <small>The $350 cleaning fee may be waived if the home is taken as-is. Call for pricing.</small>
-      </div>
-      <div class="lbl">Lease Details</div>'''
-body=body.replace(mv,newmv)
-body=body.replace('<tr><td>Rent</td><td>$2,100 per month</td></tr>','<tr><td>Rent</td><td>Call for pricing</td></tr>')
-body=body.replace('&nbsp;&middot;&nbsp; $2,100 / month','&nbsp;&middot;&nbsp; Call for pricing')
-assert '$2,100' not in body and '$3,150' not in body and '5,600' not in body and '5,250' not in body, 'price left in web brochure'
+# rent, deposit and MLS link are shown on the web brochure too (requested for 8424 at $2,000/mo)
 body=body.replace('<h1>','<div class="b-h1">').replace('</h1>','</div>').replace('<h2>','<div class="b-h2">').replace('</h2>','</div>')
 body=body.replace('../branding-kit/logos/logo-cr-black.png','../../../assets/images/logo-cr-black.png')
 body=body.replace('../site/assets/images/','../../../assets/images/').replace('../site/assets/equal-housing.png','../../../assets/equal-housing.png')
@@ -67,7 +51,6 @@ extra='''
 .bro{--ink:#1a1a1a;--gold:#baa383;--gold-deep:#7d6849;--tint:#f6f1e8;--line:#d9d2c5;--mute:#5b5750;font-family:Jost,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bro *{box-sizing:border-box}
 .bro .b-sheet{box-shadow:0 2px 14px rgba(0,0,0,.22);margin:0 auto 24px}
-.bro .b-pricebox .cfp{font:500 27px/1.2 "Cormorant Garamond",serif;color:var(--gold-deep);margin-top:9px;letter-spacing:.02em}
 .bro .b-actions{text-align:center;margin:0 0 22px}
 .bro .b-sheet p,.bro .b-sheet ul,.bro .b-sheet li,.bro .b-sheet table{max-width:none}
 .bro .b-sheet .b-top{margin:0}
