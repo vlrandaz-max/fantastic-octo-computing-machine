@@ -10,7 +10,7 @@ CLS="sheet top brand rule pricebox tag sub photos a stats soon body lbl hi move 
 # ---- body: no prices, scoped class names ----
 # rent, deposit and MLS link are shown on the web brochure too (requested for 8424 at $2,000/mo)
 body=body.replace('<h1>','<div class="b-h1">').replace('</h1>','</div>').replace('<h2>','<div class="b-h2">').replace('</h2>','</div>')
-body=body.replace('../branding-kit/logos/logo-cr-black.png','../../../assets/images/logo-cr-black.png')
+body=body.replace('../branding-kit/logos/logo-cr-black.png','../../../assets/images/logo-cr-black.png').replace('src="logo-cr-black-hires.png"','src="../../../assets/images/logo-cr-black.png"')
 body=body.replace('../site/assets/images/','../../../assets/images/').replace('../site/assets/equal-housing.png','../../../assets/equal-housing.png')
 body=body.replace('src="qr-annsbury.png"','src="../../../assets/images/qr-annsbury.png"')
 def cls(m):
