@@ -1,8 +1,18 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Suite 101 Office Space For Lease | 2490 Walton Blvd | Centrale Realty</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Suite 101 (Leased) | 2490 Walton Blvd | Centrale Realty</title>
 <style>
-@font-face{font-family:CG;font-weight:300 700;src:url(../site/assets/fonts/cormorant-garamond-normal.woff2)}
-@font-face{font-family:CGI;font-style:italic;font-weight:300 700;src:url(../site/assets/fonts/cormorant-garamond-italic.woff2)}
-@font-face{font-family:Jost;font-weight:100 900;src:url(../site/assets/fonts/jost-normal.woff2)}
+@font-face{font-family:CG;font-weight:300;src:url(fonts/CG-300.ttf) format('truetype')}
+@font-face{font-family:CG;font-weight:400;src:url(fonts/CG-400.ttf) format('truetype')}
+@font-face{font-family:CG;font-weight:500;src:url(fonts/CG-500.ttf) format('truetype')}
+@font-face{font-family:CG;font-weight:600;src:url(fonts/CG-600.ttf) format('truetype')}
+@font-face{font-family:CG;font-weight:700;src:url(fonts/CG-700.ttf) format('truetype')}
+@font-face{font-family:CGI;font-style:italic;font-weight:300;src:url(fonts/CGI-300.ttf) format('truetype')}
+@font-face{font-family:CGI;font-style:italic;font-weight:400;src:url(fonts/CGI-400.ttf) format('truetype')}
+@font-face{font-family:CGI;font-style:italic;font-weight:500;src:url(fonts/CGI-500.ttf) format('truetype')}
+@font-face{font-family:CGI;font-style:italic;font-weight:600;src:url(fonts/CGI-600.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:300;src:url(fonts/Jost-300.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:400;src:url(fonts/Jost-400.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:500;src:url(fonts/Jost-500.ttf) format('truetype')}
+@font-face{font-family:Jost;font-weight:600;src:url(fonts/Jost-600.ttf) format('truetype')}
 :root{--black:#0b0b0b;--ink:#1a1a1a;--gold:#baa383;--gold-deep:#7d6849;--cream:#f6f3ee;--line:#d9d2c5;--mute:#5b5750}
 *{box-sizing:border-box;margin:0;padding:0}
 @page{size:8.5in 11in;margin:0}
@@ -96,6 +106,13 @@ tr:last-child td{border-bottom:0}
 .p2 .contact{font-size:9px;line-height:1.5;display:grid;grid-template-columns:auto auto;column-gap:22px}
 .p2 .qrbox img.qr{width:44px;height:44px}.p2 .disc{padding:5px 40px 6px}
 
+/* Suite 101 leased */
+.sheet{position:relative}
+.leasedstamp{position:absolute;right:.85in;top:2.55in;z-index:20;transform:rotate(-11deg);border:5px solid #8a3f31;color:#8a3f31;background:rgba(255,255,255,.88);font:600 64px/1 CG,serif;letter-spacing:.2em;padding:6px 26px 6px 36px;text-transform:uppercase}
+.expand.leasedbar{background:#8a3f31!important;color:#fff!important;border-bottom:0!important}
+.expand.leasedbar b{color:#fff}
+.pricebox strong.lv{font-size:34px}
+
 /* print-light overrides */
 html,body{background:#fff}
 .sheet,.sheet.p2,.p2 .exh{background:#fff}
@@ -127,11 +144,11 @@ html,body{background:#fff}
 .p2 .hd h2{color:var(--ink)}
 </style>
 </head><body>
-<div class="sheet">
+<div class="sheet"><div class="leasedstamp">Leased</div>
   <div class="top">
-    <div class="brand"><img src="../branding-kit/logos/logo-cr-black.png" alt=""><div class="rule"></div><div><b>Centrale</b><span>REALTY</span></div></div>
-    <div class="pricebox"><small>Lease Rate</small><strong>$1,675<span style="font-size:.45em;letter-spacing:.06em"> / month</span></strong><em>Modified gross &middot; 2-year minimum</em></div>
-    <div class="tag">For Lease &nbsp;&middot;&nbsp; Office / Medical &nbsp;&middot;&nbsp; Lower Level</div>
+    <div class="brand"><img src="logo-cr-black-hires.png" alt=""><div class="rule"></div><div><b>Centrale</b><span>REALTY</span></div></div>
+    <div class="pricebox"><small>Status</small><strong class="lv">Leased</strong><em>No longer available</em></div>
+    <div class="tag">Leased &nbsp;&middot;&nbsp; Office / Medical &nbsp;&middot;&nbsp; Lower Level</div>
     <h1>Suite 101 <em>956 Sq Ft Office Space</em></h1>
     <p class="sub">2490 Walton Boulevard &nbsp;&middot;&nbsp; Rochester Hills, Michigan 48309</p>
   </div>
@@ -147,7 +164,7 @@ html,body{background:#fff}
     <div><b>2 Years</b><span>Minimum Term</span></div>
     <div><b>Free</b><span>On-Site Parking</span></div>
   </div>
-  <div class="expand"><b>Expansion Available</b> &nbsp;&middot;&nbsp; Suite 100 (725 rentable sq ft) next door &nbsp;&middot;&nbsp; <b>1,681 rentable sq ft total</b></div>
+  <div class="expand leasedbar"><b>Leased</b> &nbsp;&middot;&nbsp; Suite 101 is no longer available &nbsp;&middot;&nbsp; See <b>Suite 100</b> (725 rentable sq ft) at centralerealty.com/suite-100</div>
   <div class="body">
     <div class="col">
       <div class="lbl">Overview</div>
@@ -197,7 +214,7 @@ html,body{background:#fff}
 </div>
 <div class="sheet p2">
   <div class="hd">
-    <div class="brand"><img src="../branding-kit/logos/logo-cr-black.png" alt=""><div class="rule"></div><div><b>Centrale</b><span>REALTY</span></div></div>
+    <div class="brand"><img src="logo-cr-black-hires.png" alt=""><div class="rule"></div><div><b>Centrale</b><span>REALTY</span></div></div>
     <h2>Suite 101 <em>Staged 3D Floor Plan</em><small>956 sq ft &middot; Lower level &middot; 2490 Walton Boulevard, Rochester Hills</small></h2>
   </div>
   <div class="exh"><img src="suite-101-3d-floorplan-staged.jpg" alt="Staged 3D floor plan of Suite 101"></div>
