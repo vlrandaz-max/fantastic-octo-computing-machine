@@ -76,5 +76,5 @@ extra='''
  .page-body .wrap{display:block}
 }
 '''
-open(os.path.join(HERE,'annsbury_brochure_web.html'),'w',encoding='utf-8').write('<style>'+scoped+extra+'</style>\n<div class="bro">\n<p class="b-actions noprint"><button type="button" class="btn btn-solid" onclick="window.print()">Print / Save as PDF</button> <a class="btn" href="../">&larr; Back to 8424 Annsbury Drive</a></p>\n'+body+'\n</div>')
+open(os.path.join(HERE,'annsbury_brochure_web.html'),'w',encoding='utf-8').write('<style>'+scoped+extra+'</style>\n<div class="bro">\n<p class="b-actions noprint"><button type="button" class="btn btn-solid" onclick="window.print()">Print / Save as PDF</button> <a class="btn" href="../">&larr; Back to 8424 Annsbury Drive</a> <a class="btn" href="../../../assets/brochures/8424-annsbury-brochure-and-application.pdf" download>Download Brochure &amp; Application (PDF)</a></p>\n'+body+'\n</div>')
 print('wrote',len(scoped),'chars css')
