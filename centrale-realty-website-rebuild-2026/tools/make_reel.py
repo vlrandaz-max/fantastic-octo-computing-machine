@@ -198,9 +198,9 @@ html,body{margin:0;background:transparent;width:1100px;height:520px;overflow:hid
 .s{position:absolute;left:0;right:0;bottom:50px;text-align:center;font:700 30px/1 Jost,sans-serif;letter-spacing:.5em;color:#c4161c}
 </style><svg width="0" height="0"><filter id="rough" x="-5%%" y="-5%%" width="110%%" height="110%%">
 <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7" result="blot"/>
-<feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 4.2 -1.25" result="blotA"/>
+<feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 5.5 -1.2" result="blotA"/>
 <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
-<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -1.7" result="grainA"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 8 -1.1" result="grainA"/>
 <feComposite in="SourceGraphic" in2="blotA" operator="in" result="inked"/>
 <feComposite in="inked" in2="grainA" operator="in" result="grit"/>
 <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="warp"/>
@@ -210,7 +210,7 @@ html,body{margin:0;background:transparent;width:1100px;height:520px;overflow:hid
     subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--window-size=1100,520",
                     "--default-background-color=00000000", f"--screenshot={sp}", "file://" + sh], capture_output=True)
     st_img = cv2.imread(sp, cv2.IMREAD_UNCHANGED)
-    st_img = cv2.resize(st_img, (int(1100 * 0.92), int(520 * 0.92)), interpolation=cv2.INTER_AREA)
+    st_img = cv2.resize(st_img, (int(1100 * 0.95), int(520 * 0.95)), interpolation=cv2.INTER_AREA)
     ST_H, ST_W = st_img.shape[:2]; ST_RGB = st_img[..., :3].astype(np.float32); ST_A = st_img[..., 3].astype(np.float32) / 255.0
     T_STAMP_END = starts[2] + 0.1 if len(starts) > 2 else TOTAL      # fades out as the Suite 100 scene arrives
     CX, CY = W // 2, 1180
@@ -222,12 +222,12 @@ def stamp_fx(out, tt):
     g = min(max(dt / 0.3, 0), 1) * (1 - min(max((tt - (T_STAMP_END - 0.15)) / 0.45, 0), 1))
     if g > 0:
         gray = out.mean(axis=2, keepdims=True)
-        out = (out * (1 - 0.6 * g) + gray * 0.6 * g) * (1 - 0.22 * g)
+        out = (out * (1 - 0.5 * g) + gray * 0.5 * g) * (1 - 0.1 * g)
     # stamp scale / rotation / opacity
     if dt < 0.13:   sc = 2.7 - 1.7 * (dt / 0.13) ** 2; ang = -9 + 5 * (1 - dt / 0.13)
     elif dt < 0.30: sc = 1.0 + 0.07 * np.sin((dt - 0.13) / 0.17 * np.pi); ang = -9
     else:           sc = 1.0; ang = -9
-    op = min(dt / 0.04, 1) * (1 - min(max((tt - (T_STAMP_END - 0.1)) / 0.4, 0), 1)) * 0.93
+    op = min(dt / 0.04, 1) * (1 - min(max((tt - (T_STAMP_END - 0.1)) / 0.4, 0), 1)) * 1.0
     if op > 0:
         M = cv2.getRotationMatrix2D((ST_W / 2, ST_H / 2), ang, sc)
         M[0, 2] += CX - ST_W / 2; M[1, 2] += CY - ST_H / 2
