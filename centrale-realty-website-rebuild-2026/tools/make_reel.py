@@ -68,11 +68,22 @@ if os.environ.get("REEL") == "leased":   # "Just leased" reel: Suite 101 leased,
  ("img", f"{S100}/suite-100-staged-roundtable-original.jpg", 2.6, "Free parking.<br>Near<br><em><span style=\"white-space:nowrap\">I-75 &amp; M-59</span></em>", "NEAR HENRY FORD ROCHESTER HOSPITAL", True, -1),
  ("end", None, 3.6, "", "", False, 0),
 ]
+if os.environ.get("REEL") == "urgent":   # Suite 101 gets a rubber "LEASED" stamp; Suite 100 is the last suite available
+    CHIP = '<span class="urgL">Only 1 suite left</span>'
+    SCENES = [
+ ("img", f"{S101}/suite-101-staged-boucle-original.jpg", 2.8, "Suite <em>101</em>", "956 SQ FT · 2490 WALTON BLVD", True, 1),
+ ("img", f"{S101}/suite-101-staged-conference-original.jpg", 2.0, "Suite 101<br>is <em>leased</em>", "THANK YOU TO EVERYONE WHO TOURED", True, -1),
+ ("img", f"{S100}/suite-100-staged-workspace-original.jpg", 2.6, CHIP + "Suite <em>100</em><br>is still open", "725 SQ FT · LOWER LEVEL", True, 1),
+ ("img", f"{S100}/suite-100-staged-longtable-original.jpg", 2.2, CHIP + "Room for the<br><em>whole team</em>", "SUITE 100 · OPEN LAYOUT", True, -1),
+ ("img", f"{S100}/suite-100-staged-roundtable-original.jpg", 2.4, CHIP + "Free parking.<br>Near<br><em><span style=\"white-space:nowrap\">I-75 &amp; M-59</span></em>", "NEAR HENRY FORD ROCHESTER HOSPITAL", True, 1),
+ ("end", None, 4.0, "", "", False, 0),
+]
 FONTS = f"""@font-face{{font-family:CG;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-normal.woff2')})}}
 @font-face{{font-family:CGI;font-style:italic;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-italic.woff2')})}}
 @font-face{{font-family:Jost;font-weight:100 900;src:url(file://{P('site/assets/fonts/jost-normal.woff2')})}}"""
 BASE = FONTS + """html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
 .t{position:absolute;left:0;right:0;text-align:center;color:#fff}
+.urgL{position:absolute;left:50%;top:-118px;transform:translateX(-50%);background:#c4161c;color:#fff;font:600 32px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;padding:18px 34px 18px 42px;white-space:nowrap;text-shadow:none;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .stampL{position:absolute;left:50%;top:600px;transform:translateX(-50%) rotate(-8deg);background:rgba(138,63,49,.94);color:#fff;border:8px double #fff;font:600 150px/1 CG,serif;letter-spacing:.16em;text-transform:uppercase;padding:14px 56px 14px 70px;text-shadow:none;white-space:nowrap}"""
 def overlay(i, big, small, staged):
     hh = f"""<style>{BASE}
@@ -88,9 +99,10 @@ def overlay(i, big, small, staged):
 <img class="logo" src="file://{P('site/assets/logo-cr-gold.png')}">
 <div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+STG+'</div>' if staged else ''}"""
     return hh
-DETAIL = "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
-LV = os.environ.get("REEL") == "leased"
-TAG = "Available Now" if LV else "Now Leasing"
+DETAIL = "Don&rsquo;t wait · Schedule your tour today" if os.environ.get("REEL") == "urgent" else "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
+URGENT = os.environ.get("REEL") == "urgent"
+LV = os.environ.get("REEL") in ("leased", "urgent")
+TAG = "Last Suite Available" if URGENT else "Available Now" if LV else "Now Leasing"
 HEAD = "Suite 100<br><em>725 sq ft</em>" if LV else "Office space at<br><em>2490 Walton Blvd</em>"
 URL = "centralerealty.com/suite-100" if LV else "centralerealty.com/2490"
 def end_html():
@@ -99,7 +111,7 @@ body{{background:#0b0b0b}}
 .logo{{position:absolute;top:330px;left:50%;transform:translateX(-50%);width:210px}}
 .nm{{top:640px;font:400 70px/1 CG,serif;letter-spacing:.24em;text-transform:uppercase;color:#fff}}
 .rl{{top:732px;font:300 28px/1 Jost,sans-serif;letter-spacing:.62em;color:#baa383}}
-.tag{{position:absolute;top:880px;left:50%;transform:translateX(-50%);background:#baa383;color:#0b0b0b;font:500 34px/1 Jost,sans-serif;letter-spacing:.32em;padding:22px 38px;text-transform:uppercase;white-space:nowrap}}
+.tag{{position:absolute;top:880px;left:50%;transform:translateX(-50%);background:{'#c4161c' if URGENT else '#baa383'};color:{'#fff' if URGENT else '#0b0b0b'};font:500 34px/1 Jost,sans-serif;letter-spacing:.32em;padding:22px 38px;text-transform:uppercase;white-space:nowrap}}
 .h{{top:1010px;font:400 104px/1.04 CG,serif;text-transform:uppercase;letter-spacing:.03em;padding:0 40px}}
 .h em{{font:italic 400 112px/1 CGI,serif;text-transform:none;color:#baa383}}
 .d{{top:1370px;font:400 36px/1.5 Jost,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.88)}}
@@ -170,6 +182,65 @@ def scene_frame(i, tt):
     ta = min(max((tt - starts[i] - 0.2) / 0.3, 0), 1) * min(max((starts[i] + sec - tt - 0.1) / 0.3, 0), 1) if k != "end" else min(max((tt - starts[i]) / 0.5, 0), 1)
     a = ov[..., 3:4] * ta
     return f.astype(np.float32) * (1 - a) + ov[..., :3] * 255.0 * a
+
+# ---- animated rubber stamp (REEL=urgent) ----
+STAMP = os.environ.get("REEL") == "urgent"
+T0 = 1.25                      # seconds: the moment the stamp hits Suite 101
+if STAMP:
+    sh = os.path.join(WORK, "stamp.html")
+    open(sh, "w").write("""<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Jost;font-weight:100 900;src:url(file://%s)}
+html,body{margin:0;background:transparent;width:1100px;height:520px;overflow:hidden}
+.wrap{position:absolute;left:50px;top:40px;width:1000px;height:440px;filter:url(#rough)}
+.o{position:absolute;inset:0;border:16px solid #c4161c;border-radius:26px;box-sizing:border-box}
+.i{position:absolute;inset:34px;border:5px solid #c4161c;border-radius:14px;box-sizing:border-box}
+.t{position:absolute;left:0;right:0;top:50%%;transform:translateY(-52%%);text-align:center;font:800 205px/1 Jost,sans-serif;letter-spacing:.06em;color:#c4161c;text-transform:uppercase}
+.s{position:absolute;left:0;right:0;bottom:50px;text-align:center;font:700 30px/1 Jost,sans-serif;letter-spacing:.5em;color:#c4161c}
+</style><svg width="0" height="0"><filter id="rough" x="-5%%" y="-5%%" width="110%%" height="110%%">
+<feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="7" result="blot"/>
+<feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 4.2 -1.25" result="blotA"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -1.7" result="grainA"/>
+<feComposite in="SourceGraphic" in2="blotA" operator="in" result="inked"/>
+<feComposite in="inked" in2="grainA" operator="in" result="grit"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="warp"/>
+<feDisplacementMap in="grit" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="wrap"><div class="o"></div><div class="i"></div><div class="t">Leased</div><div class="s">SUITE 101</div></div>""" % P("site/assets/fonts/jost-normal.woff2"))
+    sp = os.path.join(WORK, "stamp.png")
+    subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--window-size=1100,520",
+                    "--default-background-color=00000000", f"--screenshot={sp}", "file://" + sh], capture_output=True)
+    st_img = cv2.imread(sp, cv2.IMREAD_UNCHANGED)
+    st_img = cv2.resize(st_img, (int(1100 * 0.92), int(520 * 0.92)), interpolation=cv2.INTER_AREA)
+    ST_H, ST_W = st_img.shape[:2]; ST_RGB = st_img[..., :3].astype(np.float32); ST_A = st_img[..., 3].astype(np.float32) / 255.0
+    T_STAMP_END = starts[2] + 0.1 if len(starts) > 2 else TOTAL      # fades out as the Suite 100 scene arrives
+    CX, CY = W // 2, 1180
+def stamp_fx(out, tt):
+    """Slam a red rubber stamp onto the frame: scale-down hit, shake, flash, then the Suite 101 photos go grey."""
+    dt = tt - T0
+    if dt < 0 or tt > T_STAMP_END + 0.5: return out
+    # darken + desaturate the Suite 101 photos once stamped, easing back out as Suite 100 arrives
+    g = min(max(dt / 0.3, 0), 1) * (1 - min(max((tt - (T_STAMP_END - 0.15)) / 0.45, 0), 1))
+    if g > 0:
+        gray = out.mean(axis=2, keepdims=True)
+        out = (out * (1 - 0.6 * g) + gray * 0.6 * g) * (1 - 0.22 * g)
+    # stamp scale / rotation / opacity
+    if dt < 0.13:   sc = 2.7 - 1.7 * (dt / 0.13) ** 2; ang = -9 + 5 * (1 - dt / 0.13)
+    elif dt < 0.30: sc = 1.0 + 0.07 * np.sin((dt - 0.13) / 0.17 * np.pi); ang = -9
+    else:           sc = 1.0; ang = -9
+    op = min(dt / 0.04, 1) * (1 - min(max((tt - (T_STAMP_END - 0.1)) / 0.4, 0), 1)) * 0.93
+    if op > 0:
+        M = cv2.getRotationMatrix2D((ST_W / 2, ST_H / 2), ang, sc)
+        M[0, 2] += CX - ST_W / 2; M[1, 2] += CY - ST_H / 2
+        rgb = cv2.warpAffine(ST_RGB, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        al = cv2.warpAffine(ST_A, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)[..., None] * op
+        out = out * (1 - al) + rgb * al
+    # impact: white flash + decaying shake
+    if dt < 0.25:
+        out = out + 38 * (1 - dt / 0.25) ** 2
+        amp = 26 * (1 - dt / 0.25) ** 2
+        M2 = np.float32([[1, 0, amp * np.sin(dt * 160)], [0, 1, amp * 0.8 * np.cos(dt * 140)]])
+        out = cv2.warpAffine(np.clip(out, 0, 255).astype(np.float32), M2, (W, H), borderMode=cv2.BORDER_REPLICATE)
+    return out
 ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                        "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", OUT], stdin=subprocess.PIPE)
 N = int(TOTAL * FPS)
@@ -182,5 +253,15 @@ for n in range(N):
         a, b = active[0], active[-1]
         mix = ease((tt - starts[b]) / XF)
         out = scene_frame(a, tt) * (1 - mix) + scene_frame(b, tt) * mix
+    if STAMP: out = stamp_fx(out, tt)
     ff.stdin.write(np.clip(out, 0, 255).astype(np.uint8).tobytes())
-ff.stdin.close(); ff.wait(); print("frames", N, "seconds", round(TOTAL, 1))
+ff.stdin.close(); ff.wait()
+if STAMP and os.environ.get("NO_THUD") != "1":      # soft rubber-stamp "thunk" at the moment of impact (mute it in the app if you add music)
+    raw = OUT + ".silent.mp4"; os.replace(OUT, raw)
+    d = int(T0 * 1000)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw,
+        "-f", "lavfi", "-i", "sine=f=62:d=0.5", "-f", "lavfi", "-i", "anoisesrc=d=0.3:c=brown:a=0.9",
+        "-filter_complex", f"[1]afade=t=out:st=0:d=0.45,volume=1.6[a];[2]lowpass=f=700,afade=t=out:st=0:d=0.18,volume=1.4[b];[a][b]amix=inputs=2:normalize=0,adelay={d}|{d},apad,volume=1.0[aud]",
+        "-map", "0:v", "-map", "[aud]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", OUT], check=True)
+    os.remove(raw)
+print("frames", N, "seconds", round(TOTAL, 1))
