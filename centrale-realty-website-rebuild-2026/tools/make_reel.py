@@ -78,6 +78,18 @@ if os.environ.get("REEL") == "urgent":   # Suite 101 gets a rubber "LEASED" stam
  ("img", f"{S100}/suite-100-staged-roundtable-original.jpg", 2.4, CHIP + "Free parking.<br>Near<br><em><span style=\"white-space:nowrap\">I-75 &amp; M-59</span></em>", "NEAR HENRY FORD ROCHESTER HOSPITAL", True, 1),
  ("end", None, 4.0, "", "", False, 0),
 ]
+if os.environ.get("REEL") == "annsbury":   # 8424 Annsbury Dr townhouse for lease (photos shown as sharp full-width cards over a soft blurred backdrop)
+    AI = P("site/assets/images")
+    SCENES = [
+ ("fit", f"{AI}/annsbury-exterior.jpg", 3.0, "Townhouse<br>for <em>lease</em>", "8424 ANNSBURY DR · SHELBY TOWNSHIP", False, 1080),
+ ("fit", f"{AI}/annsbury-exterior-twilight.jpg", 2.4, "Three <em>bedrooms</em><br>1.5 baths", "ABOUT 1,600 SQ FT · ATTACHED GARAGE", "Photo digitally enhanced", 1080),
+ ("fit", f"{AI}/annsbury-kitchen-2.jpg", 2.4, "Granite &amp;<br><em>maple kitchen</em>", "STAINLESS STEEL APPLIANCES", False, 1080),
+ ("fit", f"{AI}/annsbury-kitchen-1.jpg", 2.2, "Dinette with<br><em>patio access</em>", "BACK PATIO FOR RELAXING OR ENTERTAINING", False, 1080),
+ ("fit", f"{AI}/annsbury-living.jpg", 2.2, "Bright<br><em>living room</em>", "LUXURY VINYL FLOORING", False, 900),
+ ("fit", f"{AI}/annsbury-3d-plan-garage-right.jpg", 2.6, "Room to<br><em>spread out</em>", "3D PLAN · LAYOUT APPROXIMATE", False, 700),
+ ("fit", f"{AI}/annsbury-closets.jpg", 2.2, "Closets &amp;<br><em>full basement</em>", "UNFINISHED BASEMENT FOR STORAGE", False, 900),
+ ("end", None, 4.0, "", "", False, 0),
+]
 FONTS = f"""@font-face{{font-family:CG;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-normal.woff2')})}}
 @font-face{{font-family:CGI;font-style:italic;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-italic.woff2')})}}
 @font-face{{font-family:Jost;font-weight:100 900;src:url(file://{P('site/assets/fonts/jost-normal.woff2')})}}"""
@@ -95,16 +107,17 @@ def overlay(i, big, small, staged):
 .big em{{font:italic 500 132px/1 CGI,serif;text-transform:none;color:#e6cf9f;text-shadow:0 2px 6px rgba(0,0,0,.7),0 4px 36px rgba(0,0,0,.8)}}
 .sm{{display:inline-block;background:rgba(0,0,0,.55);border-radius:6px;padding:16px 28px!important;margin-top:36px;font:500 31px/1.3 Jost,sans-serif;letter-spacing:.3em;padding:0 40px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.75),0 2px 22px rgba(0,0,0,.8)}}
 .stg{{top:1496px;background:rgba(0,0,0,.55);left:50%;right:auto;transform:translateX(-50%);width:max-content;padding:12px 24px;border-radius:6px;font:500 24px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 2px 10px rgba(0,0,0,.7)}}
-</style><div class="g1"></div><div class="g2"></div>
+</style>{"" if SCENES[i][0] == "fit" else '<div class="g1"></div>'}<div class="g2"></div>
 <img class="logo" src="file://{P('site/assets/logo-cr-gold.png')}">
-<div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+STG+'</div>' if staged else ''}"""
+<div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+(staged if isinstance(staged, str) else STG)+'</div>' if staged else ''}"""
     return hh
-DETAIL = "Don&rsquo;t wait · Schedule your tour today" if os.environ.get("REEL") == "urgent" else "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
+DETAIL = "3 bd · 1.5 ba · 1,600 sq ft · $2,000/mo" if os.environ.get("REEL") == "annsbury" else "Don&rsquo;t wait · Schedule your tour today" if os.environ.get("REEL") == "urgent" else "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
+ANN = os.environ.get("REEL") == "annsbury"
 URGENT = os.environ.get("REEL") == "urgent"
 LV = os.environ.get("REEL") in ("leased", "urgent")
-TAG = "Last Suite Available" if URGENT else "Available Now" if LV else "Now Leasing"
-HEAD = "Suite 100<br><em>725 sq ft</em>" if LV else "Office space at<br><em>2490 Walton Blvd</em>"
-URL = "centralerealty.com/suite-100" if LV else "centralerealty.com/2490"
+TAG = "Available Now" if ANN else "Last Suite Available" if URGENT else "Available Now" if LV else "Now Leasing"
+HEAD = "8424 Annsbury<br><em>Shelby Twp</em>" if ANN else "Suite 100<br><em>725 sq ft</em>" if LV else "Office space at<br><em>2490 Walton Blvd</em>"
+URL = "centralerealty.com/for-lease" if ANN else "centralerealty.com/suite-100" if LV else "centralerealty.com/2490"
 def end_html():
     return f"""<style>{BASE}
 body{{background:#0b0b0b}}
@@ -135,11 +148,11 @@ def render_png(i, htm, transparent=True):
 DROP = [d for d in os.environ.get("DROP", "").split(",") if d]   # e.g. DROP=walnut,whitetable
 SCENES = [sc for sc in SCENES if not any(d in str(sc[1]) for d in DROP)]
 SLOW = os.environ.get("SLOW") == "1"      # gentler pan: shorter sweep, longer holds
-if SLOW: SCENES = [(k, a, (sec * 1.3 if k == "img" else sec), *r) for (k, a, sec, *r) in SCENES]
+if SLOW: SCENES = [(k, a, (sec * 1.3 if k in ("img", "fit") else sec), *r) for (k, a, sec, *r) in SCENES]
 overlays = []
 for i, (k, src, sec, big, small, st, d) in enumerate(SCENES):
     overlays.append(render_png(i, end_html() if k == "end" else overlay(i, big, small, st)))
-imgs = {i: cv2.imread(s[1]) for i, s in enumerate(SCENES) if s[0] == "img"}
+imgs = {i: cv2.imread(s[1]) for i, s in enumerate(SCENES) if s[0] in ("img", "fit")}
 vids = {i: cv2.VideoCapture(s[1]) for i, s in enumerate(SCENES) if s[0] == "vid"}
 starts = []; t = 0.0
 for s in SCENES: starts.append(t); t += s[2] - XF
@@ -156,6 +169,24 @@ def img_frame(i, p):
     x0 = travel * frac; y0 = (h * sh - H) / 2
     M = np.float32([[sh, 0, -x0], [0, sh, -y0]])
     return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+def fit_frame(i, p):
+    """Sharp full-width photo card over a soft, darkened blur of the same photo (best for smaller photos)."""
+    im = imgs[i]; h, w = im.shape[:2]; wd = SCENES[i][6]
+    sc = max(W / w, H / h)
+    bg = cv2.resize(im, (int(w * sc) + 1, int(h * sc) + 1), interpolation=cv2.INTER_AREA)
+    y0 = (bg.shape[0] - H) // 2; x0 = (bg.shape[1] - W) // 2
+    bg = bg[y0:y0 + H, x0:x0 + W]
+    bg = cv2.GaussianBlur(cv2.resize(bg, (108, 192), interpolation=cv2.INTER_AREA), (0, 0), 3)
+    bg = (cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC) * 0.42).astype(np.float32)
+    z = 1.0 + 0.05 * p
+    fw = int(wd * z); fh = int(h * fw / w)
+    fg = cv2.resize(im, (fw, fh), interpolation=cv2.INTER_CUBIC)
+    cy = 1330 if h > w else 1190
+    x1 = (W - fw) // 2; y1 = cy - fh // 2
+    out = bg.copy()
+    xs, ys = max(x1, 0), max(y1, 0); xe, ye = min(x1 + fw, W), min(y1 + fh, H)
+    out[ys:ye, xs:xe] = fg[ys - y1:ye - y1, xs - x1:xe - x1]
+    return out
 def vid_frame(i, p):
     cap = vids[i]; n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); fps = cap.get(cv2.CAP_PROP_FPS) or 28
     want = min(int(p * SCENES[i][2] * fps), n - 1)
@@ -175,6 +206,7 @@ def end_frame():
 def scene_frame(i, tt):
     k, _, sec, *_ = SCENES[i]; p = (tt - starts[i]) / sec
     if k == "img": f = img_frame(i, p)
+    elif k == "fit": f = fit_frame(i, p)
     elif k == "vid": f = vid_frame(i, p)
     else: f = end_frame()
     ov = overlays[i].astype(np.float32) / 255.0
