@@ -225,3 +225,25 @@ Holiday greeting, not a sales reel. Opens on "Happy Thanksgiving. From our famil
 **Pin as first comment:** What's the one dish that has to be on your table today?
 
 **DM automation:** none — keep this one a greeting. If you want it on anyway: trigger — "Happy Thanksgiving from all of us at L&R Homes! Thinking about a new home in the new year? Reply YES and we'll send you what's available." · YES reply — "Here's what's available now: [link]. We'd love to show you around after the holiday: [calendar link]"
+
+---
+
+## 12. `grandeur_holidays.mp4` — Home for the holidays (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Holiday reel from the Gemini holiday-staged photos in `holiday-staging/grandeur/` on the working branch. Opens on "Home for the holidays. The Grandeur, Falcon Estates." over the snowy front with wreaths and garland, then Come In (foyer garland and tree), Gather by the Fire (family room), Pull Up a Chair (dining table), Something's Baking (kitchen island), Rest Easy (primary suite), and an L&R Homes "Happy Holidays from our family to yours" card. 16.9 seconds, 1080×1920; use frame 1 as the cover. Photos are virtually staged — say so if they're used on the MLS.
+
+**Caption**
+> Wreaths on the front doors, garland down the stairs, a fire going and something in the oven. This is The Grandeur dressed for the holidays — 4,170 sq ft in Falcon Estates, move-in ready. Picture your first season here. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" to see it in person.
+>
+> Holiday décor virtually staged.
+
+**IG hashtags:** `#HomeForTheHolidays #FalconEstates #RochesterHillsMI #HolidayHome #MoveInReady`
+
+**FB hashtags:** `#HomeForTheHolidays #HappyHolidays #HolidayHome #ChristmasDecor #HolidayDecor #CozyHome #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #HouseHunting #OaklandCountyRealEstate`
+
+**Pin as first comment:** Tree in the family room or the foyer — where does yours go?
+
+**DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
