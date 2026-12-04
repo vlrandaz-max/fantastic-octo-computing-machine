@@ -247,3 +247,25 @@ Holiday reel from the Gemini holiday-staged photos in `holiday-staging/grandeur/
 **Pin as first comment:** Tree in the family room or the foyer — where does yours go?
 
 **DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 13. `grandeur_holiday_kitchen.mp4` — Every party ends up in the kitchen (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Second holiday reel, built from the holiday-staged photos reel 12 didn't use. Opens on "Every party ends up in the kitchen. So we made it worth it." over the snowy front (the version with wreaths on the gable windows too), then Pull Up a Stool (island), Something on the Stove (range and counter run), Open to the Family Room (view through to the fireplace and nook), Cookies for Later (island with poinsettias), and an L&R Homes "Merry Christmas from our family to yours" card. 14.8 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reel 12.
+
+**Caption**
+> Every holiday party ends up in the kitchen, so The Grandeur's is built for it: a big island with room for stools, a long run of counter for the cooking, and a straight view through to the fireplace so nobody misses anything. Merry Christmas from all of us at L&R Homes. Comment or DM "TOUR" to see it in person.
+>
+> Holiday décor virtually staged.
+
+**IG hashtags:** `#HolidayKitchen #FalconEstates #RochesterHillsMI #MerryChristmas #DreamKitchenDesign`
+
+**FB hashtags:** `#HolidayKitchen #MerryChristmas #KitchenIsland #HolidayBaking #ChristmasDecor #CozyHome #OpenConceptLiving #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate`
+
+**Pin as first comment:** Who's always at the island during the party — the cook or the taste-testers?
+
+**DM automation:** trigger — "Merry Christmas from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
