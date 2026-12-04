@@ -86,7 +86,7 @@ if os.environ.get("REEL") == "annsbury":   # 8424 Annsbury Dr townhouse for leas
  ("fit", f"{AI}/annsbury-kitchen-2.jpg", 2.4, "Granite &amp;<br><em>maple kitchen</em>", "STAINLESS STEEL APPLIANCES", False, 1080),
  ("fit", f"{AI}/annsbury-kitchen-1.jpg", 2.2, "Dinette with<br><em>patio access</em>", "BACK PATIO FOR RELAXING OR ENTERTAINING", False, 1080),
  ("fit", f"{AI}/annsbury-living.jpg", 2.2, "Bright<br><em>living room</em>", "LUXURY VINYL FLOORING", False, 900),
- ("fit", f"{AI}/annsbury-3d-plan-garage-right.jpg", 2.6, "Room to<br><em>spread out</em>", "3D PLAN · LAYOUT APPROXIMATE", False, 700),
+ ("fit", f"{AI}/annsbury-3d-plan-garage-right.jpg", 2.6, "Room to<br><em>spread out</em>", "3D PLAN · LAYOUT APPROXIMATE", False, 640),
  ("fit", f"{AI}/annsbury-closets.jpg", 2.2, "Closets &amp;<br><em>full basement</em>", "UNFINISHED BASEMENT FOR STORAGE", False, 900),
  ("end", None, 4.0, "", "", False, 0),
 ]
@@ -97,6 +97,7 @@ BASE = FONTS + """html,body{margin:0;width:1080px;height:1920px;background:trans
 .t{position:absolute;left:0;right:0;text-align:center;color:#fff}
 .urgL{position:absolute;left:50%;top:-118px;transform:translateX(-50%);background:#c4161c;color:#fff;font:600 32px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;padding:18px 34px 18px 42px;white-space:nowrap;text-shadow:none;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .stampL{position:absolute;left:50%;top:600px;transform:translateX(-50%) rotate(-8deg);background:rgba(138,63,49,.94);color:#fff;border:8px double #fff;font:600 150px/1 CG,serif;letter-spacing:.16em;text-transform:uppercase;padding:14px 56px 14px 70px;text-shadow:none;white-space:nowrap}"""
+FOOT = '<div class="t ft">Available now · $2,000 / month<small>DM &ldquo;TOUR&rdquo; to schedule a showing</small></div>'
 def overlay(i, big, small, staged):
     hh = f"""<style>{BASE}
 .g1{{position:absolute;left:0;right:0;top:0;height:1080px;background:linear-gradient(rgba(0,0,0,.78) 0%,rgba(0,0,0,.66) 55%,rgba(0,0,0,0) 100%)}}
@@ -106,10 +107,12 @@ def overlay(i, big, small, staged):
 .big{{font:400 118px/1.04 CG,serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.55),0 4px 40px rgba(0,0,0,.7);padding:0 50px}}
 .big em{{font:italic 500 132px/1 CGI,serif;text-transform:none;color:#e6cf9f;text-shadow:0 2px 6px rgba(0,0,0,.7),0 4px 36px rgba(0,0,0,.8)}}
 .sm{{display:inline-block;background:rgba(0,0,0,.55);border-radius:6px;padding:16px 28px!important;margin-top:36px;font:500 31px/1.3 Jost,sans-serif;letter-spacing:.3em;padding:0 40px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.75),0 2px 22px rgba(0,0,0,.8)}}
+.ft{{top:1690px;font:500 40px/1.2 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e6cf9f;text-shadow:0 2px 12px rgba(0,0,0,.8)}}
+.ft small{{display:block;margin-top:18px;font:500 28px/1 Jost,sans-serif;letter-spacing:.3em;color:#fff}}
 .stg{{top:1496px;background:rgba(0,0,0,.55);left:50%;right:auto;transform:translateX(-50%);width:max-content;padding:12px 24px;border-radius:6px;font:500 24px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 2px 10px rgba(0,0,0,.7)}}
 </style>{"" if SCENES[i][0] == "fit" else '<div class="g1"></div>'}<div class="g2"></div>
 <img class="logo" src="file://{P('site/assets/logo-cr-gold.png')}">
-<div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+(staged if isinstance(staged, str) else STG)+'</div>' if staged else ''}"""
+<div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+(staged if isinstance(staged, str) else STG)+'</div>' if staged else ''}{FOOT if os.environ.get("REEL") == "annsbury" else ''}"""
     return hh
 DETAIL = "3 bd · 1.5 ba · 1,600 sq ft · $2,000/mo" if os.environ.get("REEL") == "annsbury" else "Don&rsquo;t wait · Schedule your tour today" if os.environ.get("REEL") == "urgent" else "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
 ANN = os.environ.get("REEL") == "annsbury"
@@ -181,7 +184,7 @@ def fit_frame(i, p):
     z = 1.0 + 0.05 * p
     fw = int(wd * z); fh = int(h * fw / w)
     fg = cv2.resize(im, (fw, fh), interpolation=cv2.INTER_CUBIC)
-    cy = 1330 if h > w else 1190
+    cy = 1290 if h > w else 1190
     x1 = (W - fw) // 2; y1 = cy - fh // 2
     out = bg.copy()
     xs, ys = max(x1, 0), max(y1, 0); xe, ye = min(x1 + fw, W), min(y1 + fh, H)
