@@ -334,3 +334,27 @@ Holiday greeting, not a sales reel. Opens on "Happy Thanksgiving. From our famil
 **Pin as first comment:** Who's hosting this year — and who's bringing the pie?
 
 **DM automation:** none — keep this one a greeting. If you want it on anyway: trigger — "Happy Thanksgiving from all of us at Town Properties! Thinking about a new home in the new year? Reply YES and we'll send you what's available in Pine Woods." · YES reply — "Here's what's available now: [link]. We'd love to show you around after the holiday: [calendar link]"
+
+---
+
+## 18. `majestic_holidays.mp4` — Warm wishes from The Majestic (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Non-denominational holiday reel (there's a mosque next door — no Christmas trees, stars, Santa, religious symbols or "Merry Christmas" anywhere). Built from the Gemini holiday-staged photos in `holiday-staging/majestic/` on the working branch. Opens on "Warm wishes from The Majestic. Happy holidays from Pine Woods." over the snowy front with lit shrubs, then Gather (dining table), Something Warm (kitchen island), Slow Mornings (nook), Stay In (primary bedroom), and a Town Properties "Happy Holidays from our family to yours" card. 14.8 seconds, 1080×1920; use frame 1 as the cover.
+
+`Great Room Holiday.jpg` was left out on purpose: Gemini added a fireplace and changed the camera angle, so it doesn't show the real room. Don't use it anywhere.
+
+**Caption**
+> Snow on the roof, candles on the table and something warm on the island. Happy holidays from all of us at Town Properties — wishing every family in Pine Woods a cozy season and a happy new year. The Majestic is ready for immediate occupancy; comment or DM "TOUR" to see it in person.
+>
+> Seasonal décor virtually staged.
+
+**IG hashtags:** `#HappyHolidays #PineWoodsRochesterHills #RochesterHillsMI #WarmWishes #TownPropertiesLLC`
+
+**FB hashtags:** `#HappyHolidays #SeasonsGreetings #WarmWishes #WinterHome #CozyHome #HomeForTheHolidays #ImmediateOccupancy #NewConstructionHomes #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #HomeBuildersMichigan`
+
+**Pin as first comment:** What makes a home feel warm to you in the winter?
+
+**DM automation:** trigger — "Happy holidays from Town Properties! Want the private video tour + spec sheet for The Majestic? Reply YES." · YES reply — "Here's The Majestic's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
