@@ -93,11 +93,11 @@ if os.environ.get("REEL") == "annsbury":   # 8424 Annsbury Dr townhouse for leas
 if os.environ.get("REEL") == "annsbury2":   # second cut: "What does $2,000 rent?" countdown, different order and hooks
     AI = P("site/assets/images")
     SCENES = [
- ("fit", f"{AI}/annsbury-exterior-twilight.jpg", 2.8, "What does<br><em>$2,000</em> rent<br>in Shelby Twp?", "8424 ANNSBURY DR · TOWNHOUSE FOR LEASE", "Photo digitally enhanced", 1080),
- ("fit", f"{AI}/annsbury-kitchen-2.jpg", 2.2, "<em>1</em> · A kitchen<br>made to cook in", "GRANITE · MAPLE · STAINLESS APPLIANCES", False, 1080),
- ("fit", f"{AI}/annsbury-living.jpg", 2.0, "<em>2</em> · Space to<br>stretch out", "ABOUT 1,600 SQ FT · 3 BEDROOMS · 1.5 BATHS", False, 900),
+ ("fit", f"{AI}/annsbury-exterior-twilight.jpg", 2.8, "What does<br><em>$2,000</em> rent<br>in Shelby Twp?", "8424 ANNSBURY DR · FOR LEASE", "Photo digitally enhanced", 1080),
+ ("fit", f"{AI}/annsbury-kitchen-2.jpg", 2.2, "<em>1</em> · Maple &amp;<br>granite", "STAINLESS STEEL APPLIANCES", False, 1080),
+ ("fit", f"{AI}/annsbury-living.jpg", 2.0, "<em>2</em> · Space to<br>stretch out", "1,600 SQ FT · 3 BD · 1.5 BA", False, 900),
  ("fit", f"{AI}/annsbury-kitchen-1.jpg", 2.0, "<em>3</em> · Step out<br>to the patio", "DINETTE WITH BACK PATIO ACCESS", False, 1080),
- ("fit", f"{AI}/annsbury-closets.jpg", 2.0, "<em>4</em> · Room for<br>everything", "CLOSETS + FULL UNFINISHED BASEMENT", False, 900),
+ ("fit", f"{AI}/annsbury-closets.jpg", 2.0, "<em>4</em> · Room for<br>everything", "CLOSETS + FULL BASEMENT", False, 900),
  ("fit", f"{AI}/annsbury-exterior.jpg", 2.4, "<em>5</em> · Attached<br>garage", "ATTACHED GARAGE · AVAILABLE NOW", False, 1080),
  ("end", None, 4.0, "", "", False, 0),
 ]
