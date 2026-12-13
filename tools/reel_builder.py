@@ -282,7 +282,7 @@ REELS["grandeur_holiday_aerial_b_specs"] = dict(
     hook_lines=["4 bed. 4.5 bath.", "4,170 sq ft."],
     hook_facts="Falcon Estates  ·  Move-In Ready")
 REELS["grandeur_holiday_aerial_c_preserve"] = dict(
-    _A, hook_lines=["Backs onto a 10-acre", "nature preserve."])
+    _A, hook_lines=["A neighborhood nestled", "in a 10-acre preserve."])
 
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")

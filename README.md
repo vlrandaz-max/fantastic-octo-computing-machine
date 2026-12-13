@@ -4,6 +4,12 @@ The Grandeur, Falcon Estates. L&R Homes, Inc. branding on both CTA cards (The Gr
 
 IG hashtag sets are trimmed to 5. FB sets are the full list.
 
+**Listing facts — check every caption, hook and on-screen line against these:**
+- 3836 Coachwood Lane, Falcon Estates, Rochester Hills, MI. Move-in ready.
+- 4,170 sq ft finished (2,143 first floor + 2,027 second floor), plus a 2,125 sq ft full basement. 4 bedrooms, 4.5 baths (4 full, 1 half), 3-car side-entry garage.
+- **Nature preserve:** Falcon Estates is nestled within a 10-acre nature preserve, but the preserve is **about a quarter mile from The Grandeur — it does not border or back onto this lot.** Never say the home "backs onto", "borders" or "is next to" the preserve.
+- **Next to the lot:** a small conservation easement of open space (under 0.10 acre) on the **west side** of the property.
+
 **Restaged versions available (Oct 31, 2026):** `grandeur_kitchen.mp4`, `grandeur_kitchen_to_living.mp4`, `grandeur_primary_suite.mp4`, and `grandeur_exterior.mp4` each now have an AI-staged `_staged.mp4` counterpart (fruit bowl, cutting board, florals, dining table, entry topiaries added — architecture/fixtures untouched). The original kitchen reel especially was posted unstaged and underperformed; use the `_staged` version instead going forward. Same caption, hashtags, first comment, and DM copy apply to both — only the visuals changed.
 
 ---
@@ -14,7 +20,7 @@ IG hashtag sets are trimmed to 5. FB sets are the full list.
 - [ ] Posted to FB
 
 **Caption**
-> Stone and brick, lit from within. The Grandeur sits on 4,170 sq ft in Falcon Estates, backed by a preserved natural area for lasting privacy. Move-in ready now. DM TOUR.
+> Stone and brick, lit from within. The Grandeur is 4,170 sq ft in Falcon Estates, a neighborhood nestled within a 10-acre nature preserve, with a little conservation open space alongside. Move-in ready now. DM TOUR.
 
 **IG hashtags:** `#FalconEstates #RochesterHillsMI #LuxuryRealEstate #NewConstructionHomes #PreservedOpenSpace`
 
@@ -24,7 +30,7 @@ IG hashtag sets are trimmed to 5. FB sets are the full list.
 
 **DM automation:** trigger — "Thanks for the interest in The Grandeur! Want the private video tour + spec sheet? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. Want to see it in person? Book a private tour here: [calendar link]"
 
-> Note: caption was corrected from an earlier draft that wrongly described the adjacent land as a 10-acre nature preserve — the actual adjacent area is a much smaller conservation easement; the development's 10-acre preserve is elsewhere in Falcon Estates, not bordering this lot.
+> Note: caption was corrected from an earlier draft that wrongly described the adjacent land as a 10-acre nature preserve — the actual adjacent area is a small conservation easement (under 0.10 acre, on the west side); the development's 10-acre preserve is about a quarter mile away within Falcon Estates, not bordering this lot. Caption reworded again on Dec 13, 2026 to drop "backed by … for lasting privacy".
 
 ---
 
@@ -283,14 +289,14 @@ Third holiday reel, in three versions that differ only in the opening card. Each
 |---|---|
 | `grandeur_holiday_aerial.mp4` (A) | "Imagine pulling in to this." + 4 bed · 4.5 bath · 4,170 sq ft |
 | `grandeur_holiday_aerial_b_specs.mp4` (B) | "4 bed. 4.5 bath. 4,170 sq ft." + Falcon Estates · Move-In Ready |
-| `grandeur_holiday_aerial_c_preserve.mp4` (C) | "Backs onto a 10-acre nature preserve." + 4 bed · 4.5 bath · 4,170 sq ft |
+| `grandeur_holiday_aerial_c_preserve.mp4` (C) | "A neighborhood nestled in a 10-acre preserve." + 4 bed · 4.5 bath · 4,170 sq ft |
 
 **How to test them:** post B and C as Instagram **Trial Reels** (they're shown only to non-followers). After 24–48 hours, compare views, average watch time and sends in each reel's Insights. Post A normally to your followers and Facebook. If B or C clearly beats A, share the winner to your followers and use it for any paid boost. Use the winner's frame 1 as the cover.
 
 Opens on the new holiday-staged twilight aerial (`holiday-staging/grandeur/Holiday Exterior 12-13-26.jpeg`, the snowy version of the homepage's first slide). Opens on "Imagine pulling in to this." over the aerial, pans across to the entry and the street (Lit for the Season), then goes inside: Come On In (foyer), Fire's Going (family room fireplace and tree), Save Room for Dessert (kitchen island), Room for Everyone (dining table), Sleep In Tomorrow (primary suite), and the L&R Homes "Happy Holidays from our family to yours" card with the tour call to action. 1080×1920. Post a few days apart from reels 12 and 13. Snow and décor are virtually staged — say so if used on the MLS. Built with `tools/reel_builder.py`.
 
 **Caption**
-> Snow on the roofline, lights along every gable, a wreath in the windows — and that's just the drive in. Inside, there's garland down the stairs, a fire going, dessert on the island and a table set for everyone. The Grandeur is 4,170 sq ft in Falcon Estates, backs onto a 10-acre nature preserve, and is move-in ready. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" to see it in person.
+> Snow on the roofline, lights along every gable, a wreath in the windows — and that's just the drive in. Inside, there's garland down the stairs, a fire going, dessert on the island and a table set for everyone. The Grandeur is 4,170 sq ft and move-in ready in Falcon Estates, a neighborhood nestled within a 10-acre nature preserve. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" to see it in person.
 >
 > Snow and holiday décor virtually staged.
 
