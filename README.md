@@ -4,6 +4,13 @@ Pine Woods reels (The Majestic + The Heritage). Town Properties, LLC branding on
 
 IG hashtag sets are trimmed to 5. FB sets are the full list (FB doesn't need the shorter set).
 
+**The Majestic — listing facts (check every caption, hook and on-screen line against these):**
+- 3093 Raffler Dr, Pine Woods, Rochester Hills, MI 48307. Built by Town Properties, LLC (an L&R Homes affiliate). Ready for immediate occupancy. Page: landrhomes.com/majestic
+- 2,662 sq ft total habitable. 3 bedrooms, 3.1 baths, 3-car garage, unfinished walkout basement.
+- First floor: foyer, great room, kitchen & nook, library, **primary suite**, bedrooms 2 & 3, laundry. Second floor: loft, bonus room, full bath.
+- Holiday content must stay non-denominational (there's a mosque next door): no Christmas trees, stars, Santa, religious symbols or "Merry Christmas".
+- `holiday-staging/majestic/Great Room Holiday.jpg` is off-limits (Gemini added a fireplace that isn't there).
+
 ---
 
 ## 1. `majestic_kitchen.mp4` — The Majestic, kitchen
@@ -358,3 +365,47 @@ Non-denominational holiday reel (there's a mosque next door — no Christmas tre
 **Pin as first comment:** What makes a home feel warm to you in the winter?
 
 **DM automation:** trigger — "Happy holidays from Town Properties! Want the private video tour + spec sheet for The Majestic? Reply YES." · YES reply — "Here's The Majestic's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 19. `majestic_holiday_hosting.mp4` — Room for everyone this season (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Holiday sales reel from the non-denominational holiday-staged photos. Opens on "Room for everyone this season." over the snowy front at twilight with **3 bed · 3.1 bath · 2,662 sq ft** on screen, then Cook for a Crowd (kitchen and set table), A Seat for Everyone (dining table), Coffee the Morning After (breakfast nook), Your Own Retreat (first-floor primary suite), and a Town Properties "Happy Holidays" card with **DM "TOUR" for a private showing** and landrhomes.com/majestic. 14.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reel 18.
+
+**Caption**
+> Hosting this year? The Majestic has room for everyone: a kitchen that opens to a table for the whole crew, a separate dining room for the big meal, a sunny nook for coffee the morning after — and a first-floor primary suite to escape to when the house is full. 3 bed, 3.1 bath, 2,662 sq ft in Pine Woods, Rochester Hills, ready for immediate occupancy. Happy holidays from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
+>
+> Seasonal décor virtually staged.
+
+**IG hashtags:** `#HappyHolidays #PineWoodsRochesterHills #RochesterHillsMI #HolidayHosting #ImmediateOccupancy`
+
+**FB hashtags:** `#HappyHolidays #HolidayHosting #SeasonsGreetings #WinterHome #FirstFloorPrimary #OpenConceptLiving #ImmediateOccupancy #NewConstructionHomes #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #HomeBuildersMichigan #OaklandCountyRealEstate`
+
+**Pin as first comment:** How many are you hosting this year — and where does everyone end up, the kitchen or the table?
+
+**DM automation:** trigger — "Happy holidays from Town Properties! Want the private video tour + spec sheet for The Majestic? Reply YES." · YES reply — "Here's The Majestic's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 20. `majestic_first_snow.mp4` — First snow at The Majestic (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Cozy-day story reel. Opens on "First snow at The Majestic." over the snow-dusted front with **3 bed · 3.1 bath · immediate occupancy** on screen, then Nowhere to Be (breakfast nook with a throw on the chair), Fresh Bread & Cocoa (kitchen island), Early Night In (first-floor primary suite), Porch Light's On (back outside at dusk), and the Town Properties "Happy Holidays" card with the tour call to action and landrhomes.com/majestic. 14.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reels 18 and 19.
+
+**Caption**
+> First snow of the season, and nowhere to be. Coffee in the nook, fresh bread and cocoa on the island, an early night in the first-floor primary suite — and the porch light on when you look back outside. The Majestic in Pine Woods, Rochester Hills: 3 bed, 3.1 bath, 2,662 sq ft, ready for immediate occupancy. Warm wishes from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
+>
+> Snow and seasonal décor virtually staged.
+
+**IG hashtags:** `#FirstSnow #PineWoodsRochesterHills #RochesterHillsMI #CozyHome #ImmediateOccupancy`
+
+**FB hashtags:** `#FirstSnow #WinterHome #CozyHome #SnowDay #HappyHolidays #SeasonsGreetings #FirstFloorPrimary #ImmediateOccupancy #NewConstructionHomes #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #HomeBuildersMichigan #OaklandCountyRealEstate`
+
+**Pin as first comment:** Perfect first-snow day: stay in the nook with coffee, or bake something?
+
+**DM automation:** trigger — "Warm wishes from Town Properties! Want the private video tour + spec sheet for The Majestic? Reply YES." · YES reply — "Here's The Majestic's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
