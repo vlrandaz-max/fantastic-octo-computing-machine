@@ -109,11 +109,24 @@ def fit(d, text, mk, size, maxw):
 def hook_overlay(cfg):
     o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(o)
-    tracked(d, (W / 2, 175), cfg["hook_eyebrow"].upper(), F_EYEBROW(28), GOLD, 5.5, "m")
-    y = 300
+    tracked(d, (W / 2, 165), cfg["hook_eyebrow"].upper(), F_EYEBROW(28), GOLD, 5.5, "m")
+    y = 290
     for line in cfg["hook_lines"]:
         d.text((W / 2, y), line, font=fit(d, line, F_HEAD, 106, 960), fill=WHITE, anchor="ms")
         y += 108
+    if cfg.get("hook_facts"):
+        facts = cfg["hook_facts"].upper()
+        fs = 31
+        while fs > 20 and sum(d.textlength(c, font=F_EYEBROW(fs)) for c in facts) + 4 * len(facts) > 860:
+            fs -= 1
+        tw = sum(d.textlength(c, font=F_EYEBROW(fs)) for c in facts) + 4 * (len(facts) - 1)
+        pill = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(pill).rounded_rectangle((W / 2 - tw / 2 - 34, y - 38, W / 2 + tw / 2 + 34, y + 22),
+                                               radius=30, fill=(12, 16, 28, 170))
+        o.alpha_composite(pill)
+        d = ImageDraw.Draw(o)
+        tracked(d, (W / 2, y + 2), facts, F_EYEBROW(fs), WHITE, 4, "m")
+        y += 60
     if cfg.get("hook_sub"):
         d.line((W / 2 - 40, y - 52, W / 2 + 40, y - 52), fill=GOLD, width=2)
         d.text((W / 2, y + 22), cfg["hook_sub"], font=F_ITAL(64), fill=GOLD, anchor="ms")
@@ -149,6 +162,15 @@ def end_card(cfg):
     for line in g[2:]:
         d.text((W / 2, y), line, font=F_BODY(37), fill=WHITE, anchor="ms")
         y += 58
+    if cfg.get("cta_line"):
+        label = cfg["cta_line"].upper()
+        lf = F_EYEBROW(30)
+        tw = sum(d.textlength(c, font=lf) for c in label) + 4 * (len(label) - 1)
+        bx0, bx1, by0, by1 = W / 2 - tw / 2 - 48, W / 2 + tw / 2 + 48, 1305, 1395
+        d.rounded_rectangle((bx0, by0, bx1, by1), radius=45, fill=GOLD)
+        tracked(d, (W / 2, by0 + 56), label, lf, (20, 22, 30), 4, "m")
+        if cfg.get("cta_url"):
+            d.text((W / 2, by1 + 78), cfg["cta_url"], font=F_BODY(38), fill=GOLD, anchor="ms")
     return bg
 
 
@@ -188,7 +210,7 @@ def build(name, preview=False):
         segs.append((cfg.get("room_dur", 2.4), fn))
 
     card = end_card(cfg)
-    segs.append((cfg.get("end_dur", 3.2), lambda t: card))
+    segs.append((cfg.get("end_dur", 4.0 if cfg.get("cta_line") else 3.2), lambda t: card))
 
     if preview:
         os.makedirs(os.path.join(OUT, "preview"), exist_ok=True)
@@ -231,9 +253,10 @@ HS = "holiday-staging/grandeur/"
 REELS = {
     "grandeur_holiday_aerial": dict(
         hook=(HS + "Holiday Exterior 12-13-26.jpeg", 0.28, 0.40),
-        hook_eyebrow="Holidays at The Grandeur",
+        hook_eyebrow="The Grandeur  ·  Rochester Hills, MI",
         hook_lines=["Imagine pulling", "in to this."],
         hook_sub=None,
+        hook_facts="4 Bed  ·  4.5 Bath  ·  4,170 Sq Ft",
         rooms=[
             (HS + "Holiday Exterior 12-13-26.jpeg", 0.50, 0.72, "Falcon Estates · Rochester Hills", "Lit for the Season"),
             (HS + "Foyer Staged.jpg", 0.55, 0.62, "The Foyer", "Come On In"),
@@ -247,8 +270,19 @@ REELS = {
         greeting=["Happy Holidays", "from our family to yours.",
                   "Wishing you a warm and", "happy new year."],
         end_bg=HS + "Holiday Exterior 12-13-26.jpeg", end_bg_x=0.35,
+        cta_line="DM \u201cTOUR\u201d for a private showing",
+        cta_url="landrhomes.com/grandeur",
     ),
 }
+
+# Hook variants of the aerial reel, for testing as Instagram Trial Reels.
+_A = REELS["grandeur_holiday_aerial"]
+REELS["grandeur_holiday_aerial_b_specs"] = dict(
+    _A, hook_eyebrow="New Construction  ·  Rochester Hills",
+    hook_lines=["4 bed. 4.5 bath.", "4,170 sq ft."],
+    hook_facts="Falcon Estates  ·  Move-In Ready")
+REELS["grandeur_holiday_aerial_c_preserve"] = dict(
+    _A, hook_lines=["Backs onto a 10-acre", "nature preserve."])
 
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")

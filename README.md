@@ -272,12 +272,22 @@ Second holiday reel, built from the holiday-staged photos reel 12 didn't use. Op
 
 ---
 
-## 14. `grandeur_holiday_aerial.mp4` — Imagine pulling in to this (post December 2026)
+## 14. `grandeur_holiday_aerial.mp4` (+ versions B and C) — Imagine pulling in to this (post December 2026)
 
 - [ ] Posted to IG
 - [ ] Posted to FB
 
-Third holiday reel, opening on the new holiday-staged twilight aerial (`holiday-staging/grandeur/Holiday Exterior 12-13-26.jpeg`, the snowy version of the homepage's first slide). Opens on "Imagine pulling in to this." over the aerial, pans across to the entry and the street (Lit for the Season), then goes inside: Come On In (foyer), Fire's Going (family room fireplace and tree), Save Room for Dessert (kitchen island), Room for Everyone (dining table), Sleep In Tomorrow (primary suite), and the L&R Homes "Happy Holidays from our family to yours" card. 17.6 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reels 12 and 13. Snow and décor are virtually staged — say so if used on the MLS. Built with `tools/reel_builder.py`.
+Third holiday reel, in three versions that differ only in the opening card. Each opening shows the facts (4 bed · 4.5 bath · 4,170 sq ft, or Falcon Estates · Move-In Ready) in the first frame, and all three end on a call-to-action card: "DM “TOUR” for a private showing" and landrhomes.com/grandeur. 18.4 seconds each.
+
+| File | Opening |
+|---|---|
+| `grandeur_holiday_aerial.mp4` (A) | "Imagine pulling in to this." + 4 bed · 4.5 bath · 4,170 sq ft |
+| `grandeur_holiday_aerial_b_specs.mp4` (B) | "4 bed. 4.5 bath. 4,170 sq ft." + Falcon Estates · Move-In Ready |
+| `grandeur_holiday_aerial_c_preserve.mp4` (C) | "Backs onto a 10-acre nature preserve." + 4 bed · 4.5 bath · 4,170 sq ft |
+
+**How to test them:** post B and C as Instagram **Trial Reels** (they're shown only to non-followers). After 24–48 hours, compare views, average watch time and sends in each reel's Insights. Post A normally to your followers and Facebook. If B or C clearly beats A, share the winner to your followers and use it for any paid boost. Use the winner's frame 1 as the cover.
+
+Opens on the new holiday-staged twilight aerial (`holiday-staging/grandeur/Holiday Exterior 12-13-26.jpeg`, the snowy version of the homepage's first slide). Opens on "Imagine pulling in to this." over the aerial, pans across to the entry and the street (Lit for the Season), then goes inside: Come On In (foyer), Fire's Going (family room fireplace and tree), Save Room for Dessert (kitchen island), Room for Everyone (dining table), Sleep In Tomorrow (primary suite), and the L&R Homes "Happy Holidays from our family to yours" card with the tour call to action. 1080×1920. Post a few days apart from reels 12 and 13. Snow and décor are virtually staged — say so if used on the MLS. Built with `tools/reel_builder.py`.
 
 **Caption**
 > Snow on the roofline, lights along every gable, a wreath in the windows — and that's just the drive in. Inside, there's garland down the stairs, a fire going, dessert on the island and a table set for everyone. The Grandeur is 4,170 sq ft in Falcon Estates, backs onto a 10-acre nature preserve, and is move-in ready. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" to see it in person.
