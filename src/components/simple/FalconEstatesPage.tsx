@@ -199,7 +199,7 @@ const FALCON_BODY = `
       <div class="eyebrow">The Development</div>
       <span class="rule"></span>
       <h2 class="overview-h2">A Legacy of Craftsmanship Since 1973</h2>
-      <p class="overview-p">Falcon Estates is an upscale, European-inspired subdivision with its own serene 10-acre nature preserve &mdash; built by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
+      <p class="overview-p">Falcon Estates is an upscale, European-inspired subdivision nestled within a serene 10-acre nature preserve &mdash; built by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
       <p class="overview-p">Every home is served by municipal water &amp; sewer and located within the sought-after Rochester School District, combining the privacy of a wooded setting with the convenience of full city-grade infrastructure.</p>
       <a class="btn btn-gold" href="${withBase('/assets/home/falcon-estates-site-plan.jpg')}" target="_blank" rel="noopener">View the Site Plan</a>
     </div>
@@ -302,7 +302,7 @@ export function FalconEstatesPage() {
           slides={HERO_SLIDES}
           eyebrow="Now Selling · Rochester Hills"
           title="Falcon Estates"
-          subtitle="European-inspired custom homes and a 10-acre nature preserve, in the heart of Rochester Hills."
+          subtitle="European-inspired custom homes set within a 10-acre nature preserve, in the heart of Rochester Hills."
         />
         {/* The ported page's own stylesheet resets every margin and padding
             under .falcon-page, so the shared header stays outside it. */}
