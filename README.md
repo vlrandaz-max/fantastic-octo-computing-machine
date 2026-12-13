@@ -8,7 +8,7 @@ IG hashtag sets are trimmed to 5. FB sets are the full list.
 - 3836 Coachwood Lane, Falcon Estates, Rochester Hills, MI. Move-in ready.
 - 4,170 sq ft finished (2,143 first floor + 2,027 second floor), plus a 2,125 sq ft full basement. 4 bedrooms, 4.5 baths (4 full, 1 half), 3-car side-entry garage.
 - **Nature preserve:** Falcon Estates is nestled within a 10-acre nature preserve, but the preserve is **about a quarter mile from The Grandeur — it does not border or back onto this lot.** Never say the home "backs onto", "borders" or "is next to" the preserve.
-- **Next to the lot:** a small conservation easement of open space (under 0.10 acre) on the **west side** of the property.
+- **Next to the lot:** a small protected nature preserve / conservation easement (under 0.10 acre) on the **west side** of the property. It **can be advertised** as a small adjacent nature preserve that adds privacy — always say "small", and never call it the 10-acre preserve.
 
 **Restaged versions available (Oct 31, 2026):** `grandeur_kitchen.mp4`, `grandeur_kitchen_to_living.mp4`, `grandeur_primary_suite.mp4`, and `grandeur_exterior.mp4` each now have an AI-staged `_staged.mp4` counterpart (fruit bowl, cutting board, florals, dining table, entry topiaries added — architecture/fixtures untouched). The original kitchen reel especially was posted unstaged and underperformed; use the `_staged` version instead going forward. Same caption, hashtags, first comment, and DM copy apply to both — only the visuals changed.
 
@@ -20,7 +20,7 @@ IG hashtag sets are trimmed to 5. FB sets are the full list.
 - [ ] Posted to FB
 
 **Caption**
-> Stone and brick, lit from within. The Grandeur is 4,170 sq ft in Falcon Estates, a neighborhood nestled within a 10-acre nature preserve, with a little conservation open space alongside. Move-in ready now. DM TOUR.
+> Stone and brick, lit from within. The Grandeur is 4,170 sq ft in Falcon Estates, with a small nature preserve alongside for added privacy. Move-in ready now. DM TOUR.
 
 **IG hashtags:** `#FalconEstates #RochesterHillsMI #LuxuryRealEstate #NewConstructionHomes #PreservedOpenSpace`
 
