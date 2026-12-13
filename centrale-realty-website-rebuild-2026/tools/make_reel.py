@@ -90,6 +90,17 @@ if os.environ.get("REEL") == "annsbury":   # 8424 Annsbury Dr townhouse for leas
  ("fit", f"{AI}/annsbury-closets.jpg", 2.2, "Closets &amp;<br><em>full basement</em>", "UNFINISHED BASEMENT FOR STORAGE", False, 900),
  ("end", None, 4.0, "", "", False, 0),
 ]
+if os.environ.get("REEL") == "annsbury2":   # second cut: "What does $2,000 rent?" countdown, different order and hooks
+    AI = P("site/assets/images")
+    SCENES = [
+ ("fit", f"{AI}/annsbury-exterior-twilight.jpg", 2.8, "What does<br><em>$2,000</em> rent<br>in Shelby Twp?", "8424 ANNSBURY DR · TOWNHOUSE FOR LEASE", "Photo digitally enhanced", 1080),
+ ("fit", f"{AI}/annsbury-kitchen-2.jpg", 2.2, "<em>1</em> · A kitchen<br>made to cook in", "GRANITE · MAPLE · STAINLESS APPLIANCES", False, 1080),
+ ("fit", f"{AI}/annsbury-living.jpg", 2.0, "<em>2</em> · Space to<br>stretch out", "ABOUT 1,600 SQ FT · 3 BEDROOMS · 1.5 BATHS", False, 900),
+ ("fit", f"{AI}/annsbury-kitchen-1.jpg", 2.0, "<em>3</em> · Step out<br>to the patio", "DINETTE WITH BACK PATIO ACCESS", False, 1080),
+ ("fit", f"{AI}/annsbury-closets.jpg", 2.0, "<em>4</em> · Room for<br>everything", "CLOSETS + FULL UNFINISHED BASEMENT", False, 900),
+ ("fit", f"{AI}/annsbury-exterior.jpg", 2.4, "<em>5</em> · Attached<br>garage", "ATTACHED GARAGE · AVAILABLE NOW", False, 1080),
+ ("end", None, 4.0, "", "", False, 0),
+]
 FONTS = f"""@font-face{{font-family:CG;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-normal.woff2')})}}
 @font-face{{font-family:CGI;font-style:italic;font-weight:300 700;src:url(file://{P('site/assets/fonts/cormorant-garamond-italic.woff2')})}}
 @font-face{{font-family:Jost;font-weight:100 900;src:url(file://{P('site/assets/fonts/jost-normal.woff2')})}}"""
@@ -112,10 +123,10 @@ def overlay(i, big, small, staged):
 .stg{{top:1496px;background:rgba(0,0,0,.55);left:50%;right:auto;transform:translateX(-50%);width:max-content;padding:12px 24px;border-radius:6px;font:500 24px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 2px 10px rgba(0,0,0,.7)}}
 </style>{"" if SCENES[i][0] == "fit" else '<div class="g1"></div>'}<div class="g2"></div>
 <img class="logo" src="file://{P('site/assets/logo-cr-gold.png')}">
-<div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+(staged if isinstance(staged, str) else STG)+'</div>' if staged else ''}{FOOT if os.environ.get("REEL") == "annsbury" else ''}"""
+<div class="t blk"><div class="big">{big}</div><div class="sm">{small}</div></div>{'<div class="t stg">'+(staged if isinstance(staged, str) else STG)+'</div>' if staged else ''}{FOOT if os.environ.get("REEL") in ("annsbury","annsbury2") else ''}"""
     return hh
-DETAIL = "3 bd · 1.5 ba · 1,600 sq ft · $2,000/mo" if os.environ.get("REEL") == "annsbury" else "Don&rsquo;t wait · Schedule your tour today" if os.environ.get("REEL") == "urgent" else "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
-ANN = os.environ.get("REEL") == "annsbury"
+DETAIL = "Tour first · then apply · $2,000/mo" if os.environ.get("REEL") == "annsbury2" else "3 bd · 1.5 ba · 1,600 sq ft · $2,000/mo" if os.environ.get("REEL") == "annsbury" else "Don&rsquo;t wait · Schedule your tour today" if os.environ.get("REEL") == "urgent" else "Free parking · I-75 &amp; M-59 · 2490 Walton Blvd" if os.environ.get("REEL") == "leased" else "Suite 101 · 956 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "101" else "Suite 100 · 725 sq ft · Free parking · I-75 &amp; M-59" if os.environ.get("REEL") == "100" else "Free parking · I-75 &amp; M-59 · 1,681 sq ft combined"
+ANN = os.environ.get("REEL") in ("annsbury","annsbury2")
 URGENT = os.environ.get("REEL") == "urgent"
 LV = os.environ.get("REEL") in ("leased", "urgent")
 TAG = "Available Now" if ANN else "Last Suite Available" if URGENT else "Available Now" if LV else "Now Leasing"
