@@ -1175,7 +1175,7 @@ const GRANDEUR_BODY = `
       <div class="community-item">
         <div class="ci-label">Natural Setting</div>
         <div class="ci-title">10-Acre Nature Preserve</div>
-        <div class="ci-body">Falcon Estates is nestled within a protected 10-acre nature preserve &mdash; rare green space and the quiet beauty of mature Michigan landscape, about a quarter mile&rsquo;s walk from The Grandeur.</div>
+        <div class="ci-body">Falcon Estates is nestled within a protected 10-acre nature preserve &mdash; rare green space and the quiet beauty of mature Michigan landscape, just a short walk from The Grandeur.</div>
       </div>
       <div class="community-item">
         <div class="ci-label">Infrastructure</div>
