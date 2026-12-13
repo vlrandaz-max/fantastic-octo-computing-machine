@@ -87,7 +87,7 @@ if os.environ.get("REEL") == "annsbury":   # 8424 Annsbury Dr townhouse for leas
  ("fit", f"{AI}/annsbury-kitchen-1.jpg", 2.2, "Dinette with<br><em>patio access</em>", "BACK PATIO FOR RELAXING OR ENTERTAINING", False, 1080),
  ("fit", f"{AI}/annsbury-living.jpg", 2.2, "Bright<br><em>living room</em>", "LUXURY VINYL FLOORING", False, 900),
  ("fit", f"{AI}/annsbury-3d-plan-garage-right.jpg", 2.6, "Room to<br><em>spread out</em>", "3D PLAN · LAYOUT APPROXIMATE", False, 640),
- ("fit", f"{AI}/annsbury-closets.jpg", 2.2, "Closets &amp;<br><em>full basement</em>", "UNFINISHED BASEMENT FOR STORAGE", False, 900),
+ ("fit", f"{AI}/annsbury-closets.jpg", 2.2, "Dual walk-in<br><em>closets</em>", "LARGE PRIMARY BEDROOM CLOSETS", False, 900),
  ("end", None, 4.0, "", "", False, 0),
 ]
 if os.environ.get("REEL") == "annsbury2":   # second cut: "What does $2,000 rent?" countdown, different order and hooks
@@ -97,7 +97,7 @@ if os.environ.get("REEL") == "annsbury2":   # second cut: "What does $2,000 rent
  ("fit", f"{AI}/annsbury-kitchen-2.jpg", 2.2, "<em>1</em> · Maple &amp;<br>granite", "STAINLESS STEEL APPLIANCES", False, 1080),
  ("fit", f"{AI}/annsbury-living.jpg", 2.0, "<em>2</em> · Space to<br>stretch out", "1,600 SQ FT · 3 BD · 1.5 BA", False, 900),
  ("fit", f"{AI}/annsbury-kitchen-1.jpg", 2.0, "<em>3</em> · Step out<br>to the patio", "DINETTE WITH BACK PATIO ACCESS", False, 1080),
- ("fit", f"{AI}/annsbury-closets.jpg", 2.0, "<em>4</em> · Room for<br>everything", "CLOSETS + FULL BASEMENT", False, 900),
+ ("fit", f"{AI}/annsbury-closets.jpg", 2.0, "<em>4</em> · Walk-in<br>closets", "DUAL PRIMARY BEDROOM CLOSETS", False, 900),
  ("fit", f"{AI}/annsbury-exterior.jpg", 2.4, "<em>5</em> · Attached<br>garage", "ATTACHED GARAGE · AVAILABLE NOW", False, 1080),
  ("end", None, 4.0, "", "", False, 0),
 ]
