@@ -880,7 +880,7 @@ const GRANDEUR_BODY = `
     </div>
     <div class="intro-rule-v"></div>
     <div>
-      <p class="intro-body">Nestled within the prestigious Falcon Estates subdivision &mdash; with a small conservation easement of open space along its west side, and the community&rsquo;s 10-acre nature preserve just a quarter mile away &mdash; The Grandeur is a masterwork of upscale European-inspired architecture &mdash; crafted by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
+      <p class="intro-body">Nestled within the prestigious Falcon Estates subdivision, with a small protected nature preserve alongside its west side for added privacy, The Grandeur is a masterwork of upscale European-inspired architecture &mdash; crafted by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
       <p class="intro-body">Spanning 4,170 square feet of finished living space across two beautifully appointed floors, plus a full basement and a generous three-car garage, every detail of this home has been designed for discerning buyers who expect nothing less than extraordinary.</p>
       <p class="intro-body">Located in the sought-after Rochester School District and served by Detroit City Water &amp; Sewer &mdash; The Grandeur represents the pinnacle of new construction in Oakland County.</p>
     </div>
