@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""L&R Homes reel builder: 1080x1920, 30 fps, 0.4 s crossfades.
+
+Structure: hook card (full strength from frame 1, so it works as the cover),
+captioned rooms with a slow pan/zoom, then a logo end card.
+
+    python3 reel_builder.py <name> [preview]
+
+Paths in REELS are relative to the repo root (REPO). Output: OUT/<name>.mp4
+
+Fonts (FONTS dir) come from github.com/google/fonts, saved as:
+  cg.ttf   = ofl/cormorantgaramond/CormorantGaramond[wght].ttf
+  cgi.ttf  = ofl/cormorantgaramond/CormorantGaramond-Italic[wght].ttf
+  jost.ttf = ofl/jost/Jost[wght].ttf
+"""
+import os, subprocess, sys
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.environ.get("REPO", "/home/user/fantastic-octo-computing-machine")
+OUT = os.environ.get("OUT", os.path.join(HERE, "out"))
+FONTS = os.environ.get("FONTS", os.path.join(HERE, "fonts"))
+W, H, FPS, XF = 1080, 1920, 30, 0.4
+
+GOLD = (212, 175, 106)
+WHITE = (248, 244, 238)
+
+
+def font(name, size, style):
+    f = ImageFont.truetype(os.path.join(FONTS, name), size)
+    f.set_variation_by_name(style)
+    return f
+
+
+F_EYEBROW = lambda s=26: font("jost.ttf", s, "Medium")
+F_BODY = lambda s=34: font("jost.ttf", s, "Regular")
+F_HEAD = lambda s=96: font("cg.ttf", s, "Light")
+F_ITAL = lambda s=62: font("cgi.ttf", s, "Light Italic")
+
+
+def tracked(draw, xy, text, fnt, fill, track, anchor="l"):
+    """Letter-spaced text. anchor 'l' = left edge at x, 'm' = centred on x."""
+    widths = [draw.textlength(c, font=fnt) for c in text]
+    total = sum(widths) + track * (len(text) - 1)
+    x, y = xy
+    if anchor == "m":
+        x -= total / 2
+    for c, w in zip(text, widths):
+        draw.text((x, y), c, font=fnt, fill=fill, anchor="ls")
+        x += w + track
+
+
+def cover(img, zoom):
+    """Scale so the image covers the frame at the given zoom."""
+    s = max(W / img.width, H / img.height) * zoom
+    return s
+
+
+def kenburns(img, t, x0, x1, z0=1.0, z1=1.06):
+    """Frame at progress t (0..1): pan horizontally from x0 to x1 (0 = left
+    edge of the photo, 1 = right edge) while zooming slowly in."""
+    e = t * t * (3 - 2 * t)
+    z = z0 + (z1 - z0) * t
+    s = cover(img, z)
+    cw, ch = W / s, H / s
+    cx = cw / 2 + (img.width - cw) * (x0 + (x1 - x0) * e)
+    cy = img.height / 2
+    box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
+    return img.transform((W, H), Image.Transform.EXTENT, box, Image.Resampling.BICUBIC)
+
+
+def gradient(top_a, bot_a, top_h=760, bot_h=900):
+    g = Image.new("L", (1, H), 0)
+    for y in range(H):
+        a = 0
+        if y < top_h:
+            a = top_a * (1 - y / top_h) ** 1.6
+        if y > H - bot_h:
+            a = max(a, bot_a * ((y - (H - bot_h)) / bot_h) ** 1.4)
+        g.putpixel((0, y), int(a))
+    return g.resize((W, H))
+
+
+SHADE_HOOK = None
+SHADE_ROOM = None
+
+
+def shade(frame, mask):
+    dark = Image.new("RGB", (W, H), (10, 14, 24))
+    return Image.composite(dark, frame, mask)
+
+
+def with_shadow(o, blur=9, strength=0.8):
+    """Soft dark halo under the text so it reads on bright photos."""
+    a = o.getchannel("A").filter(ImageFilter.GaussianBlur(blur)).point(lambda v: min(255, int(v * strength * 1.6)))
+    sh = Image.new("RGBA", (W, H), (8, 10, 16, 0))
+    sh.putalpha(a)
+    return Image.alpha_composite(sh, o)
+
+
+def fit(d, text, mk, size, maxw):
+    f = mk(size)
+    while d.textlength(text, font=f) > maxw and size > 60:
+        size -= 4
+        f = mk(size)
+    return f
+
+
+def hook_overlay(cfg):
+    o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(o)
+    tracked(d, (W / 2, 175), cfg["hook_eyebrow"].upper(), F_EYEBROW(28), GOLD, 5.5, "m")
+    y = 300
+    for line in cfg["hook_lines"]:
+        d.text((W / 2, y), line, font=fit(d, line, F_HEAD, 106, 960), fill=WHITE, anchor="ms")
+        y += 108
+    if cfg.get("hook_sub"):
+        d.line((W / 2 - 40, y - 52, W / 2 + 40, y - 52), fill=GOLD, width=2)
+        d.text((W / 2, y + 22), cfg["hook_sub"], font=F_ITAL(64), fill=GOLD, anchor="ms")
+    return with_shadow(o)
+
+
+def room_overlay(eyebrow, title):
+    o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(o)
+    tracked(d, (92, 1300), eyebrow.upper(), F_EYEBROW(28), GOLD, 5.5)
+    d.text((88, 1415), title, font=fit(d, title, F_HEAD, 106, 920), fill=WHITE, anchor="ls")
+    d.line((92, 1478, 192, 1478), fill=GOLD, width=2)
+    return with_shadow(o)
+
+
+def end_card(cfg):
+    bg = Image.open(os.path.join(REPO, cfg["end_bg"])).convert("RGB")
+    bg = kenburns(bg, 0.5, cfg.get("end_bg_x", 0.5), cfg.get("end_bg_x", 0.5), 1.0, 1.0)
+    bg = bg.filter(ImageFilter.GaussianBlur(18))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (14, 19, 32)), 0.8)
+    d = ImageDraw.Draw(bg)
+    logo = Image.open(os.path.join(REPO, cfg["logo"])).convert("RGBA")
+    lw = 172
+    logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.Resampling.LANCZOS)
+    bg.paste(logo, ((W - lw) // 2, 380), logo)
+    ly = 380 + logo.height
+    tracked(d, (W / 2, 680), cfg["cta_brand"].upper(), F_EYEBROW(29), GOLD, 5, "m")
+    g = cfg["greeting"]
+    d.text((W / 2, 865), g[0], font=F_HEAD(112), fill=WHITE, anchor="ms")
+    d.text((W / 2, 990), g[1], font=F_ITAL(74), fill=GOLD, anchor="ms")
+    d.line((W / 2 - 50, 1062, W / 2 + 50, 1062), fill=GOLD, width=2)
+    y = 1140
+    for line in g[2:]:
+        d.text((W / 2, y), line, font=F_BODY(37), fill=WHITE, anchor="ms")
+        y += 58
+    return bg
+
+
+def build(name, preview=False):
+    cfg = REELS[name]
+    top = gradient(235, 40, top_h=900, bot_h=500)
+    box = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(box).rectangle((-200, 1200, 1060, 1530), fill=125)
+    box = box.filter(ImageFilter.GaussianBlur(90))
+    bottom = ImageChops.lighter(gradient(60, 215, top_h=420, bot_h=1000), box)
+    segs = []  # (duration, frame_fn)
+
+    hook = cfg["hook"]
+    himg = Image.open(os.path.join(REPO, hook[0])).convert("RGB")
+    hov = hook_overlay(cfg)
+
+    def hook_fn(t, himg=himg, hov=hov):
+        f = shade(kenburns(himg, t, hook[1], hook[2]), top)
+        f.paste(hov, (0, 0), hov)
+        return f
+
+    segs.append((cfg.get("hook_dur", 2.8), hook_fn))
+
+    for path, x0, x1, eyebrow, title in cfg["rooms"]:
+        img = Image.open(os.path.join(REPO, path)).convert("RGB")
+        ov = room_overlay(eyebrow, title)
+
+        def fn(t, img=img, ov=ov, x0=x0, x1=x1):
+            f = shade(kenburns(img, t, x0, x1), bottom)
+            a = min(1.0, max(0.0, (t - 0.12) / 0.18))
+            if a > 0:
+                o = ov.copy()
+                o.putalpha(o.getchannel("A").point(lambda v: int(v * a)))
+                f.paste(o, (0, 0), o)
+            return f
+
+        segs.append((cfg.get("room_dur", 2.4), fn))
+
+    card = end_card(cfg)
+    segs.append((cfg.get("end_dur", 3.2), lambda t: card))
+
+    if preview:
+        os.makedirs(os.path.join(OUT, "preview"), exist_ok=True)
+        for i, (dur, fn) in enumerate(segs):
+            for t in (0.0, 0.6):
+                fn(t).resize((360, 640)).save(os.path.join(OUT, "preview", f"{name}_{i}_{t}.png"))
+        return
+
+    os.makedirs(OUT, exist_ok=True)
+    out = os.path.join(OUT, name + ".mp4")
+    total = sum(d for d, _ in segs) - XF * (len(segs) - 1)
+    n = round(total * FPS)
+    starts, s = [], 0.0
+    for d, _ in segs:
+        starts.append(s)
+        s += d - XF
+    ff = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+         "-r", str(FPS), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+         "-shortest", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "64k", "-movflags", "+faststart", out],
+        stdin=subprocess.PIPE)
+    for k in range(n):
+        tt = k / FPS
+        active = [(i, (tt - starts[i]) / segs[i][0]) for i in range(len(segs))
+                  if starts[i] <= tt < starts[i] + segs[i][0]]
+        i, p = active[-1]
+        frame = segs[i][1](min(p, 1.0))
+        if len(active) > 1 and i > 0:
+            j, q = active[0]
+            a = (tt - starts[i]) / XF
+            frame = Image.blend(segs[j][1](min(q, 1.0)), frame, min(1.0, a))
+        ff.stdin.write(frame.tobytes())
+    ff.stdin.close()
+    ff.wait()
+    print("done", out, f"{total:.2f}s", n, "frames")
+
+
+HS = "holiday-staging/grandeur/"
+REELS = {
+    "grandeur_holiday_aerial": dict(
+        hook=(HS + "Holiday Exterior 12-13-26.jpeg", 0.28, 0.40),
+        hook_eyebrow="Holidays at The Grandeur",
+        hook_lines=["Imagine pulling", "in to this."],
+        hook_sub=None,
+        rooms=[
+            (HS + "Holiday Exterior 12-13-26.jpeg", 0.50, 0.72, "Falcon Estates · Rochester Hills", "Lit for the Season"),
+            (HS + "Foyer Staged.jpg", 0.55, 0.62, "The Foyer", "Come On In"),
+            (HS + "Family Room Holiday.jpg", 0.04, 0.18, "The Family Room", "Fire's Going"),
+            (HS + "Kitchen Holiday 2.jpg", 0.50, 0.60, "The Kitchen", "Save Room for Dessert"),
+            (HS + "Dining Room Holiday.jpg", 0.58, 0.48, "The Dining Room", "Room for Everyone"),
+            (HS + "Primary Suite 1.jpg", 0.52, 0.62, "The Primary Suite", "Sleep In Tomorrow"),
+        ],
+        logo="public/assets/lr-logo-badge.png",
+        cta_brand="L&R Homes, Inc.  ·  Rochester Hills",
+        greeting=["Happy Holidays", "from our family to yours.",
+                  "Wishing you a warm and", "happy new year."],
+        end_bg=HS + "Holiday Exterior 12-13-26.jpeg", end_bg_x=0.35,
+    ),
+}
+
+if __name__ == "__main__":
+    build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")
