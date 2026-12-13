@@ -880,7 +880,7 @@ const GRANDEUR_BODY = `
     </div>
     <div class="intro-rule-v"></div>
     <div>
-      <p class="intro-body">Nestled within the prestigious Falcon Estates subdivision and bordered by a serene 10-acre nature preserve, The Grandeur is a masterwork of upscale European-inspired architecture &mdash; crafted by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
+      <p class="intro-body">Nestled within the prestigious Falcon Estates subdivision &mdash; with a small conservation easement of open space along its west side, and the community&rsquo;s 10-acre nature preserve just a quarter mile away &mdash; The Grandeur is a masterwork of upscale European-inspired architecture &mdash; crafted by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
       <p class="intro-body">Spanning 4,170 square feet of finished living space across two beautifully appointed floors, plus a full basement and a generous three-car garage, every detail of this home has been designed for discerning buyers who expect nothing less than extraordinary.</p>
       <p class="intro-body">Located in the sought-after Rochester School District and served by Detroit City Water &amp; Sewer &mdash; The Grandeur represents the pinnacle of new construction in Oakland County.</p>
     </div>
@@ -1175,7 +1175,7 @@ const GRANDEUR_BODY = `
       <div class="community-item">
         <div class="ci-label">Natural Setting</div>
         <div class="ci-title">10-Acre Nature Preserve</div>
-        <div class="ci-body">Falcon Estates is nestled alongside a protected 10-acre nature preserve &mdash; providing residents with rare green space, privacy buffers, and the quiet beauty of mature Michigan landscape right outside their front door.</div>
+        <div class="ci-body">Falcon Estates includes its own protected 10-acre nature preserve, about a quarter mile from The Grandeur &mdash; rare green space and the quiet beauty of mature Michigan landscape, a short walk from home.</div>
       </div>
       <div class="community-item">
         <div class="ci-label">Infrastructure</div>
