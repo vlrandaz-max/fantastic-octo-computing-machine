@@ -300,6 +300,13 @@ Opens on the new holiday-staged twilight aerial (`holiday-staging/grandeur/Holid
 >
 > Snow and holiday décor virtually staged.
 
+**Caption for version B** (`grandeur_holiday_aerial_b_specs.mp4`, the facts-first Trial Reel)
+> 4 bed. 4.5 bath. 4,170 sq ft. Move-in ready in Falcon Estates, Rochester Hills. The Grandeur has tumbled brick and limestone outside, a two-story family room and gourmet kitchen inside, a 3-car garage and full basement, and a small nature preserve alongside for added privacy. And Falcon Estates itself is nestled within a 10-acre nature preserve, a short walk away. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+>
+> Snow and holiday décor virtually staged.
+
+**IG hashtags (version B):** `#NewConstruction #RochesterHillsMI #FalconEstates #LuxuryHomes #MoveInReady`
+
 **IG hashtags:** `#HomeForTheHolidays #FalconEstates #RochesterHillsMI #DroneShot #HappyHolidays`
 
 **FB hashtags:** `#HomeForTheHolidays #HappyHolidays #HolidayHome #HolidayDecor #WinterHome #DroneShot #TwilightPhotography #CozyHome #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate`
