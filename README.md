@@ -424,10 +424,10 @@ Cozy-day story reel. Opens on "First snow at The Majestic." over the snow-dusted
 - [ ] Posted to IG
 - [ ] Posted to FB
 
-Non-denominational holiday reel from the Gemini holiday-staged Heritage photos in `holiday-staging/heritage/`. Opens on "Come in from the cold." over the snowy front at twilight with **4 bed · 3 bath · 3,143 sq ft** on screen, then Boots Off, Coats Up (drop zone), Fire's Going (family room fireplace), Dinner's On (dinette), Lights Down Low (primary suite), and the Town Properties "Happy Holidays" card with **DM "TOUR" for a private showing** and landrhomes.com/heritage. 14.4 seconds, 1080×1920; use frame 1 as the cover.
+Non-denominational holiday reel from the Gemini holiday-staged Heritage photos in `holiday-staging/heritage/`. Opens on "Come in from the cold." over the snowy front at twilight with **4 bed · 3 bath · 3,143 sq ft** on screen, then Boots Off, Coats Up (drop zone), Fire's Going (family room fireplace), Cookies Are Out (kitchen island), Dinner's On (dinette), Lights Down Low (primary suite), and the Town Properties "Happy Holidays" card with **DM "TOUR" for a private showing** and landrhomes.com/heritage. 16.4 seconds, 1080×1920; use frame 1 as the cover.
 
 **Caption**
-> Come in from the cold. Boots off and coats up in the drop zone, the fire going in the family room, dinner on in the dinette — and lights down low in the primary suite upstairs. The Heritage in Pine Woods, Rochester Hills: a stone-front colonial with 4 bed, 3 bath and 3,143 sq ft, ready for immediate occupancy. Warm wishes from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
+> Come in from the cold. Boots off and coats up in the drop zone, the fire going in the family room, cookies out on the kitchen island, dinner on in the dinette — and lights down low in the primary suite upstairs. The Heritage in Pine Woods, Rochester Hills: a stone-front colonial with 4 bed, 3 bath and 3,143 sq ft, ready for immediate occupancy. Warm wishes from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
 >
 > Snow and seasonal décor virtually staged.
 
@@ -446,10 +446,10 @@ Non-denominational holiday reel from the Gemini holiday-staged Heritage photos i
 - [ ] Posted to IG
 - [ ] Posted to FB
 
-Hosting-angle holiday reel. Opens on "Room for the whole family this year." over the angled snowy front (lit birch tree, garland on the arched entry) with **4 bed · 3 bath · immediate occupancy** on screen, then Lit for the Season (front and garage), Everyone at One Table (dinette), Gather by the Fire (family room), A Hook for Every Coat (drop zone), and the Town Properties "Happy Holidays" card with the tour call to action and landrhomes.com/heritage. 14.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reel 21.
+Hosting-angle holiday reel. Opens on "Room for the whole family this year." over the angled snowy front (lit birch tree, garland on the arched entry) with **4 bed · 3 bath · immediate occupancy** on screen, then Lit for the Season (front and garage), Everyone at One Table (dinette), Room to Cook Together (kitchen), Gather by the Fire (family room), A Hook for Every Coat (drop zone), and the Town Properties "Happy Holidays" card with the tour call to action and landrhomes.com/heritage. 16.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reel 21.
 
 **Caption**
-> Room for the whole family this year. Four bedrooms, a dinette with a seat for everyone, a fireplace to gather around and a drop zone with a hook for every coat. The Heritage is a stone-front colonial in Pine Woods, Rochester Hills — 3,143 sq ft, 4 bed, 3 bath, ready for immediate occupancy. Happy holidays from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
+> Room for the whole family this year. Four bedrooms, a dinette with a seat for everyone, a kitchen with room to cook together, a fireplace to gather around and a drop zone with a hook for every coat. The Heritage is a stone-front colonial in Pine Woods, Rochester Hills — 3,143 sq ft, 4 bed, 3 bath, ready for immediate occupancy. Happy holidays from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
 >
 > Snow and seasonal décor virtually staged.
 
