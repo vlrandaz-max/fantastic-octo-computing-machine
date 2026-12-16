@@ -11,6 +11,13 @@ IG hashtag sets are trimmed to 5. FB sets are the full list (FB doesn't need the
 - Holiday content must stay non-denominational (there's a mosque next door): no Christmas trees, stars, Santa, religious symbols or "Merry Christmas".
 - `holiday-staging/majestic/Great Room Holiday.jpg` is off-limits (Gemini added a fireplace that isn't there).
 
+**The Heritage — listing facts:**
+- 3110 Raffler Dr, Lot 7, Pine Woods, Rochester Hills, MI 48309. Colonial with a stone elevation, built by Town Properties, LLC. Ready for immediate occupancy. Page: landrhomes.com/heritage
+- 3,143 sq ft total habitable. 4 bedrooms, 3 baths, 3-car garage, 18-foot foyer.
+- First floor: foyer, family room, kitchen, dinette, command center, walk-in pantry, library, mud room, laundry, bath. Second floor: primary suite (stepped ceiling, walk-in closet, bath with soaking tub and oversized shower), bedrooms 2–4, shared bath.
+- Same non-denominational rule as The Majestic (same street).
+- `holiday-staging/heritage/Primary Bedroom.jpeg` has a small ornamented evergreen left of the bed: only use it framed on the bed side (x = 1.0 in the builder), never the full photo.
+
 ---
 
 ## 1. `majestic_kitchen.mp4` — The Majestic, kitchen
@@ -409,3 +416,47 @@ Cozy-day story reel. Opens on "First snow at The Majestic." over the snow-dusted
 **Pin as first comment:** Perfect first-snow day: stay in the nook with coffee, or bake something?
 
 **DM automation:** trigger — "Warm wishes from Town Properties! Want the private video tour + spec sheet for The Majestic? Reply YES." · YES reply — "Here's The Majestic's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 21. `heritage_come_in.mp4` — Come in from the cold (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Non-denominational holiday reel from the Gemini holiday-staged Heritage photos in `holiday-staging/heritage/`. Opens on "Come in from the cold." over the snowy front at twilight with **4 bed · 3 bath · 3,143 sq ft** on screen, then Boots Off, Coats Up (drop zone), Fire's Going (family room fireplace), Dinner's On (dinette), Lights Down Low (primary suite), and the Town Properties "Happy Holidays" card with **DM "TOUR" for a private showing** and landrhomes.com/heritage. 14.4 seconds, 1080×1920; use frame 1 as the cover.
+
+**Caption**
+> Come in from the cold. Boots off and coats up in the drop zone, the fire going in the family room, dinner on in the dinette — and lights down low in the primary suite upstairs. The Heritage in Pine Woods, Rochester Hills: a stone-front colonial with 4 bed, 3 bath and 3,143 sq ft, ready for immediate occupancy. Warm wishes from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
+>
+> Snow and seasonal décor virtually staged.
+
+**IG hashtags:** `#HappyHolidays #PineWoodsRochesterHills #RochesterHillsMI #CozyHome #ImmediateOccupancy`
+
+**FB hashtags:** `#HappyHolidays #SeasonsGreetings #WarmWishes #WinterHome #CozyHome #HomeForTheHolidays #MudroomGoals #ColonialHome #ImmediateOccupancy #NewConstructionHomes #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #HomeBuildersMichigan #OaklandCountyRealEstate`
+
+**Pin as first comment:** First stop after coming in from the cold: the fireplace or the kitchen?
+
+**DM automation:** trigger — "Warm wishes from Town Properties! Want the private video tour + spec sheet for The Heritage? Reply YES." · YES reply — "Here's The Heritage's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 22. `heritage_whole_family.mp4` — Room for the whole family this year (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Hosting-angle holiday reel. Opens on "Room for the whole family this year." over the angled snowy front (lit birch tree, garland on the arched entry) with **4 bed · 3 bath · immediate occupancy** on screen, then Lit for the Season (front and garage), Everyone at One Table (dinette), Gather by the Fire (family room), A Hook for Every Coat (drop zone), and the Town Properties "Happy Holidays" card with the tour call to action and landrhomes.com/heritage. 14.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reel 21.
+
+**Caption**
+> Room for the whole family this year. Four bedrooms, a dinette with a seat for everyone, a fireplace to gather around and a drop zone with a hook for every coat. The Heritage is a stone-front colonial in Pine Woods, Rochester Hills — 3,143 sq ft, 4 bed, 3 bath, ready for immediate occupancy. Happy holidays from all of us at Town Properties. Comment or DM "TOUR" for a private showing.
+>
+> Snow and seasonal décor virtually staged.
+
+**IG hashtags:** `#HappyHolidays #PineWoodsRochesterHills #RochesterHillsMI #FamilyHome #ImmediateOccupancy`
+
+**FB hashtags:** `#HappyHolidays #HolidayHosting #SeasonsGreetings #FamilyHome #WinterHome #HomeForTheHolidays #ColonialHome #FourBedroomHome #ImmediateOccupancy #NewConstructionHomes #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #HomeBuildersMichigan #OaklandCountyRealEstate`
+
+**Pin as first comment:** Who's hosting this year — and how many coats will be on those hooks?
+
+**DM automation:** trigger — "Happy holidays from Town Properties! Want the private video tour + spec sheet for The Heritage? Reply YES." · YES reply — "Here's The Heritage's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"

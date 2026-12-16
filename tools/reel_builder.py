@@ -326,5 +326,40 @@ REELS["majestic_first_snow"] = dict(
     ],
 )
 
+HE = "holiday-staging/heritage/"
+_HER = dict(
+    _TOWN,
+    end_bg=HE + "Front Straight.jpeg", end_bg_x=0.25,
+    cta_url="landrhomes.com/heritage",
+)
+# "Primary Bedroom.jpeg" has a small ornamented evergreen left of the bed —
+# keep that photo framed at x=1.0 (bed side only) so it never shows.
+REELS["heritage_come_in"] = dict(
+    _HER,
+    hook=(HE + "Front Straight.jpeg", 0.12, 0.28),
+    hook_eyebrow="The Heritage  ·  Pine Woods, Rochester Hills",
+    hook_lines=["Come in", "from the cold."],
+    hook_facts="4 Bed  ·  3 Bath  ·  3,143 Sq Ft",
+    rooms=[
+        (HE + "Drop Zone.jpeg", 0.00, 0.14, "The Drop Zone", "Boots Off, Coats Up"),
+        (HE + "Family Room.jpeg", 0.62, 0.78, "The Family Room", "Fire's Going"),
+        (HE + "Dinette+Family room.jpeg", 0.28, 0.42, "The Dinette", "Dinner's On"),
+        (HE + "Primary Bedroom.jpeg", 1.0, 1.0, "The Primary Suite", "Lights Down Low"),
+    ],
+)
+REELS["heritage_whole_family"] = dict(
+    _HER,
+    hook=(HE + "Front Angled.jpeg", 0.30, 0.46),
+    hook_eyebrow="The Heritage  ·  Pine Woods, Rochester Hills",
+    hook_lines=["Room for the whole", "family this year."],
+    hook_facts="4 Bed  ·  3 Bath  ·  Immediate Occupancy",
+    rooms=[
+        (HE + "Front Straight.jpeg", 0.62, 0.40, "Pine Woods  ·  Rochester Hills", "Lit for the Season"),
+        (HE + "Dinette+Family room.jpeg", 0.46, 0.30, "The Dinette", "Everyone at One Table"),
+        (HE + "Family Room.jpeg", 0.80, 0.64, "The Family Room", "Gather by the Fire"),
+        (HE + "Drop Zone.jpeg", 0.16, 0.02, "The Drop Zone", "A Hook for Every Coat"),
+    ],
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")
