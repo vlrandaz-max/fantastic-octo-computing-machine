@@ -311,7 +311,7 @@ REELS["grandeur_holiday_hosting"] = dict(
 )
 REELS["grandeur_upstairs_retreat"] = dict(
     _GR,
-    hook=(HS + "Holiday Exterior 12-16-26.jpeg", 0.50, 0.62),
+    hook=(HS + "Holiday Exterior Twilight 12-17-26.jpeg", 0.50, 0.62),
     hook_lines=["When the guests", "finally go home."],
     rooms=[
         (HS + "Upper Sitting Room.jpeg", 0.50, 0.50, "Overlooking the Foyer", "Up to the Primary Suite"),
@@ -320,7 +320,7 @@ REELS["grandeur_upstairs_retreat"] = dict(
         (HS + "Primary Suite -2nd angle.jpeg", 0.52, 0.66, "The Primary Suite", "Coffered & Cozy"),
         (HS + "Primary Bath.jpeg", 0.80, 0.96, "The Spa Bath", "A Long, Warm Soak"),
     ],
-    end_bg=HS + "Holiday Exterior 12-16-26.jpeg", end_bg_x=0.55,
+    end_bg=HS + "Holiday Exterior Twilight 12-17-26.jpeg", end_bg_x=0.55,
 )
 
 MS = "holiday-staging/majestic/"
