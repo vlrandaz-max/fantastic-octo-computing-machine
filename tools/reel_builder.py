@@ -299,7 +299,7 @@ _GR = dict(
 )
 REELS["grandeur_holiday_hosting"] = dict(
     _GR,
-    hook=(HS + "Holiday Exterior Rear 12-16-26.jpeg", 0.40, 0.54),
+    hook=(HS + "Holiday Exterior 12-16-26.jpeg", 0.64, 0.52),
     hook_lines=["Built for hosting", "the holidays."],
     rooms=[
         (HS + "Kitchen Holiday Prep.jpeg", 0.30, 0.48, "The Prep Kitchen", "Cookies by the Tray"),
