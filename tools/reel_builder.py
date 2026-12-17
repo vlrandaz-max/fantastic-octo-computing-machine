@@ -149,8 +149,13 @@ def end_card(cfg):
     bg = Image.blend(bg, Image.new("RGB", (W, H), (14, 19, 32)), 0.8)
     d = ImageDraw.Draw(bg)
     logo = Image.open(os.path.join(REPO, cfg["logo"])).convert("RGBA")
-    lw = 172
+    lw = cfg.get("logo_w", 172)
     logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.Resampling.LANCZOS)
+    if cfg.get("logo_circle"):
+        m = Image.new("L", (lw * 4, logo.height * 4), 0)
+        ImageDraw.Draw(m).ellipse((6, 6, lw * 4 - 6, logo.height * 4 - 6), fill=255)
+        m = m.resize(logo.size, Image.Resampling.LANCZOS)
+        logo.putalpha(ImageChops.multiply(logo.getchannel("A"), m))
     bg.paste(logo, ((W - lw) // 2, 380), logo)
     ly = 380 + logo.height
     tracked(d, (W / 2, 680), cfg["cta_brand"].upper(), F_EYEBROW(29), GOLD, 5, "m")
@@ -283,6 +288,114 @@ REELS["grandeur_holiday_aerial_b_specs"] = dict(
     hook_facts="Falcon Estates  ·  Move-In Ready")
 REELS["grandeur_holiday_aerial_c_preserve"] = dict(
     _A, hook_lines=["A neighborhood nestled", "in a 10-acre preserve."])
+
+# Grandeur round 2 (Dec 2026) -- photos in holiday-staging/grandeur/, checked
+# against their originals for drift. Preserve wording: see README listing facts.
+_GR = dict(
+    logo=_A["logo"], cta_brand=_A["cta_brand"], greeting=_A["greeting"],
+    cta_line=_A["cta_line"], cta_url=_A["cta_url"],
+    hook_eyebrow="The Grandeur  \u00b7  Rochester Hills, MI",
+    hook_facts="4 Bed  \u00b7  4.5 Bath  \u00b7  4,170 Sq Ft",
+)
+REELS["grandeur_holiday_hosting"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior Rear 12-16-26.jpeg", 0.40, 0.54),
+    hook_lines=["Built for hosting", "the holidays."],
+    rooms=[
+        (HS + "Kitchen Holiday Prep.jpeg", 0.30, 0.48, "The Prep Kitchen", "Cookies by the Tray"),
+        (HS + "Butlers Pantry.jpeg", 0.00, 0.06, "The Butler's Pantry", "Bubbly on Standby"),
+        (HS + "Flex room.jpeg", 0.35, 0.65, "The Flex Room", "Holiday Mission Control"),
+        (HS + "Holiday Exterior Rear 12-16-26.jpeg", 0.70, 0.56, "Out Back  \u00b7  Falcon Estates", "The Whole Yard Glows"),
+    ],
+    end_bg=HS + "Holiday Exterior Rear 12-16-26.jpeg", end_bg_x=0.5,
+)
+REELS["grandeur_upstairs_retreat"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior 12-16-26.jpeg", 0.50, 0.62),
+    hook_lines=["When the guests", "finally go home."],
+    rooms=[
+        (HS + "Upper Sitting Room.jpeg", 0.50, 0.50, "Overlooking the Foyer", "Up to the Primary Suite"),
+        (HS + "Primary Sitting Area.jpeg", 0.62, 0.80, "The Primary Sitting Area", "Curl Up by the Window"),
+        (HS + "Coffee Station.jpeg", 0.50, 0.50, "Primary Closet Coffee Nook", "Cocoa, No Stairs Needed"),
+        (HS + "Primary Suite -2nd angle.jpeg", 0.52, 0.66, "The Primary Suite", "Coffered & Cozy"),
+        (HS + "Primary Bath.jpeg", 0.80, 0.96, "The Spa Bath", "A Long, Warm Soak"),
+    ],
+    end_bg=HS + "Holiday Exterior 12-16-26.jpeg", end_bg_x=0.55,
+)
+
+MS = "holiday-staging/majestic/"
+_TOWN = dict(
+    logo="public/assets/town-properties-logo.png", logo_w=210, logo_circle=True,
+    cta_brand="Town Properties  ·  Pine Woods",
+    greeting=["Happy Holidays", "from our family to yours.",
+              "Warm wishes for the season", "and the new year."],
+    end_bg=MS + "Holiday Exterior.jpg", end_bg_x=0.42,
+    cta_line="DM \u201cTOUR\u201d for a private showing",
+    cta_url="landrhomes.com/majestic",
+)
+REELS["majestic_holiday_hosting"] = dict(
+    _TOWN,
+    hook=(MS + "Holiday Exterior.jpg", 0.30, 0.42),
+    hook_eyebrow="The Majestic  ·  Pine Woods, Rochester Hills",
+    hook_lines=["Room for everyone", "this season."],
+    hook_facts="3 Bed  ·  3.1 Bath  ·  2,662 Sq Ft",
+    rooms=[
+        (MS + "Kitchen Holiday.jpg", 0.20, 0.36, "The Kitchen", "Cook for a Crowd"),
+        (MS + "Dining Room Holiday.jpg", 0.62, 0.48, "The Dining Room", "A Seat for Everyone"),
+        (MS + "Breakfast Nook Holiday2.jpg", 0.08, 0.24, "The Breakfast Nook", "Coffee the Morning After"),
+        (MS + "Primary Bedroom Holiday.jpg", 1.0, 0.95, "First-Floor Primary Suite", "Your Own Retreat"),
+    ],
+)
+REELS["majestic_first_snow"] = dict(
+    _TOWN,
+    hook=(MS + "Holiday Exterior.jpg", 0.52, 0.40),
+    hook_eyebrow="The Majestic  ·  Pine Woods, Rochester Hills",
+    hook_lines=["First snow at", "The Majestic."],
+    hook_facts="3 Bed  ·  3.1 Bath  ·  Immediate Occupancy",
+    rooms=[
+        (MS + "Breakfast Nook Holiday.jpg", 0.10, 0.24, "The Breakfast Nook", "Nowhere to Be"),
+        (MS + "Kitchen Holiday.jpg", 0.86, 0.70, "The Kitchen", "Fresh Bread & Cocoa"),
+        (MS + "Primary Bedroom Holiday.jpg", 0.95, 1.0, "First-Floor Primary Suite", "Early Night In"),
+        (MS + "Holiday Exterior.jpg", 0.62, 0.50, "Pine Woods  ·  Rochester Hills", "Porch Light's On"),
+    ],
+)
+
+HE = "holiday-staging/heritage/"
+_HER = dict(
+    _TOWN,
+    end_bg=HE + "Front Straight.jpeg", end_bg_x=0.25,
+    cta_url="landrhomes.com/heritage",
+)
+# "Primary Bedroom.jpeg" has a small ornamented evergreen left of the bed —
+# keep that photo framed at x=1.0 (bed side only) so it never shows.
+REELS["heritage_come_in"] = dict(
+    _HER,
+    hook=(HE + "Front Straight.jpeg", 0.12, 0.28),
+    hook_eyebrow="The Heritage  ·  Pine Woods, Rochester Hills",
+    hook_lines=["Come in", "from the cold."],
+    hook_facts="4 Bed  ·  3 Bath  ·  3,143 Sq Ft",
+    rooms=[
+        (HE + "Drop Zone.jpeg", 0.00, 0.14, "The Drop Zone", "Boots Off, Coats Up"),
+        (HE + "Family Room.jpeg", 0.62, 0.78, "The Family Room", "Fire's Going"),
+        (HE + "Kitchen.jpeg", 0.68, 0.80, "The Kitchen", "Cookies Are Out"),
+        (HE + "Dinette+Family room.jpeg", 0.28, 0.42, "The Dinette", "Dinner's On"),
+        (HE + "Primary Bedroom.jpeg", 1.0, 1.0, "The Primary Suite", "Lights Down Low"),
+    ],
+)
+REELS["heritage_whole_family"] = dict(
+    _HER,
+    hook=(HE + "Front Angled.jpeg", 0.30, 0.46),
+    hook_eyebrow="The Heritage  ·  Pine Woods, Rochester Hills",
+    hook_lines=["Room for the whole", "family this year."],
+    hook_facts="4 Bed  ·  3 Bath  ·  Immediate Occupancy",
+    rooms=[
+        (HE + "Front Straight.jpeg", 0.62, 0.40, "Pine Woods  ·  Rochester Hills", "Lit for the Season"),
+        (HE + "Dinette+Family room.jpeg", 0.46, 0.30, "The Dinette", "Everyone at One Table"),
+        (HE + "Kitchen.jpeg", 0.30, 0.50, "The Kitchen", "Room to Cook Together"),
+        (HE + "Family Room.jpeg", 0.80, 0.64, "The Family Room", "Gather by the Fire"),
+        (HE + "Drop Zone.jpeg", 0.16, 0.02, "The Drop Zone", "A Hook for Every Coat"),
+    ],
+)
 
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")

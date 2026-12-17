@@ -314,3 +314,49 @@ Opens on the new holiday-staged twilight aerial (`holiday-staging/grandeur/Holid
 **Pin as first comment:** First thing you'd do after pulling in: light the fire, or check what's on the island?
 
 **DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 15. `grandeur_holiday_hosting.mp4` — Built for hosting the holidays (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Fourth holiday reel, from the round-2 holiday staging (`holiday-staging/grandeur/`, Dec 16, 2026). Opens on "Built for hosting the holidays." with the 4 bed · 4.5 bath · 4,170 sq ft facts over the new snowy dusk rear aerial (roofline lights, lit trees in the yard), then Cookies by the Tray (prep kitchen with the farmhouse sink), Bubbly on Standby (butler's pantry), Holiday Mission Control (flex room with built-in desk and cabinetry), The Whole Yard Glows (back to the rear aerial), and the L&R Homes "Happy Holidays" card with "DM “TOUR” for a private showing" and landrhomes.com/grandeur. 14.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days apart from reels 12–14. Built with `tools/reel_builder.py`.
+
+**Caption**
+> Hosting this year? The Grandeur has the back-of-house most homes skip: a separate prep kitchen with a farmhouse sink for the cookie trays, a butler's pantry to keep the bubbly cold and the glasses close, and a flex room with a built-in desk for the lists, the RSVPs and the wrapping. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+>
+> Snow and holiday décor virtually staged.
+
+**IG hashtags:** `#HolidayHosting #FalconEstates #RochesterHillsMI #ButlersPantry #HappyHolidays`
+
+**FB hashtags:** `#HolidayHosting #HappyHolidays #ButlersPantry #PrepKitchen #HolidayBaking #HolidayDecor #EntertainingAtHome #HomeOffice #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate`
+
+**Pin as first comment:** Be honest: which room would you hide in during the party — the prep kitchen or the butler's pantry?
+
+**DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+---
+
+## 16. `grandeur_upstairs_retreat.mp4` — When the guests finally go home (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Fifth holiday reel, also from round 2. Opens on "When the guests finally go home." with the facts over the new snowy daytime front aerial (wreath and garland on the entry), then heads upstairs: Up to the Primary Suite (the sitting area overlooking the foyer, garland on the rail), Curl Up by the Window (primary sitting area under the arched window), Cocoa, No Stairs Needed (the coffee nook in the primary closet), Coffered & Cozy (primary suite), A Long, Warm Soak (spa bath), and the L&R Homes "Happy Holidays" card with the tour call to action. 16.4 seconds, 1080×1920; use frame 1 as the cover. Post a few days after reel 15 — the two work as a pair (downstairs hosting, then upstairs retreat).
+
+Note: the windows in the primary suite and spa bath still show green trees from the original summer photos. It's small in the frame; re-run those two through Gemini ("change only the view through the windows to a snowy winter scene") if you want it perfect.
+
+**Caption**
+> When the last guest heads home, the primary suite at The Grandeur is its own retreat: a private sitting area overlooking the foyer, a reading spot under the arched window, a coffee and cocoa nook built right into the closet, a coffered ceiling, and a spa bath with a soaking tub and frameless glass shower. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+>
+> Snow and holiday décor virtually staged.
+
+**IG hashtags:** `#PrimarySuite #FalconEstates #RochesterHillsMI #CozyHome #HappyHolidays`
+
+**FB hashtags:** `#PrimarySuite #HappyHolidays #CozyHome #SpaBathroom #CoffeeNook #ReadingNook #HolidayDecor #WinterHome #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate`
+
+**Pin as first comment:** After the party: soaking tub, or cocoa by the window?
+
+**DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
