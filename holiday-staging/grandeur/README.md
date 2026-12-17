@@ -37,11 +37,11 @@ Upload the results into this same folder with the names below.
 | 8 | Primary sitting area (arched window) — `grandeur-sitting-area-3.jpg` | `R2-08 Sitting Area Holiday.jpg` |
 | 9 | Primary closet coffee station (vertical) — `grandeur-coffee-nook.jpg` | `R2-09 Coffee Station Holiday.jpg` |
 | 10 | Primary suite, second angle — `grandeur-primary-suite-2.jpg` | `R2-10 Primary Suite 2 Holiday.jpg` |
+| 11 | Library / study — `library-staged.jpg` | `R2-11 Library Holiday.jpg` |
 
-Not on file for The Grandeur: a mud room / drop zone, the study, or a
-command-center photo other than the flex room. `library-staged.jpg` is in the
-site gallery but isn't confirmed as The Grandeur's study, so it's left out
-until that's confirmed.
+Not on file for The Grandeur: a mud room / drop zone, or a command-center
+photo other than the flex room. `library-staged.jpg` was confirmed by the
+owner (Dec 17, 2026) as The Grandeur's library / study.
 
 **Rules (paste first, every time):**
 
@@ -93,6 +93,11 @@ until that's confirmed.
 10. **Primary suite, second angle:** Fresh evergreen garland with warm white
     lights along the headboard, a plaid throw across the foot of the bed, and a
     lit candle lantern on a nightstand.
+11. **Library / study:** Fresh evergreen garland with warm white lights along
+    the tops of both bookshelves, a few wrapped gifts in kraft paper and cream
+    ribbon stacked on the desk, a mug of cocoa and an open book, a chunky knit
+    throw over one of the leather chairs, and a lit candle lantern on the bar
+    cart.
 
 **If Gemini changes the room:**
 
