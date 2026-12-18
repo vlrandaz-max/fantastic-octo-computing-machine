@@ -106,8 +106,8 @@ if os.environ.get("REEL") == "annsbury3":   # staged-photo cut (all staged photo
     SCENES = [
  ("fit", f"{AI}/annsbury-exterior-twilight.jpg", 2.6, "Move-in<br><em>ready</em>", "8424 ANNSBURY DR · SHELBY TOWNSHIP", "Photo digitally enhanced", 1080),
  ("fit", f"{AI}/annsbury-living-staged.jpg", 2.6, "Bright<br><em>living room</em>", "LUXURY VINYL FLOORING", "Virtually staged · furniture not included", 1080),
- ("fit", f"{AI}/annsbury-kitchen-1-staged.jpg", 2.6, "Dinette with<br><em>patio access</em>", "ROOM FOR A FULL TABLE", "Virtually staged · winter scene added", 1080),
- ("fit", f"{AI}/annsbury-kitchen-2-staged.jpg", 2.6, "Granite &amp;<br><em>maple kitchen</em>", "STAINLESS STEEL APPLIANCES", "Virtually staged · winter scene added", 1080),
+ ("fit", f"{AI}/annsbury-kitchen-1-staged.jpg", 2.6, "Dinette with<br><em>patio access</em>", "ROOM FOR A FULL TABLE", True, 1080),
+ ("fit", f"{AI}/annsbury-kitchen-2-staged.jpg", 2.6, "Granite &amp;<br><em>maple kitchen</em>", "STAINLESS STEEL APPLIANCES", True, 1080),
  ("fit", f"{AI}/annsbury-closets.jpg", 2.2, "Dual walk-in<br><em>closets</em>", "LARGE PRIMARY BEDROOM CLOSETS", False, 900),
  ("fit", f"{AI}/annsbury-3d-plan-garage-right.jpg", 2.4, "Room to<br><em>spread out</em>", "3D PLAN · LAYOUT APPROXIMATE", False, 640),
  ("end", None, 4.0, "", "", False, 0),
