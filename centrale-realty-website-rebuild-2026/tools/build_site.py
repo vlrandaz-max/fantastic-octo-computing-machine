@@ -268,7 +268,8 @@ ann_body=('<div class="lst-top lst-center"><div><span class="lst-tag">Available 
  +ann_fig("exterior-twilight","The Annsbury Drive townhouses at twilight with lit windows","The townhouses at twilight. Photo digitally enhanced.")
  +ann_fig("kitchen-1","Kitchen and dinette with a patio door and stainless steel appliances","Kitchen and dinette with a patio door.")
  +ann_fig("kitchen-2","Kitchen with maple cabinets, granite counters and stainless steel appliances","Maple cabinets, granite counters and stainless steel appliances.")
- +ann_fig("living","Bright living room with luxury vinyl flooring","Bright living room.")
+ +ann_fig("living-staged","Virtually staged living room with a sofa, rug and media console on luxury vinyl flooring","Living room. Virtually staged &middot; furniture not included.")
+ +ann_fig("living","Bright living room with luxury vinyl flooring","Living room, unfurnished.")
  +ann_fig("closets","Walk-in closet and storage closet with shelving","Closet and storage space.")+'</div>'
  '<h2>Approximate <em>Room Sizes</em></h2><table class="lst-dt"><tr><th scope="row">Primary Bedroom</th><td>16&prime;2&Prime; x 14&prime;3&Prime;</td></tr><tr><th scope="row">Bedroom 2</th><td>10&prime;8&Prime; x 12&prime;0&Prime;</td></tr><tr><th scope="row">Bedroom 3 / Den</th><td>11&prime;5&Prime; x 11&prime;4&Prime;</td></tr><tr><th scope="row">Living Room</th><td>16&prime;2&Prime; x 11&prime;4&Prime;</td></tr><tr><th scope="row">Dinette</th><td>12&prime;3&Prime; x 11&prime;0&Prime;</td></tr><tr><th scope="row">Kitchen</th><td>10&prime;8&Prime; x 11&prime;0&Prime;</td></tr></table>'
  '<h2>Lease <em>Details</em></h2><table class="lst-dt">'+"".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in ANN_ROWS)+'</table>'
