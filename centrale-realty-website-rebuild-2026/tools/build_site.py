@@ -266,11 +266,11 @@ ann_body=('<div class="lst-top lst-center"><div><span class="lst-tag">Available 
  '<h2>Take a Look <em>Inside</em></h2><div class="lst-figs lst-uniform">'
  +ann_fig("exterior","Brick and stone townhouses with attached garages on Annsbury Drive, Shelby Township","The townhouses on Annsbury Drive.")
  +ann_fig("exterior-twilight","The Annsbury Drive townhouses at twilight with lit windows","The townhouses at twilight. Photo digitally enhanced.")
- +ann_fig("kitchen-1-staged","Virtually staged dinette with a wood table and chairs beside the kitchen","Kitchen and dinette. Virtually staged &middot; furniture not included.")
+ +ann_fig("kitchen-1-staged","Virtually staged dinette with a wood table and chairs beside the kitchen","Kitchen and dinette. Virtually staged with a winter scene &middot; furniture not included.")
  +ann_fig("kitchen-1","Kitchen and dinette with a patio door and stainless steel appliances","Kitchen and dinette with a patio door, unfurnished.")
- +ann_fig("kitchen-2-staged","Kitchen with maple cabinets and granite counters, virtually staged with a fruit bowl and plant","Kitchen. Counter decor virtually staged &middot; not included.")
+ +ann_fig("kitchen-2-staged","Kitchen with maple cabinets and granite counters, virtually staged with a fruit bowl and plant","Kitchen. Virtually staged with a winter scene &middot; decor not included.")
  +ann_fig("kitchen-2","Kitchen with maple cabinets, granite counters and stainless steel appliances","Maple cabinets, granite counters and stainless steel appliances.")
- +ann_fig("living-staged","Virtually staged living room with a sofa, rug and media console on luxury vinyl flooring","Living room. Virtually staged &middot; furniture not included.")
+ +ann_fig("living-staged","Virtually staged living room with a sofa, rug and media console on luxury vinyl flooring","Living room. Virtually staged with seasonal decor &middot; furniture not included.")
  +ann_fig("living","Bright living room with luxury vinyl flooring","Living room, unfurnished.")
  +ann_fig("closets","Walk-in closet and storage closet with shelving","Closet and storage space.")+'</div>'
  '<h2>Approximate <em>Room Sizes</em></h2><table class="lst-dt"><tr><th scope="row">Primary Bedroom</th><td>16&prime;2&Prime; x 14&prime;3&Prime;</td></tr><tr><th scope="row">Bedroom 2</th><td>10&prime;8&Prime; x 12&prime;0&Prime;</td></tr><tr><th scope="row">Bedroom 3 / Den</th><td>11&prime;5&Prime; x 11&prime;4&Prime;</td></tr><tr><th scope="row">Living Room</th><td>16&prime;2&Prime; x 11&prime;4&Prime;</td></tr><tr><th scope="row">Dinette</th><td>12&prime;3&Prime; x 11&prime;0&Prime;</td></tr><tr><th scope="row">Kitchen</th><td>10&prime;8&Prime; x 11&prime;0&Prime;</td></tr></table>'
