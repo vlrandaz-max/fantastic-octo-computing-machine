@@ -266,7 +266,8 @@ ann_body=('<div class="lst-top lst-center"><div><span class="lst-tag">Available 
  '<h2>Take a Look <em>Inside</em></h2><div class="lst-figs lst-uniform">'
  +ann_fig("exterior","Brick and stone townhouses with attached garages on Annsbury Drive, Shelby Township","The townhouses on Annsbury Drive.")
  +ann_fig("exterior-twilight","The Annsbury Drive townhouses at twilight with lit windows","The townhouses at twilight. Photo digitally enhanced.")
- +ann_fig("kitchen-1","Kitchen and dinette with a patio door and stainless steel appliances","Kitchen and dinette with a patio door.")
+ +ann_fig("kitchen-1-staged","Virtually staged dinette with a wood table and chairs beside the kitchen","Kitchen and dinette. Virtually staged &middot; furniture not included.")
+ +ann_fig("kitchen-1","Kitchen and dinette with a patio door and stainless steel appliances","Kitchen and dinette with a patio door, unfurnished.")
  +ann_fig("kitchen-2","Kitchen with maple cabinets, granite counters and stainless steel appliances","Maple cabinets, granite counters and stainless steel appliances.")
  +ann_fig("living-staged","Virtually staged living room with a sofa, rug and media console on luxury vinyl flooring","Living room. Virtually staged &middot; furniture not included.")
  +ann_fig("living","Bright living room with luxury vinyl flooring","Living room, unfurnished.")
