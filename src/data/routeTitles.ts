@@ -21,7 +21,7 @@ const ROUTE_TITLES: Array<{ prefix: string; title: string }> = [
   { prefix: '/heritage', title: 'The Heritage | New Home for Sale in Rochester Hills, MI' },
   { prefix: '/pine-woods', title: 'Pine Woods | Town Properties, LLC — Rochester Hills, MI' },
   { prefix: '/contact-us', title: 'Contact Us | L&R Homes, Inc. — Rochester Hills, MI' },
-  { prefix: '/gallery', title: 'Photo Gallery | L&R Homes, Inc.' },
+  { prefix: '/gallery', title: 'Photo Gallery | L&R Homes, Inc. — Rochester Hills, MI' },
   { prefix: '/classic2', title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes' },
   { prefix: '/classic', title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes' },
   { prefix: '/simple', title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes' },

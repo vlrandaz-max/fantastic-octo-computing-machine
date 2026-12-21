@@ -112,7 +112,7 @@ const ROUTES = {
     breadcrumb: [FALCON_CRUMB, { name: 'The Madison', path: '/madison' }],
   },
   '/gallery': {
-    title: 'Photo Gallery | L&R Homes, Inc.',
+    title: 'Photo Gallery | L&R Homes, Inc. — Rochester Hills, MI',
     description:
       'Browse photography from L&R Homes’ completed and available homes across Falcon Estates and Pine Woods in Rochester Hills, Michigan.',
     breadcrumb: [{ name: 'Photo Gallery', path: '/gallery' }],
