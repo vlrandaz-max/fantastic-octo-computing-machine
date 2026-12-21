@@ -1,5 +1,6 @@
 import { COMPANY, NAV_LINKS } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { Memberships } from './Memberships';
 
 const colHeading: React.CSSProperties = {
   fontFamily: "'Jost', var(--font-body)",
@@ -64,6 +65,7 @@ export function ClassicFooter({ homeHref }: { homeHref?: string } = {}) {
           </a>
         </div>
       </div>
+      <Memberships />
       <div
         style={{
           borderTop: '1px solid var(--border)',

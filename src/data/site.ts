@@ -355,3 +355,14 @@ export const HOMES_AVAILABLE_INTRO = {
 
 export const FAIR_HOUSING_NOTE =
   'Renderings, photography, and specifications are for marketing purposes only and are subject to change. Estimated timeframes are not guaranteed and should not be considered reliable commitments. L&R Homes, Inc. is an equal opportunity builder and complies with all applicable Fair Housing laws.';
+
+/**
+ * Trade associations L&R Homes belongs to, shown along the bottom of every
+ * page. Set `logo` to a file in public/assets/ (e.g. '/assets/nahb-logo.png')
+ * once the official member logo is uploaded; until then the name shows as text.
+ */
+export const MEMBERSHIPS: { name: string; href: string; logo?: string }[] = [
+  { name: 'National Association of Home Builders', href: 'https://www.nahb.org/' },
+  { name: 'Home Builders Association of Michigan', href: 'https://www.hbam.org/' },
+  { name: 'Home Builders Association of Southeastern Michigan', href: 'https://www.builders.org/' },
+];

@@ -1,5 +1,6 @@
 import { COMPANY, NAV_LINKS } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { Memberships } from './Memberships';
 
 /** Plain, light multi-column footer matching rh.house's structure. */
 export function SimpleFooter() {
@@ -77,6 +78,7 @@ export function SimpleFooter() {
           </a>
         </div>
       </div>
+      <Memberships />
       <div
         style={{
           borderTop: '1px solid var(--border)',
