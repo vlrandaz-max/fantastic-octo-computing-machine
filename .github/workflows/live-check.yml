@@ -1,0 +1,35 @@
+# Temporary: prints raw HTTP responses (no redirects followed) from
+# landrhomes.com so server rules can be verified from outside. Read-only;
+# remove once done.
+name: Live server check
+on:
+  push:
+    branches: [claude/great-carson-0sfpwq]
+    paths: ['.github/workflows/live-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Requests
+        run: |
+          chk() { printf '%-62s ' "$*"; curl -s -o /dev/null --max-time 20 -w '%{http_code} %{content_type} -> %{redirect_url}\n' "$@" || echo "curl failed"; }
+          echo "== www (preview has the new rule; live root does not yet)"
+          chk https://www.landrhomes.com/preview/
+          chk "https://www.landrhomes.com/preview/grandeur/?a=1"
+          chk http://www.landrhomes.com/preview/
+          chk https://www.landrhomes.com/
+          echo "== http -> https"
+          chk http://landrhomes.com/
+          chk http://landrhomes.com/grandeur/
+          chk http://landrhomes.com/preview/grandeur/
+          echo "== slash + missing pages"
+          chk https://landrhomes.com/grandeur
+          chk https://landrhomes.com/preview/grandeur
+          chk https://landrhomes.com/grandeur/
+          chk https://landrhomes.com/about-us
+          echo "== WebP negotiation"
+          chk -H 'Accept: image/avif,image/webp,image/apng,image/*,*/*;q=0.8' https://landrhomes.com/assets/home/grandeur-exterior.jpg
+          chk -H 'Accept: image/png,image/*;q=0.8' https://landrhomes.com/assets/home/grandeur-exterior.jpg
+          chk -H 'Accept: image/avif,image/webp,*/*' https://landrhomes.com/assets/home/cambridge-foyer-800w.jpg
+          echo "== headers on a WebP-served image"
+          curl -s -o /dev/null -D - -H 'Accept: image/webp' https://landrhomes.com/assets/home/grandeur-exterior.jpg | grep -iE '^(http|content-type|vary|cache-control|content-length)'
