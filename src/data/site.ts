@@ -22,6 +22,8 @@ export const COMPANY = {
   phone: '(248) 656-8830',
   phoneHref: 'tel:2486568830',
   email: 'info@landrhomes.com',
+  facebook: 'https://www.facebook.com/LANDRHOMES',
+  instagram: 'https://www.instagram.com/landrhomesinc/',
   stats: [
     { value: '50+', label: 'Years of Craftsmanship' },
     { value: '1973', label: 'Founded In' },

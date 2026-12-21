@@ -47,6 +47,14 @@ export function ClassicFooter({ homeHref }: { homeHref?: string } = {}) {
             <a href={COMPANY.phoneHref} className="nav-link-hover" style={{ color: 'var(--fg2)' }}>
               {COMPANY.phone}
             </a>
+            <br />
+            <a href={COMPANY.facebook} target="_blank" rel="noopener noreferrer" className="nav-link-hover" style={{ color: 'var(--fg2)' }}>
+              Facebook
+            </a>
+            <br />
+            <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer" className="nav-link-hover" style={{ color: 'var(--fg2)' }}>
+              Instagram
+            </a>
           </p>
         </div>
         <div>
