@@ -63,8 +63,8 @@ export function ContactUsPage() {
       <PhotoHero
         slides={HERO_SLIDES}
         eyebrow="Get in Touch"
-        title="Your Next Home Awaits"
-        subtitle="Call, email, or arrange a private showing in Rochester Hills."
+        title="Schedule a Tour in Rochester Hills"
+        subtitle="Call, email, or arrange a private showing — your next home awaits."
       />
 
       <section style={{ padding: '72px 40px 88px' }}>

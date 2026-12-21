@@ -43,26 +43,26 @@ const ROUTES = {
   '/pine-woods': {
     title: 'Pine Woods | Town Properties, LLC — Rochester Hills, MI',
     description:
-      'A new development of spacious, beautifully crafted homes in Rochester Hills — ranch, split-level, and colonial floor plans by Town Properties, an L&R Homes affiliate.',
+      'New homes in Rochester Hills, Michigan — spacious ranch, split-level and colonial floor plans by Town Properties, an L&R Homes affiliate.',
     image: '/assets/pine-woods/majestic-twilight-1-wide.jpg',
     breadcrumb: [PINE_WOODS_CRUMB],
   },
   '/majestic': {
-    title: 'The Majestic | Pine Woods, Rochester Hills',
+    title: 'The Majestic | New Home for Sale in Rochester Hills, MI',
     description:
       'Classic brick & stone architecture. 2,662 sq ft, 3 bedrooms, 3-car garage — now open with immediate occupancy in Pine Woods, Rochester Hills.',
     image: '/assets/pine-woods/majestic-twilight-1.jpg',
     breadcrumb: [PINE_WOODS_CRUMB, { name: 'The Majestic', path: '/majestic' }],
   },
   '/heritage': {
-    title: 'The Heritage | Pine Woods, Rochester Hills',
+    title: 'The Heritage | New Home for Sale in Rochester Hills, MI',
     description:
       'Colonial architecture with a stone elevation. 3,143 sq ft, 4 bedrooms — move-in ready now at Lot 7, 3110 Raffler Dr, Rochester Hills.',
     image: '/assets/pine-woods/heritage-twilight-4.jpg',
     breadcrumb: [PINE_WOODS_CRUMB, { name: 'The Heritage', path: '/heritage' }],
   },
   '/grandeur': {
-    title: 'The Grandeur | Falcon Estates, Rochester Hills',
+    title: 'The Grandeur | New Home for Sale in Rochester Hills, MI',
     description:
       'A 4,170 sq ft European-inspired masterwork in Falcon Estates, a neighborhood nestled within a 10-acre nature preserve. Built by L&R Homes, Inc.',
     image: '/assets/home/grandeur-exterior-twilight.jpg',
@@ -113,7 +113,7 @@ const ROUTES = {
   // at / — but the URL itself still works for old bookmarks/links).
   // Canonicalizing it to / avoids Google indexing two identical pages.
   '/classic2': {
-    title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan',
+    title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes',
     description:
       'L&R Homes builds custom, European-inspired homes in Rochester Hills, Michigan. Fifty years of hands-on craftsmanship, from groundbreaking to move-in.',
     canonical: '/',
@@ -124,13 +124,13 @@ const ROUTES = {
   // omitting them from the sitemap, since sitemap omission alone doesn't
   // stop Google from indexing a URL it finds some other way.
   '/classic': {
-    title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan',
+    title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes',
     description:
       'L&R Homes builds custom, European-inspired homes in Rochester Hills, Michigan. Fifty years of hands-on craftsmanship, from groundbreaking to move-in.',
     noindex: true,
   },
   '/simple': {
-    title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan',
+    title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes',
     description:
       'L&R Homes builds custom, European-inspired homes in Rochester Hills, Michigan. Fifty years of hands-on craftsmanship, from groundbreaking to move-in.',
     noindex: true,
@@ -162,10 +162,15 @@ function buildPage(overrides, route) {
   html = html.replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`);
   html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`);
   html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`);
-  if (overrides.image) {
-    html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${overrides.image}$2`);
+  // Facebook, LinkedIn and others need absolute URLs for og:image/og:url.
+  const imagePath =
+    overrides.image || (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1] || '';
+  const imageUrl = /^https?:/.test(imagePath) ? imagePath : SITE_ORIGIN + imagePath.replace(/^\/?/, '/');
+  html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${imageUrl}$2`);
+  const extras = [`<meta name="twitter:image" content="${imageUrl}" />`];
+  if (route) {
+    extras.push(`<meta property="og:url" content="${SITE_ORIGIN}${overrides.canonical || route}" />`);
   }
-  const extras = [];
   if (overrides.breadcrumb) {
     extras.push(`<script type="application/ld+json">${breadcrumbJsonLd(overrides.breadcrumb)}</script>`);
   }
@@ -195,7 +200,7 @@ for (const [route, overrides] of Object.entries(ROUTES)) {
 // is written directly by Vite, not by this script's per-route loop.
 writeFileSync(indexPath, buildPage(
   {
-    title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan',
+    title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes',
     description:
       'L&R Homes builds custom, European-inspired homes in Rochester Hills, Michigan. Fifty years of hands-on craftsmanship, from groundbreaking to move-in.',
   },

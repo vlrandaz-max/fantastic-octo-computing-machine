@@ -1178,9 +1178,10 @@ button.classic-btn-primary:hover {
   outline: 2px solid #f8f4ee;
   outline-offset: 3px;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
+  /* Sit above the fixed mobile call/tour bar (shown up to 900px). */
   .hero-video-toggle {
-    bottom: 16px;
+    bottom: 84px;
     right: 16px;
   }
 }

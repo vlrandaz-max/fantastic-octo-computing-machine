@@ -347,7 +347,7 @@ export const PINE_WOODS = {
 
 export const HOMES_AVAILABLE_INTRO = {
   eyebrow: 'L&R Homes, Inc. · Custom Builder',
-  heading: 'Featuring Time-Honored Style in the Most Desirable Communities',
+  heading: 'New Construction Homes in Rochester Hills, MI',
   body: 'Come see the homes we have to offer. Each residence is thoughtfully built to the same exacting standard — available now or nearing completion in Metro Detroit’s most desirable communities. Contact us today to learn more about our current offerings.',
 } as const;
 

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ClassicNav } from './ClassicNav';
 import { SimpleFooter } from './SimpleFooter';
 import { COMPANY, NAV_LINKS } from '../../data/site';
@@ -17,6 +18,16 @@ const eyebrow: React.CSSProperties = {
  *  for literally any non-file path, so this is the only "not found" signal
  *  a visitor actually sees. */
 export function NotFoundPage() {
+  // The server answers 200 for unknown paths (see public/.htaccess), so tell
+  // search engines not to index this page while it is showing.
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, follow';
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, []);
+
   return (
     <div style={{ background: '#FFFFFF' }}>
       <ClassicNav />

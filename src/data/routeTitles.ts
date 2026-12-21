@@ -11,23 +11,23 @@
  */
 const ROUTE_TITLES: Array<{ prefix: string; title: string }> = [
   { prefix: '/homes-available', title: 'Homes Available | L&R Homes, Inc. — Rochester Hills, MI' },
-  { prefix: '/grandeur', title: 'The Grandeur | Falcon Estates, Rochester Hills' },
+  { prefix: '/grandeur', title: 'The Grandeur | New Home for Sale in Rochester Hills, MI' },
   { prefix: '/crestwood', title: 'The Crestwood | Falcon Estates, Rochester Hills' },
   { prefix: '/cambridge', title: 'The Cambridge | Falcon Estates, Rochester Hills' },
   { prefix: '/stratford', title: 'The Stratford | Falcon Estates, Rochester Hills' },
   { prefix: '/madison', title: 'The Madison | Falcon Estates, Rochester Hills' },
   { prefix: '/falcon-estates', title: 'Falcon Estates | L&R Homes, Inc. — Rochester Hills, MI' },
-  { prefix: '/majestic', title: 'The Majestic | Pine Woods, Rochester Hills' },
-  { prefix: '/heritage', title: 'The Heritage | Pine Woods, Rochester Hills' },
+  { prefix: '/majestic', title: 'The Majestic | New Home for Sale in Rochester Hills, MI' },
+  { prefix: '/heritage', title: 'The Heritage | New Home for Sale in Rochester Hills, MI' },
   { prefix: '/pine-woods', title: 'Pine Woods | Town Properties, LLC — Rochester Hills, MI' },
   { prefix: '/contact-us', title: 'Contact Us | L&R Homes, Inc. — Rochester Hills, MI' },
   { prefix: '/gallery', title: 'Photo Gallery | L&R Homes, Inc.' },
-  { prefix: '/classic2', title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan' },
-  { prefix: '/classic', title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan' },
-  { prefix: '/simple', title: 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan' },
+  { prefix: '/classic2', title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes' },
+  { prefix: '/classic', title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes' },
+  { prefix: '/simple', title: 'Custom Home Builder in Rochester Hills, MI | L&R Homes' },
 ];
 
-const HOME_TITLE = 'L&R Homes, Inc. — Custom Builders Since 1973 | Rochester Hills, Michigan';
+const HOME_TITLE = 'Custom Home Builder in Rochester Hills, MI | L&R Homes';
 const NOT_FOUND_TITLE = 'Page Not Found | L&R Homes, Inc.';
 
 export function titleForPath(path: string): string {

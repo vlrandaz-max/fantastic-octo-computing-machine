@@ -127,7 +127,9 @@ export function Classic2HomePage() {
           <span aria-hidden="true">{videoPlaying ? '\u275A\u275A' : '\u25B6'}</span>
         </button>
         <div style={{ position: 'relative', zIndex: 2, maxWidth: 1150, margin: '0 auto', textAlign: 'center', padding: '0 24px' }}>
-          <h1
+          {/* The big tagline is the visual headline; the small line under it
+              is the page's <h1> so search engines read who and where. */}
+          <p
             style={{
               fontFamily: "'Cormorant Garamond', var(--font-display)",
               fontWeight: 300,
@@ -141,10 +143,10 @@ export function Classic2HomePage() {
             }}
           >
             Time-Honored Craftsmanship, Thoughtfully Designed
-          </h1>
-          <p className="classic-flanked" style={{ color: '#F8F4EE', marginBottom: 36 }}>
-            L&amp;R Homes
           </p>
+          <h1 className="classic-flanked" style={{ color: '#F8F4EE', lineHeight: 1.65, margin: '0 0 36px' }}>
+            L&amp;R Homes &middot; Custom Home Builder &middot; Rochester Hills, MI
+          </h1>
           <a href="#kitchen" className="classic-btn-outline classic-hover-float" style={{ color: '#F8F4EE' }}>
             Learn More
           </a>
