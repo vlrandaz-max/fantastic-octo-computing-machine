@@ -363,6 +363,6 @@ export const FAIR_HOUSING_NOTE =
  */
 export const MEMBERSHIPS: { name: string; href: string; logo?: string }[] = [
   { name: 'National Association of Home Builders', href: 'https://www.nahb.org/', logo: '/assets/memberships/nahb-affiliate-color-web.png' },
-  { name: 'Home Builders Association of Michigan', href: 'https://www.hbam.org/' },
-  { name: 'Home Builders Association of Southeastern Michigan', href: 'https://www.builders.org/' },
+  { name: 'Home Builders Association of Michigan', href: 'https://hbaofmichigan.com/', logo: '/assets/memberships/hba-michigan-color-web.png' },
+  { name: 'Home Builders Association of Southeastern Michigan', href: 'https://www.builders.org/', logo: '/assets/memberships/hba-southeastern-michigan-color-web.png' },
 ];
