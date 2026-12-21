@@ -3,6 +3,8 @@ import { SimpleFooter } from './SimpleFooter';
 import { Reveal } from '../Reveal';
 import { COMPANY, FALCON_ESTATES } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { TextSection } from './TextSection';
+import { SOLD_HOME_COPY } from '../../data/pageCopy';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -214,6 +216,8 @@ export function StratfordPage() {
           </div>
         </div>
       </section>
+
+      <TextSection copy={SOLD_HOME_COPY.stratford} />
 
       {/* Closing CTA */}
       <section style={{ padding: '80px 40px', background: '#131210', textAlign: 'center' }}>

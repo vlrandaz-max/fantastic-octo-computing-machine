@@ -6,6 +6,8 @@ import { Reveal, useReveal, type RevealType } from '../Reveal';
 import { COMPANY } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { TextSection } from './TextSection';
+import { HOME_ABOUT } from '../../data/pageCopy';
 
 const kicker: React.CSSProperties = {
   fontFamily: "'Jost', var(--font-body)",
@@ -255,6 +257,8 @@ export function Classic2HomePage() {
           <ExploreTiles />
         </div>
       </section>
+
+      <TextSection copy={HOME_ABOUT} />
 
       {/* New Construction CTA — identical to /classic */}
       <section style={{ position: 'relative', minHeight: 540, display: 'flex', alignItems: 'center', overflow: 'hidden' }}>

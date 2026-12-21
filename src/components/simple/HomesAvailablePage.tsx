@@ -5,6 +5,8 @@ import { HomeCard } from './HomeCard';
 import { Reveal } from '../Reveal';
 import { FALCON_ESTATES, FALCON_ESTATES_HOMES, PINE_WOODS, PINE_WOODS_HOMES, HOMES_AVAILABLE_INTRO } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { TextSection } from './TextSection';
+import { HOMES_AVAILABLE_GUIDE } from '../../data/pageCopy';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -124,6 +126,8 @@ export function HomesAvailablePage() {
           </a>
         </div>
       </section>
+
+      <TextSection copy={HOMES_AVAILABLE_GUIDE} background="var(--bg1)" />
 
       {/* CTA band */}
       <section style={{ background: '#131210', padding: '64px 40px' }}>

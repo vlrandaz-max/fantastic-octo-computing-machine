@@ -5,6 +5,8 @@ import { ExploreTiles } from './ExploreTiles';
 import { PhotoHero } from './PhotoHero';
 import { COMPANY, FALCON_ESTATES_HOMES, PINE_WOODS_HOMES, STATUS_LABEL } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { TextSection } from './TextSection';
+import { CONTACT_VISITING } from '../../data/pageCopy';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -154,6 +156,8 @@ export function ContactUsPage() {
           )}
         </div>
       </section>
+
+      <TextSection copy={CONTACT_VISITING} />
 
       {/* Explore — the same photo tiles as the homepage */}
       <section style={{ padding: '80px 32px 96px', background: 'var(--bg1)' }}>
