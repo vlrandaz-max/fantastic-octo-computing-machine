@@ -44,6 +44,13 @@ function App() {
     document.title = titleForPath(path);
   }, [path]);
 
+  return <AppShell path={path} />;
+}
+
+/** The page for a given route plus the site-wide skip link. Rendered by App
+ *  in the browser, and by src/entry-server.tsx at build time so every page's
+ *  HTML file already contains its text before any JavaScript runs. */
+export function AppShell({ path }: { path: string }) {
   // Every page's <main> carries id="main-content", so keyboard users can
   // jump past the header links on any route.
   return (

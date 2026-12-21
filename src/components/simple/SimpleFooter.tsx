@@ -1,6 +1,7 @@
 import { COMPANY, NAV_LINKS } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { Memberships } from './Memberships';
+import { SocialLinks } from './SocialLinks';
 
 /** Plain, light multi-column footer matching rh.house's structure. */
 export function SimpleFooter() {
@@ -44,14 +45,7 @@ export function SimpleFooter() {
             <a href={COMPANY.phoneHref} className="nav-link-hover" style={{ color: 'var(--fg2)' }}>
               {COMPANY.phone}
             </a>
-            <br />
-            <a href={COMPANY.facebook} target="_blank" rel="noopener noreferrer" className="nav-link-hover" style={{ color: 'var(--fg2)' }}>
-              Facebook
-            </a>
-            <br />
-            <a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer" className="nav-link-hover" style={{ color: 'var(--fg2)' }}>
-              Instagram
-            </a>
+            <SocialLinks />
           </p>
         </div>
         <div style={col}>

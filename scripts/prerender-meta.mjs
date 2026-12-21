@@ -10,13 +10,28 @@
 // the correct SITE_BASE-aware paths from the Vite build, so copying the
 // file verbatim and only swapping <title>/meta text keeps those correct.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const distDir = process.argv[2] || 'dist';
 const indexPath = join(distDir, 'index.html');
 const template = readFileSync(indexPath, 'utf-8');
 
 const SITE_ORIGIN = 'https://landrhomes.com';
+
+// The server-side build of the app (npm run build makes it with
+// `vite build --ssr src/entry-server.tsx --outDir dist-ssr`). When present,
+// each page's full HTML is written into its index.html so the text is there
+// before any JavaScript runs. Builds without it still get the head tags.
+let renderPage = null;
+try {
+  ({ render: renderPage } = await import(pathToFileURL(resolve('dist-ssr/entry-server.js')).href));
+} catch (err) {
+  console.warn('prerender-meta: no dist-ssr/entry-server.js, writing head tags only', err?.message ?? '');
+}
+
+// Without JavaScript nothing adds .is-visible, so show reveal-animated content outright.
+const NOSCRIPT_STYLE = '<noscript><style>.reveal{opacity:1!important;animation:none!important}</style></noscript>';
 const HOME_CRUMB = { name: 'Home', path: '/' };
 const FALCON_CRUMB = { name: 'Falcon Estates', path: '/falcon-estates-rochester-hills' };
 const PINE_WOODS_CRUMB = { name: 'Pine Woods', path: '/pine-woods' };
@@ -181,6 +196,13 @@ function buildPage(overrides, route) {
   if (overrides.noindex) {
     extras.push(`<meta name="robots" content="noindex, follow" />`);
   }
+  const renderPath = overrides.renderPath || route;
+  if (renderPage && renderPath) {
+    const body = renderPage(renderPath);
+    if (!html.includes('<div id="root"></div>')) throw new Error('prerender-meta: #root placeholder not found');
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+    extras.push(NOSCRIPT_STYLE);
+  }
   if (extras.length) {
     html = html.replace(/<\/head>/, `${extras.join('\n  ')}\n  </head>`);
   }
@@ -221,6 +243,7 @@ writeFileSync(
     title: 'Page Not Found | L&R Homes, Inc.',
     description: 'The page you were looking for doesn’t exist, may have moved, or the link may be out of date.',
     noindex: true,
+    renderPath: '/__not-found__',
   }),
 );
 
