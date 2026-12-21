@@ -64,7 +64,7 @@ const ROUTES = {
   '/grandeur': {
     title: 'The Grandeur | Falcon Estates, Rochester Hills',
     description:
-      'A 4,170 sq ft European-inspired masterwork in Falcon Estates, bordered by a 10-acre nature preserve. Built by L&R Homes, Inc.',
+      'A 4,170 sq ft European-inspired masterwork in Falcon Estates, a neighborhood nestled within a 10-acre nature preserve. Built by L&R Homes, Inc.',
     image: '/assets/home/grandeur-exterior-twilight.jpg',
     breadcrumb: [FALCON_CRUMB, { name: 'The Grandeur', path: '/grandeur' }],
   },
