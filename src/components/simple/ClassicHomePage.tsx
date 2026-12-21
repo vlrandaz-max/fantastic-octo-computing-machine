@@ -80,7 +80,12 @@ export function ClassicHomePage() {
           poster={withBase('/assets/home/coachwood-aerial-twilight-2.jpg')}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         >
-          <source src={withBase('/assets/video/household-tour.mp4')} type="video/mp4" />
+          {/* Phones held upright get a 608x1080 center crop (1.6 MB instead of
+              5.5 MB) — same sharpness there, since cover-cropping a 16:9 video
+              into a tall screen only ever shows its middle. Browsers that ignore
+              `media` on <source> take the first one: the full video. */}
+          <source src={withBase('/assets/video/household-tour.mp4')} type="video/mp4" media="(min-aspect-ratio: 2/3)" />
+          <source src={withBase('/assets/video/household-tour-portrait.mp4')} type="video/mp4" />
         </video>
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(11,11,11,0.48)' }} />
         <div style={{ position: 'relative', zIndex: 2, maxWidth: 1150, margin: '0 auto', textAlign: 'center', padding: '0 24px' }}>
