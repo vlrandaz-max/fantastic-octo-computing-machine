@@ -13,11 +13,13 @@ jobs:
       - name: Requests
         run: |
           chk() { printf '%-62s ' "$*"; curl -s -o /dev/null --max-time 20 -w '%{http_code} %{content_type} -> %{redirect_url}\n' "$@" || echo "curl failed"; }
-          echo "== www (preview has the new rule; live root does not yet)"
-          chk https://www.landrhomes.com/preview/
-          chk "https://www.landrhomes.com/preview/grandeur/?a=1"
-          chk http://www.landrhomes.com/preview/
+          echo "== www (live)"
           chk https://www.landrhomes.com/
+          chk http://www.landrhomes.com/
+          chk "https://www.landrhomes.com/grandeur/?a=1"
+          chk https://www.landrhomes.com/sitemap.xml
+          chk https://landrhomes.com/
+          chk https://landrhomes.com/sitemap.xml
           echo "== http -> https"
           chk http://landrhomes.com/
           chk http://landrhomes.com/grandeur/
