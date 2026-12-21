@@ -16,35 +16,60 @@
   </FilesMatch>
 </IfModule>
 
-# Block public access to the archived pre-migration WordPress backup —
-# it's real files sitting inside the web root (this account has no
-# writable folder outside it), so without this rule they'd be directly
-# reachable by URL even though nothing links to them.
-<IfModule mod_rewrite.c>
-  RewriteRule ^_wp_backup_20260921/ - [F,L]
-</IfModule>
-
-# SPA fallback: any request that isn't a real file or directory (e.g.
-# /pine-woods, /majestic) gets index.html, and the app's own client-side
-# routing (App.tsx) decides what to render — including showing its own
-# NotFoundPage for anything that doesn't match a real route. No
-# RewriteBase — omitting it lets Apache infer it from this file's own
-# directory, so the same rule works whether this is deployed at the
-# site root or in a subfolder like /preview/.
-#
-# A tighter, whitelist-based version of this rule plus an ErrorDocument
-# 404 directive (so unknown paths get a real HTTP 404 status instead of
-# this 200) was tried and reverted — it broke the live homepage itself
-# on this host, even though it tested clean against a local Apache
-# instance, most likely an AllowOverride/ErrorDocument support
-# difference on Network Solutions' actual server config that local
-# testing couldn't catch. Revisit with more cautious, incremental
-# testing (e.g. against the /preview/ subfolder first) before trying
-# again — don't just restore the whitelist rule from git history
-# without re-verifying it against the real host.
+# All rewrite rules live in one block so their order is explicit.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # RewriteBase is required here: without it, a relative substitution like
+  # "_404.html" gets this folder's physical path glued on, and on Network
+  # Solutions that produced a bogus internal URL — every unknown address
+  # (old WordPress links included) answered with a 500 server error.
+  # scripts/prerender-meta.mjs rewrites this line to the build's SITE_BASE
+  # (e.g. /preview/ for a preview deploy), so the same file works in both.
+  RewriteBase /
+
+  # Block public access to the archived pre-migration WordPress backup —
+  # it's real files sitting inside the web root (this account has no
+  # writable folder outside it), so without this rule they'd be directly
+  # reachable by URL even though nothing links to them.
+  RewriteRule ^_wp_backup_20260921/ - [F,L]
+
+  # Force https. SSL may be handled by a proxy in front of Apache, in which
+  # case %{HTTPS} is never "on" — so also trust X-Forwarded-Proto, or this
+  # would redirect https visitors forever.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Page folders without their trailing slash (/grandeur -> /grandeur/).
+  # Apache's own fix-up redirect sends these to an http:// address on this
+  # host; doing it here keeps it to one https hop.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule [^/]$ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
+
+  # Serve photo.jpg.webp in place of photo.jpg to browsers that accept WebP
+  # (about half the bytes). The .webp copies sit next to the originals.
+  RewriteCond %{HTTP_ACCEPT} image/webp
+  RewriteCond %{REQUEST_FILENAME}.webp -f
+  RewriteRule ^(.+\.jpe?g)$ $1.webp [NC,T=image/webp,L]
+
+  # Fallback: every real page is its own folder now, so anything that
+  # isn't a real file or directory is a missing page. Serve the prerendered
+  # "Page Not Found" page (noindex in its static HTML); the app's
+  # client-side routing (App.tsx) still takes over once it loads.
+  #
+  # A tighter, whitelist-based version of this rule plus an ErrorDocument
+  # 404 directive (so unknown paths get a real HTTP 404 status instead of
+  # this 200) was tried and reverted — it broke the live homepage itself
+  # on this host. Revisit with cautious, incremental testing against the
+  # /preview/ subfolder first.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ index.html [L]
+  RewriteRule ^ _404.html [L]
+</IfModule>
+
+# Caches must keep the JPEG and WebP answers for the same URL apart.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|webp)$">
+    Header append Vary Accept
+  </FilesMatch>
 </IfModule>

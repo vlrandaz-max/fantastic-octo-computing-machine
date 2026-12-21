@@ -10,6 +10,15 @@ export function withBase(path: string): string {
   if (/^([a-z][a-z0-9+.-]*:|#)/i.test(path)) return path;
   const base = import.meta.env.BASE_URL;
   const cleanBase = base.endsWith('/') ? base.slice(0, -1) : base;
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  let cleanPath = path.startsWith('/') ? path : `/${path}`;
+  // Page routes get a trailing slash (/grandeur/): each page is a real
+  // folder on the server, and Apache redirects the slashless form — on
+  // this host to an http:// URL. Files (anything with an extension in its
+  // last segment) are left alone.
+  const m = cleanPath.match(/^([^?#]*)(.*)$/)!;
+  const [pathname, suffix] = [m[1], m[2]];
+  if (pathname !== '/' && !pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname)) {
+    cleanPath = `${pathname}/${suffix}`;
+  }
   return `${cleanBase}${cleanPath}`;
 }

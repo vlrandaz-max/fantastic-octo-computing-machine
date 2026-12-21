@@ -9,7 +9,7 @@
 // different head block. Asset references inside index.html already carry
 // the correct SITE_BASE-aware paths from the Vite build, so copying the
 // file verbatim and only swapping <title>/meta text keeps those correct.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -152,6 +152,14 @@ const ROUTES = {
   },
 };
 
+// Every page lives in its own folder (dist/grandeur/index.html), so Apache
+// answers /grandeur with a redirect to /grandeur/ — and on this host that
+// redirect even drops to http://. Canonicals, og:url, breadcrumbs and the
+// sitemap therefore all use the trailing-slash form that's served directly.
+function slashed(path) {
+  return path === '/' || path.endsWith('/') ? path : `${path}/`;
+}
+
 function escapeHtml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -165,7 +173,7 @@ function breadcrumbJsonLd(trail) {
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,
-      item: SITE_ORIGIN + c.path,
+      item: SITE_ORIGIN + slashed(c.path),
     })),
   });
 }
@@ -184,14 +192,14 @@ function buildPage(overrides, route) {
   html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${imageUrl}$2`);
   const extras = [`<meta name="twitter:image" content="${imageUrl}" />`];
   if (route) {
-    extras.push(`<meta property="og:url" content="${SITE_ORIGIN}${overrides.canonical || route}" />`);
+    extras.push(`<meta property="og:url" content="${SITE_ORIGIN}${slashed(overrides.canonical || route)}" />`);
   }
   if (overrides.breadcrumb) {
     extras.push(`<script type="application/ld+json">${breadcrumbJsonLd(overrides.breadcrumb)}</script>`);
   }
   if (route) {
     const canonicalPath = overrides.canonical || route;
-    extras.push(`<link rel="canonical" href="${SITE_ORIGIN}${canonicalPath}" />`);
+    extras.push(`<link rel="canonical" href="${SITE_ORIGIN}${slashed(canonicalPath)}" />`);
   }
   if (overrides.noindex) {
     extras.push(`<meta name="robots" content="noindex, follow" />`);
@@ -246,5 +254,15 @@ writeFileSync(
     renderPath: '/__not-found__',
   }),
 );
+
+// Point .htaccess's RewriteBase at wherever this build will be served
+// from (/ for the live site, /preview/ for a preview deploy).
+const htaccessPath = join(distDir, '.htaccess');
+if (existsSync(htaccessPath)) {
+  const siteBase = process.env.SITE_BASE || '/';
+  const htaccess = readFileSync(htaccessPath, 'utf-8');
+  if (!/^  RewriteBase \/$/m.test(htaccess)) throw new Error('prerender-meta: RewriteBase line not found in .htaccess');
+  writeFileSync(htaccessPath, htaccess.replace(/^  RewriteBase \/$/m, `  RewriteBase ${siteBase}`));
+}
 
 console.log(`prerender-meta: wrote ${count} route-specific index.html files plus _404.html under ${distDir}/`);

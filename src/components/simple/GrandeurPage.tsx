@@ -418,7 +418,7 @@ const GRANDEUR_STYLE = `
 
   .grandeur-page .features-intro {
     max-width: 280px;
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.9;
     color: rgba(247,243,237,0.7);
     margin-top: 8px;
@@ -502,7 +502,7 @@ const GRANDEUR_STYLE = `
   .grandeur-page .arch-title em { font-style: italic; color: var(--gr-gold-dark); }
 
   .grandeur-page .arch-body {
-    font-size: 11.5px;
+    font-size: 15px;
     line-height: 2;
     color: var(--gr-mid);
     margin-bottom: 20px;
@@ -564,7 +564,7 @@ const GRANDEUR_STYLE = `
     margin-bottom: 14px;
   }
   .grandeur-page .community-item .ci-body {
-    font-size: 11px;
+    font-size: 15px;
     line-height: 1.9;
     color: var(--gr-mid);
   }
@@ -638,7 +638,7 @@ const GRANDEUR_STYLE = `
 
   .grandeur-page .back-disclaimer {
     margin-top: 64px;
-    font-size: 11px;
+    font-size: 12px;
     color: rgba(247,243,237,0.2);
     line-height: 1.8;
     max-width: 600px;
@@ -653,7 +653,7 @@ const GRANDEUR_STYLE = `
     color: var(--gr-charcoal); line-height: 1.05;
   }
   .grandeur-page .gallery-title em { font-style: italic; color: var(--gr-gold-dark); }
-  .grandeur-page .gallery-sub { font-size: 11px; line-height: 1.9; color: var(--gr-mid); max-width: 480px; margin-top: 18px; }
+  .grandeur-page .gallery-sub { font-size: 15px; line-height: 1.9; color: var(--gr-mid); max-width: 480px; margin-top: 18px; }
 
   .grandeur-page .gal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   .grandeur-page .gal-item { position: relative; overflow: hidden; }
@@ -785,7 +785,7 @@ const GRANDEUR_STYLE = `
     color: var(--gr-cream); line-height: 1.1; margin-bottom: 16px;
   }
   .grandeur-page .tour-title em { font-style: italic; color: var(--gr-gold-light); }
-  .grandeur-page .tour-body { font-size: 11px; line-height: 1.9; color: rgba(247,243,237,0.5); max-width: 420px; }
+  .grandeur-page .tour-body { font-size: 15px; line-height: 1.9; color: rgba(247,243,237,0.5); max-width: 420px; }
   .grandeur-page .tour-link {
     display: inline-block; margin-top: 20px; font-size: 11px; letter-spacing: 3px;
     text-transform: uppercase; color: var(--gr-gold-light); text-decoration: none;
@@ -1083,7 +1083,7 @@ const GRANDEUR_BODY = `
 
 <div class="tour-band">
   <div class="tour-inner">
-    <div class="tour-qr"><a href="${TOUR_URL}"><img src="${withBase('/assets/home/grandeur-matterport-qr.jpg')}" alt="Matterport virtual tour QR code"></a></div>
+    <div class="tour-qr"><a href="${TOUR_URL}"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-matterport-qr.jpg')}" alt="Matterport virtual tour QR code"></a></div>
     <div>
       <div class="section-label">Matterport 3D Experience</div>
       <h2 class="tour-title">Walk Through <em>The Grandeur</em><br>From Anywhere</h2>
@@ -1103,20 +1103,20 @@ const GRANDEUR_BODY = `
     </div>
 
     <div class="gal-grid">
-      <div class="gal-item full reveal fade-in-up" style="animation-delay: 0ms"><img src="${withBase('/assets/home/foyer-staged.jpg')}" alt="Grand Foyer · Oak Staircase &amp; Wrought Iron"><div class="gal-cap">Grand Foyer &middot; Oak Staircase &amp; Wrought Iron</div></div>
-      <div class="gal-item full reveal fade-in-up" style="animation-delay: 100ms"><img src="${withBase('/assets/home/grandeur-upper-landing.jpg')}" alt="Primary Suite Sitting Area overlooking the foyer"><div class="gal-cap">Primary Suite Sitting Area &middot; Overlooking the Foyer</div></div>
-      <div class="gal-item full reveal fade-in-up" style="animation-delay: 100ms"><img src="${withBase('/assets/home/grandeur-family-room.jpg')}" alt="Two-Story Family Room"><div class="gal-cap">Two-Story Family Room &middot; Floor-to-Ceiling Windows</div></div>
-      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img src="${withBase('/assets/home/family-room-1-staged.jpg')}" alt="Family Room · Stone Fireplace"><div class="gal-cap">Family Room &middot; Stone Fireplace</div></div>
-      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img src="${withBase('/assets/home/grandeur-dining-room.jpg')}" alt="Formal Dining Room"><div class="gal-cap">Formal Dining Room</div></div>
-      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img src="${withBase('/assets/home/grandeur-kitchen.jpg')}" alt="Gourmet Kitchen"><div class="gal-cap">Gourmet Kitchen &middot; Quartz &amp; Custom Cabinetry</div></div>
-      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img src="${withBase('/assets/home/grandeur-kitchen-prep.jpg')}" alt="Prep Kitchen · Farmhouse Sink"><div class="gal-cap">Prep Kitchen &middot; Farmhouse Sink</div></div>
-      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img src="${withBase('/assets/home/grandeur-butlers-pantry.jpg')}" alt="Butler's Pantry"><div class="gal-cap">Butler&rsquo;s Pantry</div></div>
-      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img src="${withBase('/assets/home/laundry-staged-1.jpg')}" alt="First Floor Laundry"><div class="gal-cap">First Floor Laundry</div></div>
-      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img src="${withBase('/assets/home/grandeur-laundry-room.jpg')}" alt="Second Upstairs Laundry Rm"><div class="gal-cap">Second Upstairs Laundry Rm</div></div>
-      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img src="${withBase('/assets/home/flex-room-staged.jpg')}" alt="Flex Room"><div class="gal-cap">Flex Room &middot; Built-In Desk &amp; Cabinetry</div></div>
-      <div class="gal-item full reveal fade-in-up" style="animation-delay: 0ms"><img src="${withBase('/assets/home/grandeur-primary-suite.jpg')}" alt="Primary Suite · Coffered Ceiling"><div class="gal-cap">Primary Suite &middot; Coffered Ceiling</div></div>
-      <div class="gal-item full reveal fade-in-up" style="animation-delay: 100ms"><img src="${withBase('/assets/home/grandeur-primary-suite-2.jpg')}" alt="Primary Suite · Adjoining Spa Bath"><div class="gal-cap">Primary Suite &middot; Adjoining Spa Bath</div></div>
-      <div class="gal-item full reveal fade-in-up" style="animation-delay: 200ms"><img src="${withBase('/assets/home/grandeur-primary-bath.jpg')}" alt="Primary Bath"><div class="gal-cap">Primary Bath &middot; Soaking Tub &amp; Frameless Glass Shower</div></div>
+      <div class="gal-item full reveal fade-in-up" style="animation-delay: 0ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/foyer-staged.jpg')}" alt="Grand Foyer · Oak Staircase &amp; Wrought Iron"><div class="gal-cap">Grand Foyer &middot; Oak Staircase &amp; Wrought Iron</div></div>
+      <div class="gal-item full reveal fade-in-up" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-upper-landing.jpg')}" alt="Primary Suite Sitting Area overlooking the foyer"><div class="gal-cap">Primary Suite Sitting Area &middot; Overlooking the Foyer</div></div>
+      <div class="gal-item full reveal fade-in-up" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-family-room.jpg')}" alt="Two-Story Family Room"><div class="gal-cap">Two-Story Family Room &middot; Floor-to-Ceiling Windows</div></div>
+      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/family-room-1-staged.jpg')}" alt="Family Room · Stone Fireplace"><div class="gal-cap">Family Room &middot; Stone Fireplace</div></div>
+      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-dining-room.jpg')}" alt="Formal Dining Room"><div class="gal-cap">Formal Dining Room</div></div>
+      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-kitchen.jpg')}" alt="Gourmet Kitchen"><div class="gal-cap">Gourmet Kitchen &middot; Quartz &amp; Custom Cabinetry</div></div>
+      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-kitchen-prep.jpg')}" alt="Prep Kitchen · Farmhouse Sink"><div class="gal-cap">Prep Kitchen &middot; Farmhouse Sink</div></div>
+      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-butlers-pantry.jpg')}" alt="Butler's Pantry"><div class="gal-cap">Butler&rsquo;s Pantry</div></div>
+      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/laundry-staged-1.jpg')}" alt="First Floor Laundry"><div class="gal-cap">First Floor Laundry</div></div>
+      <div class="gal-item reveal fade-in-left" style="animation-delay: 0ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-laundry-room.jpg')}" alt="Second Upstairs Laundry Rm"><div class="gal-cap">Second Upstairs Laundry Rm</div></div>
+      <div class="gal-item reveal fade-in-right" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/flex-room-staged.jpg')}" alt="Flex Room"><div class="gal-cap">Flex Room &middot; Built-In Desk &amp; Cabinetry</div></div>
+      <div class="gal-item full reveal fade-in-up" style="animation-delay: 0ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-primary-suite.jpg')}" alt="Primary Suite · Coffered Ceiling"><div class="gal-cap">Primary Suite &middot; Coffered Ceiling</div></div>
+      <div class="gal-item full reveal fade-in-up" style="animation-delay: 100ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-primary-suite-2.jpg')}" alt="Primary Suite · Adjoining Spa Bath"><div class="gal-cap">Primary Suite &middot; Adjoining Spa Bath</div></div>
+      <div class="gal-item full reveal fade-in-up" style="animation-delay: 200ms"><img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-primary-bath.jpg')}" alt="Primary Bath"><div class="gal-cap">Primary Bath &middot; Soaking Tub &amp; Frameless Glass Shower</div></div>
       <div class="gal-subhead big reveal fade-in-up" style="animation-delay: 0ms">Primary Suite &mdash; Flex Spaces, Your Way</div>
 
       <div class="gal-divider reveal fade-in-up" style="animation-delay: 0ms"><span></span><div class="diamond"></div><span></span></div>
@@ -1125,18 +1125,18 @@ const GRANDEUR_BODY = `
       <div class="gal-subhead reveal fade-in-up" style="animation-delay: 0ms">Primary Sitting Area</div>
       <div class="gal-item full gal-slide-wrap reveal fade-in-up" style="animation-delay: 0ms">
         <div class="gal-slideshow landscape slides-3">
-          <img src="${withBase('/assets/home/grandeur-sitting-area-1.jpg')}" alt="Primary Sitting Area">
-          <img src="${withBase('/assets/home/grandeur-sitting-area-2.jpg')}" alt="Primary Sitting Area">
-          <img src="${withBase('/assets/home/grandeur-sitting-area-3.jpg')}" alt="Primary Sitting Area">
+          <img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-sitting-area-1.jpg')}" alt="Primary Sitting Area">
+          <img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-sitting-area-2.jpg')}" alt="Primary Sitting Area">
+          <img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-sitting-area-3.jpg')}" alt="Primary Sitting Area">
         </div>
         <div class="gal-cap">Personal Retreat | Reading | Sitting Area</div>
       </div>
 
       <div class="gal-item full gal-slide-wrap reveal fade-in-up" style="animation-delay: 0ms">
         <div class="gal-slideshow portrait slides-3-b">
-          <img src="${withBase('/assets/home/grandeur-vanity-nook.jpg')}" alt="Primary Closet Flex Nook · Vanity">
-          <img src="${withBase('/assets/home/grandeur-coffee-nook.jpg')}" alt="Primary Closet Flex Nook · Coffee Station">
-          <img src="${withBase('/assets/home/grandeur-computing-nook.jpg')}" alt="Primary Closet Flex Nook · Computing Station">
+          <img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-vanity-nook.jpg')}" alt="Primary Closet Flex Nook · Vanity">
+          <img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-coffee-nook.jpg')}" alt="Primary Closet Flex Nook · Coffee Station">
+          <img loading="lazy" decoding="async" src="${withBase('/assets/home/grandeur-computing-nook.jpg')}" alt="Primary Closet Flex Nook · Computing Station">
         </div>
         <div class="gal-cap">Vanity | Beverage | Computing Station</div>
       </div>
