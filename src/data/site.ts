@@ -362,7 +362,7 @@ export const FAIR_HOUSING_NOTE =
  * once the official member logo is uploaded; until then the name shows as text.
  */
 export const MEMBERSHIPS: { name: string; href: string; logo?: string }[] = [
-  { name: 'National Association of Home Builders', href: 'https://www.nahb.org/' },
+  { name: 'National Association of Home Builders', href: 'https://www.nahb.org/', logo: '/assets/memberships/nahb-affiliate-color-web.png' },
   { name: 'Home Builders Association of Michigan', href: 'https://www.hbam.org/' },
   { name: 'Home Builders Association of Southeastern Michigan', href: 'https://www.builders.org/' },
 ];
