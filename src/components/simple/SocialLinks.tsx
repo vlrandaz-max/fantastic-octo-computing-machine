@@ -20,7 +20,7 @@ export function SocialLinks() {
           rel="noopener noreferrer"
           className="nav-link-hover"
           style={link}
-          aria-label="L&R Homes on Facebook"
+          aria-label="L&R Homes on Facebook (opens in new tab)"
           title="Facebook"
         >
           <svg
@@ -42,7 +42,7 @@ export function SocialLinks() {
           rel="noopener noreferrer"
           className="nav-link-hover"
           style={link}
-          aria-label="L&R Homes on Instagram"
+          aria-label="L&R Homes on Instagram (opens in new tab)"
           title="Instagram"
         >
           <svg

@@ -28,6 +28,7 @@ export function Memberships() {
           style={{ color: 'var(--fg2)', display: 'inline-flex', alignItems: 'center' }}
         >
           {m.logo ? <img src={withBase(m.logo)} alt={m.name} style={{ height: 72, width: 'auto' }} /> : m.name}
+          <span className="visually-hidden"> (opens in new tab)</span>
         </a>
       ))}
     </div>

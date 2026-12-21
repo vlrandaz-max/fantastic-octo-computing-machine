@@ -207,6 +207,7 @@ export function PineWoodsPage() {
             style={{ display: 'inline-block', marginTop: 12, fontSize: 13, fontWeight: 700, color: 'var(--color-brand-gold-light)' }}
           >
             Get Directions to Pine Woods →
+            <span className="visually-hidden"> (opens in new tab)</span>
           </a>
         </div>
       </section>

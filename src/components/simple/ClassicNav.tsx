@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { COMPANY, NAV_LINKS } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { StickyMobileCTA } from './StickyMobileCTA';
@@ -19,6 +19,19 @@ const TOUR_HREF = withBase('/contact-us?intent=tour');
  */
 export function ClassicNav({ homeHref = withBase('/'), overlay = false }: { homeHref?: string; overlay?: boolean } = {}) {
   const [open, setOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  // Escape closes the phone menu and puts focus back on its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
   const LINKS = [{ label: 'Home', href: homeHref }, ...NAV_LINKS.filter((l) => l.label !== 'Home')];
 
   return (
@@ -95,18 +108,20 @@ export function ClassicNav({ homeHref = withBase('/'), overlay = false }: { home
 
         <button
           type="button"
+          ref={burgerRef}
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
           className="classic-nav-burger"
-          style={{ display: 'none', color: '#F2F0E6', fontSize: 22, background: 'none', border: 'none' }}
+          style={{ display: 'none', minWidth: 44, minHeight: 44, color: '#F2F0E6', fontSize: 22, background: 'none', border: 'none' }}
         >
           {open ? '✕' : '☰'}
         </button>
       </div>
 
       {open && (
-        <div className="classic-nav-drawer" style={{ background: '#0b0b0b', padding: '10px 24px 26px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div id="mobile-nav" className="classic-nav-drawer" style={{ background: '#0b0b0b', padding: '10px 24px 26px', display: 'flex', flexDirection: 'column', gap: 4 }}>
           {LINKS.map((link) => (
             <a key={link.label} href={link.href} className="nav-link-hover" style={{ ...linkStyle, padding: '10px 0' }}>
               {link.label}

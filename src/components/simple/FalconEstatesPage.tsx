@@ -201,7 +201,7 @@ const FALCON_BODY = `
       <h2 class="overview-h2">A Legacy of Craftsmanship Since 1973</h2>
       <p class="overview-p">Falcon Estates is an upscale, European-inspired subdivision nestled within a serene 10-acre nature preserve &mdash; built by L&amp;R Homes, Inc., Rochester Hills&rsquo; premier custom home builder.</p>
       <p class="overview-p">Every home is served by municipal water &amp; sewer and located within the sought-after Rochester School District, combining the privacy of a wooded setting with the convenience of full city-grade infrastructure.</p>
-      <a class="btn btn-gold" href="${withBase('/assets/home/falcon-estates-site-plan.jpg')}" target="_blank" rel="noopener">View the Site Plan</a>
+      <a class="btn btn-gold" href="${withBase('/assets/home/falcon-estates-site-plan.jpg')}" target="_blank" rel="noopener">View the Site Plan<span class="visually-hidden"> (opens in new tab)</span></a>
     </div>
     <div class="overview-photo reveal fade-in-right">
       <img decoding="async" src="${withBase('/assets/home/coachwood-aerial-2.jpg')}" alt="Falcon Estates aerial view of the community">
@@ -274,7 +274,7 @@ ${FALCON_ESTATES_HOMES.map(
     </div>
     <div class="location-actions">
       <a class="btn btn-gold" href="tel:+12486568830">Call (248) 656-8830</a>
-      <a class="btn btn-onDark" href="${FALCON_ESTATES.mapsHref}" target="_blank" rel="noopener">Get Directions</a>
+      <a class="btn btn-onDark" href="${FALCON_ESTATES.mapsHref}" target="_blank" rel="noopener">Get Directions<span class="visually-hidden"> (opens in new tab)</span></a>
       <a class="btn btn-onDark" href="${withBase('/homes-available')}">View All Homes</a>
     </div>
   </div>

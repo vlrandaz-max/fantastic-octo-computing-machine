@@ -1190,3 +1190,9 @@ button.classic-btn-primary:hover {
 #main-content:focus {
   outline: none;
 }
+
+/* Phones: keep keyboard focus from scrolling under the sticky
+   "Call / Schedule a Tour" bar at the bottom (WCAG 2.4.11). */
+@media (max-width: 900px) {
+  html { scroll-padding-bottom: 96px; }
+}

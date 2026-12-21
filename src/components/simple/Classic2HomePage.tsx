@@ -149,7 +149,7 @@ export function Classic2HomePage() {
           <h1 className="classic-flanked" style={{ color: '#F8F4EE', lineHeight: 1.65, margin: '0 0 36px' }}>
             L&amp;R Homes &middot; Custom Home Builder &middot; Rochester Hills, MI
           </h1>
-          <a href="#kitchen" className="classic-btn-outline classic-hover-float" style={{ color: '#F8F4EE' }}>
+          <a href="#kitchen" className="classic-btn-outline classic-hover-float" style={{ color: '#F8F4EE' }} aria-label="Learn more about L&R Homes">
             Learn More
           </a>
         </div>
@@ -206,7 +206,7 @@ export function Classic2HomePage() {
               </p>
             </Reveal>
             <Reveal type="fade-in-up" delay={480}>
-              <a href={withBase('/homes-available')} className="classic-btn-underline" style={{ marginTop: 10 }}>
+              <a href={withBase('/homes-available')} className="classic-btn-underline" style={{ marginTop: 10 }} aria-label="Discover more homes available">
                 Discover More
               </a>
             </Reveal>

@@ -101,7 +101,7 @@ export function ClassicHomePage() {
           <p className="classic-flanked" style={{ color: '#F8F4EE', marginBottom: 36 }}>
             L&amp;R Homes
           </p>
-          <a href="#about-us" className="classic-btn-outline classic-hover-float" style={{ color: '#F8F4EE' }}>
+          <a href="#about-us" className="classic-btn-outline classic-hover-float" style={{ color: '#F8F4EE' }} aria-label="Learn more about L&R Homes">
             Learn More
           </a>
         </div>
