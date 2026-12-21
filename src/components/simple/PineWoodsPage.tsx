@@ -47,7 +47,7 @@ export function PineWoodsPage() {
       <div style={{ position: 'relative' }}>
         <SimpleNav />
       </div>
-      <main>
+      <main id="main-content" tabIndex={-1}>
       <PhotoHero
         slides={HERO_SLIDES}
         eyebrow={PINE_WOODS.heroBadge}
@@ -143,7 +143,7 @@ export function PineWoodsPage() {
       {/* Discover Pine Woods CTA */}
       <section style={{ padding: '80px 40px', background: '#131210', textAlign: 'center' }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <p style={{ ...eyebrow, marginBottom: 8 }}>{PINE_WOODS.discoverCta.eyebrow}</p>
+          <p style={{ ...eyebrow, color: 'var(--color-brand-gold)', marginBottom: 8 }}>{PINE_WOODS.discoverCta.eyebrow}</p>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
@@ -157,7 +157,7 @@ export function PineWoodsPage() {
           </h2>
           <p style={{ fontSize: 15, lineHeight: 1.8, color: 'rgba(242,240,230,0.65)', marginBottom: 40 }}>{PINE_WOODS.discoverCta.body}</p>
 
-          <p style={{ ...eyebrow, fontSize: 10, marginBottom: 20 }}>Available Homes</p>
+          <p style={{ ...eyebrow, color: 'var(--color-brand-gold)', fontSize: 11, marginBottom: 20 }}>Available Homes</p>
           <div
             className="simple-gallery-3"
             style={{
@@ -283,7 +283,7 @@ export function PineWoodsPage() {
       {/* Standard Features spec sheet */}
       <section style={{ padding: '80px 40px', background: '#131210' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <p style={{ ...eyebrow, marginBottom: 8 }}>{PINE_WOODS.standardFeatures.eyebrow}</p>
+          <p style={{ ...eyebrow, color: 'var(--color-brand-gold)', marginBottom: 8 }}>{PINE_WOODS.standardFeatures.eyebrow}</p>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 24, marginBottom: 48 }}>
             <h2
               style={{
@@ -315,7 +315,7 @@ export function PineWoodsPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 11, color: 'rgba(242,240,230,0.35)', marginTop: 12 }}>
+          <p style={{ fontSize: 11, color: 'rgba(242,240,230,0.6)', marginTop: 12 }}>
             Built by {PINE_WOODS.builder} · {PINE_WOODS.builderNote}
           </p>
         </div>
@@ -323,7 +323,7 @@ export function PineWoodsPage() {
 
       {/* Legal disclaimer */}
       <section style={{ padding: '28px 40px', background: '#131210', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <p style={{ maxWidth: 900, margin: '0 auto', fontSize: 11, lineHeight: 1.7, color: 'rgba(242,240,230,0.3)', textAlign: 'center' }}>
+        <p style={{ maxWidth: 900, margin: '0 auto', fontSize: 11, lineHeight: 1.7, color: 'rgba(242,240,230,0.6)', textAlign: 'center' }}>
           {PINE_WOODS.legalDisclaimer}
         </p>
       </section>

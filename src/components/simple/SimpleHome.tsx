@@ -48,7 +48,7 @@ export function SimpleHome() {
       <div style={{ position: 'relative' }}>
         <SimpleNav />
       </div>
-      <main>
+      <main id="main-content" tabIndex={-1}>
       {/* Hero */}
       <section
         style={{

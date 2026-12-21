@@ -9,13 +9,13 @@ import { withBase } from '../../lib/url';
  */
 export function StickyMobileCTA() {
   return (
-    <div className="sticky-mobile-cta">
+    <aside className="sticky-mobile-cta" aria-label="Call or schedule a tour">
       <a href={COMPANY.phoneHref} className="sticky-mobile-cta-link sticky-mobile-cta-call">
         Call {COMPANY.phone}
       </a>
       <a href={withBase('/contact-us?intent=tour')} className="sticky-mobile-cta-link sticky-mobile-cta-tour">
         Schedule a Tour
       </a>
-    </div>
+    </aside>
   );
 }

@@ -49,7 +49,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
       <div style={{ position: 'relative' }}>
         <SimpleNav />
       </div>
-      <main>
+      <main id="main-content" tabIndex={-1}>
       {/* Hero */}
       <section style={{ position: 'relative', minHeight: '85vh', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: `url('${home.heroImage}') center 45% / cover no-repeat` }} />
@@ -239,7 +239,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
       {/* Standard Features — full spec sheet */}
       <section style={{ padding: '80px 40px', background: '#131210' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-          <p style={{ ...eyebrow, marginBottom: 8 }}>{PINE_WOODS.standardFeatures.eyebrow}</p>
+          <p style={{ ...eyebrow, color: 'var(--color-brand-gold)', marginBottom: 8 }}>{PINE_WOODS.standardFeatures.eyebrow}</p>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
@@ -277,7 +277,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
             </div>
           </div>
 
-          <p style={{ fontSize: 11, color: 'rgba(242,240,230,0.35)', marginTop: 32 }}>
+          <p style={{ fontSize: 11, color: 'rgba(242,240,230,0.6)', marginTop: 32 }}>
             Built by {PINE_WOODS.builder} · {PINE_WOODS.builderNote}
           </p>
         </div>
@@ -352,7 +352,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
       {/* Closing CTA */}
       <section style={{ padding: '80px 40px', background: '#131210', textAlign: 'center' }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <p style={{ ...eyebrow, marginBottom: 10 }}>{home.ctaEyebrow}</p>
+          <p style={{ ...eyebrow, color: 'var(--color-brand-gold)', marginBottom: 10 }}>{home.ctaEyebrow}</p>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(2rem,4vw,2.75rem)', color: '#F2F0E6', marginBottom: 8 }}>
             The <em style={{ fontStyle: 'italic', color: 'var(--color-brand-gold-light)' }}>{home.name.replace(/^The\s+/, '')}</em>
           </h2>
@@ -420,7 +420,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
       </section>
 
       <section style={{ padding: '28px 40px', background: '#131210', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-        <p style={{ maxWidth: 900, margin: '0 auto', fontSize: 11, lineHeight: 1.7, color: 'rgba(242,240,230,0.3)', textAlign: 'center' }}>
+        <p style={{ maxWidth: 900, margin: '0 auto', fontSize: 11, lineHeight: 1.7, color: 'rgba(242,240,230,0.6)', textAlign: 'center' }}>
           {PINE_WOODS.legalDisclaimer}
         </p>
       </section>

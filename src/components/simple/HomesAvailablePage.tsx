@@ -37,7 +37,7 @@ export function HomesAvailablePage() {
         <SimpleNav />
       </div>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
       <PhotoHero
         slides={HERO_SLIDES}
         eyebrow="Homes Available"

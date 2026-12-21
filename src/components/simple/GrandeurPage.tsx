@@ -36,7 +36,7 @@ const GRANDEUR_STYLE = `
   :root {
     --gr-gold: #B8976A;
     --gr-gold-light: #D4B896;
-    --gr-gold-dark: #8A6D45;
+    --gr-gold-dark: #7A5F3A;
     --gr-cream: #F7F3ED;
     --gr-warm-white: #FDFBF8;
     --gr-charcoal: #1C1C1C;
@@ -125,7 +125,7 @@ const GRANDEUR_STYLE = `
 
   .grandeur-page .cover-eyebrow {
     font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: 5px;
     text-transform: uppercase;
@@ -202,7 +202,7 @@ const GRANDEUR_STYLE = `
     letter-spacing: 1px;
   }
   .grandeur-page .cover-badge .tagline {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: rgba(247,243,237,0.3);
@@ -231,7 +231,7 @@ const GRANDEUR_STYLE = `
   }
 
   .grandeur-page .section-label {
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 5px;
     text-transform: uppercase;
@@ -291,10 +291,10 @@ const GRANDEUR_STYLE = `
     font-family: 'Cormorant Garamond', serif;
   }
   .grandeur-page .stat-label {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: rgba(247,243,237,0.4);
+    color: rgba(247,243,237,0.7);
     margin-top: 8px;
   }
 
@@ -337,7 +337,7 @@ const GRANDEUR_STYLE = `
   }
 
   .grandeur-page .floor-card-level {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--gr-gold-dark);
@@ -368,7 +368,7 @@ const GRANDEUR_STYLE = `
     letter-spacing: 0.5px;
   }
   .grandeur-page .room-list li:last-child { border-bottom: none; }
-  .grandeur-page .room-list .room-name { text-transform: uppercase; letter-spacing: 1.5px; font-size: 9px; color: var(--gr-mid); }
+  .grandeur-page .room-list .room-name { text-transform: uppercase; letter-spacing: 1.5px; font-size: 11px; color: var(--gr-mid); }
   .grandeur-page .room-list .room-size { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--gr-charcoal); }
 
   .grandeur-page .floor-sqft {
@@ -379,7 +379,7 @@ const GRANDEUR_STYLE = `
     justify-content: space-between;
     align-items: baseline;
   }
-  .grandeur-page .floor-sqft .label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gr-mid); }
+  .grandeur-page .floor-sqft .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gr-mid); }
   .grandeur-page .floor-sqft .value { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gr-gold-dark); }
   .grandeur-page .floor-sqft .unit { font-size: 10px; color: var(--gr-mid); }
 
@@ -420,7 +420,7 @@ const GRANDEUR_STYLE = `
     max-width: 280px;
     font-size: 11px;
     line-height: 1.9;
-    color: rgba(247,243,237,0.45);
+    color: rgba(247,243,237,0.7);
     margin-top: 8px;
   }
 
@@ -437,15 +437,15 @@ const GRANDEUR_STYLE = `
   }
 
   .grandeur-page .feature-row-label {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: rgba(247,243,237,0.35);
+    color: rgba(247,243,237,0.65);
     margin-bottom: 24px;
   }
 
   .grandeur-page .feature-col-title {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--gr-gold);
@@ -471,7 +471,7 @@ const GRANDEUR_STYLE = `
     position: absolute;
     left: 0;
     color: var(--gr-gold);
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .grandeur-page .arch-section {
@@ -514,7 +514,7 @@ const GRANDEUR_STYLE = `
     margin-bottom: 24px;
   }
   .grandeur-page .highlight-box .hb-label {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--gr-gold);
@@ -550,7 +550,7 @@ const GRANDEUR_STYLE = `
     padding-top: 28px;
   }
   .grandeur-page .community-item .ci-label {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--gr-gold-dark);
@@ -592,7 +592,7 @@ const GRANDEUR_STYLE = `
   .grandeur-page .back-cover-content { position: relative; z-index: 1; }
 
   .grandeur-page .back-label {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 5px;
     text-transform: uppercase;
     color: var(--gr-gold);
@@ -624,7 +624,7 @@ const GRANDEUR_STYLE = `
   }
 
   .grandeur-page .contact-item .c-label {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--gr-gold);
@@ -638,7 +638,7 @@ const GRANDEUR_STYLE = `
 
   .grandeur-page .back-disclaimer {
     margin-top: 64px;
-    font-size: 8px;
+    font-size: 11px;
     color: rgba(247,243,237,0.2);
     line-height: 1.8;
     max-width: 600px;
@@ -666,7 +666,7 @@ const GRANDEUR_STYLE = `
   .grandeur-page .gal-item:hover img { transform: scale(1.06); }
   .grandeur-page .gal-item.full img { max-height: 460px; }
   .grandeur-page .gal-cap {
-    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
     color: var(--gr-gold-dark); margin-top: 12px;
   }
   .grandeur-page .gal-slide-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
@@ -768,6 +768,9 @@ const GRANDEUR_STYLE = `
   }
 
   .grandeur-page .tour-band { background: var(--gr-charcoal); padding: 64px 0; }
+  /* Gold labels on the charcoal bands use the lighter gold for contrast. */
+  .grandeur-page .features-section .section-label,
+  .grandeur-page .tour-band .section-label { color: var(--gr-gold); }
   .grandeur-page .tour-inner {
     max-width: 900px; margin: 0 auto; padding: 0 48px;
     display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center;
@@ -784,7 +787,7 @@ const GRANDEUR_STYLE = `
   .grandeur-page .tour-title em { font-style: italic; color: var(--gr-gold-light); }
   .grandeur-page .tour-body { font-size: 11px; line-height: 1.9; color: rgba(247,243,237,0.5); max-width: 420px; }
   .grandeur-page .tour-link {
-    display: inline-block; margin-top: 20px; font-size: 9px; letter-spacing: 3px;
+    display: inline-block; margin-top: 20px; font-size: 11px; letter-spacing: 3px;
     text-transform: uppercase; color: var(--gr-gold-light); text-decoration: none;
     border-bottom: 1px solid rgba(184,151,106,0.5); padding-bottom: 5px;
     transition: letter-spacing 220ms ease, border-color 220ms ease;
@@ -794,7 +797,7 @@ const GRANDEUR_STYLE = `
   .grandeur-page .tour-qr a:hover { opacity: 0.8; }
   .grandeur-page .contact-item .c-value a { transition: opacity 220ms ease; }
   .grandeur-page .contact-item .c-value a:hover { opacity: 0.7; }
-  .grandeur-page .tour-url { font-size: 8px; color: rgba(247,243,237,0.28); margin-top: 14px; letter-spacing: 0.4px; word-break: break-all; }
+  .grandeur-page .tour-url { font-size: 11px; color: rgba(247,243,237,0.6); margin-top: 14px; letter-spacing: 0.4px; word-break: break-all; }
 
   @media (max-width: 680px) {
     .grandeur-page .cover-content { padding: 40px 24px; }
@@ -1223,7 +1226,7 @@ export function GrandeurPage() {
       <div style={{ position: 'relative' }}>
         <SimpleNav />
       </div>
-      <main ref={revealScope} dangerouslySetInnerHTML={{ __html: GRANDEUR_BODY }} />
+      <main id="main-content" tabIndex={-1} ref={revealScope} dangerouslySetInnerHTML={{ __html: GRANDEUR_BODY }} />
       <SimpleFooter />
     </div>
   );

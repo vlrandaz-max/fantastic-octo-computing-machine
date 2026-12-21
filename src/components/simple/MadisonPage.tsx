@@ -40,7 +40,7 @@ export function MadisonPage() {
       <div style={{ position: 'relative' }}>
         <SimpleNav />
       </div>
-      <main>
+      <main id="main-content" tabIndex={-1}>
       {/* Hero */}
       <section style={{ position: 'relative', minHeight: '85vh', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: `url('${withBase('/assets/home/madison-twilight-aerial.jpg')}') center 45% / cover no-repeat` }} />
@@ -212,7 +212,7 @@ export function MadisonPage() {
       {/* Closing CTA */}
       <section style={{ padding: '80px 40px', background: '#131210', textAlign: 'center' }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
-          <p style={{ ...eyebrow, marginBottom: 10 }}>Love This Style?</p>
+          <p style={{ ...eyebrow, color: 'var(--color-brand-gold)', marginBottom: 10 }}>Love This Style?</p>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 'clamp(2rem,4vw,2.75rem)', color: '#F2F0E6', marginBottom: 8 }}>
             See What&rsquo;s <em style={{ fontStyle: 'italic', color: 'var(--color-brand-gold-light)' }}>Available Now</em>
           </h2>

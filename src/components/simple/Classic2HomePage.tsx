@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ClassicNav } from './ClassicNav';
 import { ClassicFooter } from './ClassicFooter';
 import { ExploreTiles } from './ExploreTiles';
 import { Reveal, useReveal, type RevealType } from '../Reveal';
 import { COMPANY } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const kicker: React.CSSProperties = {
   fontFamily: "'Jost', var(--font-body)",
@@ -54,7 +55,6 @@ function AccordionPanel({ label, image, direction, delay }: { label: string; ima
       ref={ref}
       className={`classic2-accordion-item reveal ${direction}${visible ? ' is-visible' : ''}`}
       style={{ backgroundImage: `url('${image}')`, animationDelay: `${delay}ms` }}
-      tabIndex={0}
       role="img"
       aria-label={label}
     >
@@ -76,19 +76,32 @@ const HERO_POSTER_HOLD_MS = 2000;
  */
 export function Classic2HomePage() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
+  // Visitors who ask their device for reduced motion see the still poster;
+  // everyone else gets the tour after a short hold. Either way the button
+  // in the hero corner pauses or plays it.
   useEffect(() => {
+    if (reducedMotion) return;
     const timer = window.setTimeout(() => {
       heroVideoRef.current?.play().catch(() => {});
     }, HERO_POSTER_HOLD_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [reducedMotion]);
+
+  const toggleVideo = () => {
+    const v = heroVideoRef.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
 
   return (
     <div style={{ background: '#FFFFFF' }}>
       <ClassicNav homeHref={withBase('/')} />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
       {/* Hero — identical to /classic */}
       <section style={{ position: 'relative', minHeight: '90vh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
         <video
@@ -96,12 +109,23 @@ export function Classic2HomePage() {
           muted
           loop
           playsInline
+          aria-hidden="true"
+          onPlay={() => setVideoPlaying(true)}
+          onPause={() => setVideoPlaying(false)}
           poster={withBase('/assets/home/coachwood-aerial-twilight-2.jpg')}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         >
           <source src={withBase('/assets/video/household-tour.mp4')} type="video/mp4" />
         </video>
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(11,11,11,0.48)' }} />
+        <button
+          type="button"
+          className="hero-video-toggle"
+          onClick={toggleVideo}
+          aria-label={videoPlaying ? 'Pause background video' : 'Play background video'}
+        >
+          <span aria-hidden="true">{videoPlaying ? '\u275A\u275A' : '\u25B6'}</span>
+        </button>
         <div style={{ position: 'relative', zIndex: 2, maxWidth: 1150, margin: '0 auto', textAlign: 'center', padding: '0 24px' }}>
           <h1
             style={{

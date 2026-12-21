@@ -56,12 +56,12 @@ const FALCON_STYLE = `
   .falcon-page {
     --color-brand-gold:        #C4A05A;
     --color-brand-gold-light:  #D4B87A;
-    --color-brand-gold-dark:   #83672F;
+    --color-brand-gold-dark:   #76592a;
     --color-bg-alabaster:      #F2F0E6;
     --color-bg-warm:           #EAE4D6;
     --color-text-primary:      #1E1A16;
     --color-text-secondary:    #5A5248;
-    --color-text-tertiary:     #8A8078;
+    --color-text-tertiary:     #6b625a;
     --color-border:            #D8D0BC;
 
     --fe-fg1: var(--color-text-primary);
@@ -116,7 +116,7 @@ const FALCON_STYLE = `
   .falcon-page .stat-cell:last-child { border-right: none; }
   .falcon-page .stat-value { font-family: var(--fe-font-display); font-size: 2.2rem; font-weight: 300; color: #F2F0E6; line-height: 1; }
   .falcon-page .stat-unit { font-size: 1rem; color: var(--fe-accent-light); margin-left: 4px; }
-  .falcon-page .stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,240,230,0.45); margin-top: 8px; }
+  .falcon-page .stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(242,240,230,0.7); margin-top: 8px; }
 
   /* OVERVIEW BAND */
   .falcon-page .overview-band { background: var(--fe-bg2); padding: 96px 48px; }
@@ -165,7 +165,7 @@ const FALCON_STYLE = `
 
   /* FOOTER (legal disclaimer only — the ported page's own footer widget) */
   .falcon-page .fe-site-footer { background: #131210; padding: 40px 48px; }
-  .falcon-page .fe-disclaimer { font-size: 8px; color: rgba(242,240,230,0.22); line-height: 1.8; max-width: 900px; margin: 24px auto 0; }
+  .falcon-page .fe-disclaimer { font-size: 11px; color: rgba(242,240,230,0.6); line-height: 1.8; max-width: 900px; margin: 24px auto 0; }
 
   /* RESPONSIVE */
   @media (max-width: 1023px) {
@@ -297,7 +297,7 @@ export function FalconEstatesPage() {
       <div style={{ position: 'relative' }}>
         <SimpleNav />
       </div>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <PhotoHero
           slides={HERO_SLIDES}
           eyebrow="Now Selling · Rochester Hills"

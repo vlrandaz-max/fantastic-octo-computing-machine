@@ -44,6 +44,19 @@ function App() {
     document.title = titleForPath(path);
   }, [path]);
 
+  // Every page's <main> carries id="main-content", so keyboard users can
+  // jump past the header links on any route.
+  return (
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <Page path={path} />
+    </>
+  );
+}
+
+function Page({ path }: { path: string }) {
   if (path === '/' || path === '') return <Classic2HomePage />;
   if (path.startsWith('/gallery')) return <GalleryPage />;
   if (path.startsWith('/homes-available')) return <HomesAvailablePage />;

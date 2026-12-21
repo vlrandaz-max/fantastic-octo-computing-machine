@@ -59,7 +59,7 @@ export function ContactUsPage() {
         <SimpleNav />
       </div>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
       <PhotoHero
         slides={HERO_SLIDES}
         eyebrow="Get in Touch"

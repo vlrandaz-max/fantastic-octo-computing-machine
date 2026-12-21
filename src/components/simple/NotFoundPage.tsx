@@ -21,7 +21,7 @@ export function NotFoundPage() {
     <div style={{ background: '#FFFFFF' }}>
       <ClassicNav />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
       <section style={{ padding: '72px 40px 96px', textAlign: 'center' }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
           <p style={eyebrow}>Error 404</p>

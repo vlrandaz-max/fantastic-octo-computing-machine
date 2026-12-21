@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SimpleNav } from './simple/SimpleNav';
 import { SimpleFooter } from './simple/SimpleFooter';
 import { Reveal } from './Reveal';
@@ -25,6 +25,19 @@ const FILTERS: { key: Filter; label: string }[] = [
 export function GalleryPage() {
   const [filter, setFilter] = useState<Filter>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const lightboxOpen = lightboxIndex !== null;
+
+  // Move keyboard focus into the photo viewer when it opens, and back to the
+  // photo that opened it when it closes.
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    returnFocusRef.current = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    return () => returnFocusRef.current?.focus();
+  }, [lightboxOpen]);
 
   const photos = useMemo(
     () => (filter === 'all' ? GALLERY_PHOTOS : GALLERY_PHOTOS.filter((p) => p.category === filter)),
@@ -37,6 +50,22 @@ export function GalleryPage() {
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') setLightboxIndex((i) => (i === null ? i : (i + 1) % photos.length));
       if (e.key === 'ArrowLeft') setLightboxIndex((i) => (i === null ? i : (i - 1 + photos.length) % photos.length));
+      // Keep Tab cycling through the viewer's buttons while it is open.
+      if (e.key === 'Tab' && dialogRef.current) {
+        const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button'));
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!dialogRef.current.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -53,6 +82,8 @@ export function GalleryPage() {
 
   return (
     <div style={{ background: '#FFFFFF' }}>
+      <SimpleNav />
+      <main id="main-content" tabIndex={-1}>
       <div style={{ position: 'relative', height: 260 }}>
         <div
           style={{
@@ -62,7 +93,6 @@ export function GalleryPage() {
           }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(12,10,8,0.6)' }} />
-        <SimpleNav />
         <div
           style={{
             position: 'relative',
@@ -127,9 +157,11 @@ export function GalleryPage() {
         </div>
       </div>
       </div>
+      </main>
 
       {lightboxIndex !== null && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label="Photo viewer"
@@ -146,6 +178,7 @@ export function GalleryPage() {
           }}
         >
           <button
+            ref={closeRef}
             type="button"
             aria-label="Close"
             onClick={() => setLightboxIndex(null)}

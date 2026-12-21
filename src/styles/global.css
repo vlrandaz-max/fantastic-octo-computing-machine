@@ -1151,3 +1151,41 @@ button.classic-btn-primary:hover {
     padding: 0 24px 40px;
   }
 }
+
+/* Pause/play control for the homepage hero video (WCAG 2.2.2). */
+.hero-video-toggle {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 244, 238, 0.6);
+  background: rgba(11, 11, 11, 0.45);
+  color: #f8f4ee;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-video-toggle:hover {
+  background: rgba(11, 11, 11, 0.7);
+}
+.hero-video-toggle:focus-visible {
+  outline: 2px solid #f8f4ee;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .hero-video-toggle {
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+/* The skip link moves focus to <main>; no outline box around the whole page. */
+#main-content:focus {
+  outline: none;
+}
