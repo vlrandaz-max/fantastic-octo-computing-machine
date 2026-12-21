@@ -1,13 +1,14 @@
 import type { HomeListing } from '../../data/site';
 import { STATUS_LABEL } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 /** A single home listing, styled as the same full-photograph tile as the homepage Explore row. */
 export function HomeCard({ home }: { home: HomeListing }) {
   const sold = home.status === 'sold';
   return (
     <a href={home.href ?? withBase('/contact-us')} className={`explore-tile home-tile${sold ? ' is-sold' : ''}`}>
-      <img src={home.image} alt="" loading="lazy" />
+      <img {...responsive(home.image)} alt="" loading="lazy" />
       <span className="explore-tile-frame" aria-hidden="true" />
       <span className="explore-tile-body">
         <span className="explore-tile-title">{home.name}</span>

@@ -5,6 +5,7 @@ import { PhotoHero } from './PhotoHero';
 import { Reveal } from '../Reveal';
 import { COMPANY, PINE_WOODS, PINE_WOODS_HOMES } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -130,7 +131,7 @@ export function PineWoodsPage() {
           <Reveal type="fade-in-up">
             <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-2)', border: '1px solid var(--border)' }}>
               <img
-                src={withBase('/assets/pine-woods/site-plan.jpg')}
+                {...responsive(withBase('/assets/pine-woods/site-plan.jpg'))}
                 alt="Pine Woods site plan showing individual homesites"
                 loading="lazy"
                 style={{ width: '100%' }}
@@ -244,7 +245,7 @@ export function PineWoodsPage() {
               <Reveal key={src} type="fade-in-left" delay={i * 100}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-1)' }}>
                   <img
-                    src={src}
+                    {...responsive(src)}
                     alt={alt}
                     loading="lazy"
                     style={{ width: '100%', height: 280, objectFit: 'cover' }}
@@ -269,7 +270,7 @@ export function PineWoodsPage() {
               <Reveal key={src} type="fade-in-right" delay={i * 100}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-1)' }}>
                   <img
-                    src={src}
+                    {...responsive(src)}
                     alt={alt}
                     loading="lazy"
                     style={{ width: '100%', height: 280, objectFit: 'cover' }}

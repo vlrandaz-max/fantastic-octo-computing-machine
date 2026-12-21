@@ -1,6 +1,7 @@
 import { Reveal } from '../Reveal';
 import { FALCON_ESTATES_HOMES, PINE_WOODS_HOMES, type HomeListing } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 const available = (homes: HomeListing[]) => homes.filter((h) => h.status !== 'sold').length;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -47,7 +48,7 @@ export function ExploreTiles() {
       {TILES.map((tile, i) => (
         <Reveal key={tile.label} type="fade-in-up" delay={i * 100}>
           <a href={tile.href} className="explore-tile">
-            <img src={tile.image} alt="" loading="lazy" style={{ objectPosition: tile.position }} />
+            <img {...responsive(tile.image)} alt="" loading="lazy" style={{ objectPosition: tile.position }} />
             <span className="explore-tile-frame" aria-hidden="true" />
             <span className="explore-tile-body">
               <span className="explore-tile-title">{tile.label}</span>

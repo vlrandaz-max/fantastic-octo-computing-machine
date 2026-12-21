@@ -4,6 +4,7 @@ import { PhotoHero } from './PhotoHero';
 import { useRevealScope } from '../Reveal';
 import { withBase } from '../../lib/url';
 import { FALCON_ESTATES, FALCON_ESTATES_HOMES, STATUS_LABEL } from '../../data/site';
+import { responsiveAttrs } from '../../lib/responsive';
 
 /**
  * Falcon Estates — the community landing page. Like GrandeurPage, this is a
@@ -204,7 +205,7 @@ const FALCON_BODY = `
       <a class="btn btn-gold" href="${withBase('/assets/home/falcon-estates-site-plan.jpg')}" target="_blank" rel="noopener">View the Site Plan<span class="visually-hidden"> (opens in new tab)</span></a>
     </div>
     <div class="overview-photo reveal fade-in-right">
-      <img decoding="async" src="${withBase('/assets/home/coachwood-aerial-2.jpg')}" alt="Falcon Estates aerial view of the community">
+      <img decoding="async" ${responsiveAttrs(withBase('/assets/home/coachwood-aerial-2.jpg'))} alt="Falcon Estates aerial view of the community">
       <div class="overview-photo-label">
         <div class="yr">1973</div>
         <div class="since">Building Since</div>
@@ -251,7 +252,7 @@ const FALCON_BODY = `
     <div class="home-tiles">
 ${FALCON_ESTATES_HOMES.map(
   (home, i) => `      <a class="explore-tile home-tile${home.status === 'sold' ? ' is-sold' : ''} reveal fade-in-up" style="animation-delay: ${i * 100}ms" href="${home.href ?? withBase('/contact-us')}">
-        <img decoding="async" loading="lazy" src="${home.image}" alt="">
+        <img decoding="async" loading="lazy" ${responsiveAttrs(home.image)} alt="">
         <span class="explore-tile-frame" aria-hidden="true"></span>
         <span class="explore-tile-body">
           <span class="explore-tile-title">${home.name}</span>

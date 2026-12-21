@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { COMPANY, NAV_LINKS } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { StickyMobileCTA } from './StickyMobileCTA';
+import { responsive } from '../../lib/responsive';
 
 const linkStyle: React.CSSProperties = {
   fontFamily: "'Jost', var(--font-body)",
@@ -84,7 +85,7 @@ export function ClassicNav({ homeHref = withBase('/'), overlay = false }: { home
         }}
       >
         <a href={homeHref} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <img src={withBase('/assets/lr-logo-badge.png')} alt="" style={{ width: 42, height: 42, objectFit: 'contain' }} />
+          <img {...responsive(withBase('/assets/lr-logo-badge-128.png'))} alt="" style={{ width: 42, height: 42, objectFit: 'contain' }} />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
             <span className="classic-title" style={{ fontSize: 24, letterSpacing: '0.05em', color: '#F2F0E6' }}>
               L&amp;R Homes

@@ -3,6 +3,7 @@ import { SimpleFooter } from './SimpleFooter';
 import { Reveal } from '../Reveal';
 import { COMPANY, PINE_WOODS, type HomeDetail } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -57,7 +58,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
         <div className="hero-credit-tag" style={{ position: 'absolute', right: 48, bottom: 44, zIndex: 5, textAlign: 'right' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 10 }}>
             <img
-              src={withBase('/assets/town-properties-logo.png')}
+              {...responsive(withBase('/assets/town-properties-logo-128.png'))}
               alt=""
               style={{ width: 40, height: 40, objectFit: 'contain', flexShrink: 0 }}
             />
@@ -220,7 +221,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
               <Reveal key={plan.src} type={i % 2 === 0 ? 'fade-in-left' : 'fade-in-right'}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-2)', border: '1px solid var(--border)' }}>
                   <img
-                    src={plan.src}
+                    {...responsive(plan.src)}
                     alt={`${home.name} — ${plan.caption}`}
                     loading="lazy"
                     style={{ width: '100%' }}
@@ -304,7 +305,7 @@ export function HomeDetailPage({ home }: { home: HomeDetail }) {
               <Reveal key={photo.src} type="fade-in-up" delay={(i % 3) * 100}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-1)', marginBottom: 12 }}>
                   <img
-                    src={photo.src}
+                    {...responsive(photo.src)}
                     alt={photo.alt}
                     loading="lazy"
                     style={{ width: '100%', height: 300, objectFit: 'cover' }}

@@ -2,6 +2,7 @@ import { COMPANY, NAV_LINKS } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { Memberships } from './Memberships';
 import { SocialLinks } from './SocialLinks';
+import { responsive } from '../../lib/responsive';
 
 /** Plain, light multi-column footer matching rh.house's structure. */
 export function SimpleFooter() {
@@ -88,7 +89,7 @@ export function SimpleFooter() {
       >
         <span style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <img
-            src={withBase('/assets/equal-housing-opportunity.png')}
+            {...responsive(withBase('/assets/equal-housing-opportunity.png'))}
             alt="Equal Housing Opportunity"
             style={{ height: 44, width: 'auto', flexShrink: 0 }}
           />

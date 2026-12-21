@@ -3,6 +3,7 @@ import { CommunityBranch } from './ui/CommunityBranch';
 import { InvitationCTA } from './ui/InvitationCTA';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { withBase } from '../lib/url';
+import { responsive } from '../lib/responsive';
 
 /**
  * The `prefers-reduced-motion` / mobile path (Part 2's accessibility note
@@ -120,7 +121,7 @@ export function TwoDExperience() {
             ].map(([src, alt]) => (
               <img
                 key={src}
-                src={src}
+                {...responsive(src)}
                 alt={alt}
                 loading="lazy"
                 style={{ width: '100%', height: 260, objectFit: 'cover', borderRadius: 'var(--radius-sm)' }}

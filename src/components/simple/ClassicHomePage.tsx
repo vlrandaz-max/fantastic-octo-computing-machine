@@ -4,6 +4,7 @@ import { ClassicFooter } from './ClassicFooter';
 import { Reveal } from '../Reveal';
 import { COMPANY } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 const kicker: React.CSSProperties = {
   fontFamily: "'Jost', var(--font-body)",
@@ -138,7 +139,7 @@ export function ClassicHomePage() {
             <Reveal type="fade-in-left" style={{ position: 'absolute', left: 0, bottom: 0, width: '58%', height: '82%' }}>
               <span className="photo-zoom" style={{ width: '100%', height: '100%', boxShadow: 'var(--shadow-2)' }}>
                 <img
-                  src={withBase('/assets/home/grandeur-exterior-twilight.jpg')}
+                  {...responsive(withBase('/assets/home/grandeur-exterior-twilight.jpg'))}
                   alt="An L&amp;R Homes residence at twilight"
                   loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -148,7 +149,7 @@ export function ClassicHomePage() {
             <Reveal type="fade-in-right" delay={200} className="classic-collage-offset" style={{ position: 'absolute', right: 0, top: 0, width: '48%', height: '68%' }}>
               <span className="photo-zoom" style={{ width: '100%', height: '100%', boxShadow: 'var(--shadow-3)' }}>
                 <img
-                  src={withBase('/assets/home/kitchen-full-run.jpg')}
+                  {...responsive(withBase('/assets/home/kitchen-full-run.jpg'))}
                   alt="A kitchen in an L&amp;R Homes residence"
                   loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -172,7 +173,7 @@ export function ClassicHomePage() {
                 <a href={card.href} className="classic-stem-card">
                   <span className="classic-stem-photo">
                     <img
-                      src={card.image}
+                      {...responsive(card.image)}
                       alt={card.label}
                       loading="lazy"
                       style={{ width: '100%', height: 300, objectFit: 'cover', display: 'block' }}

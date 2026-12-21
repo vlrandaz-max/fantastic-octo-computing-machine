@@ -7,6 +7,7 @@ import { COMPANY, FALCON_ESTATES_HOMES, PINE_WOODS_HOMES, STATUS_LABEL } from '.
 import { withBase } from '../../lib/url';
 import { TextSection } from './TextSection';
 import { CONTACT_VISITING } from '../../data/pageCopy';
+import { responsive } from '../../lib/responsive';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -124,7 +125,7 @@ export function ContactUsPage() {
               style={{ height: '100%', minHeight: 320, boxShadow: 'var(--shadow-2)' }}
             >
               <img
-                src={FEATURED_IMAGES[FEATURED_HOME.name] ?? FEATURED_HOME.image}
+                {...responsive(FEATURED_IMAGES[FEATURED_HOME.name] ?? FEATURED_HOME.image)}
                 alt={`${FEATURED_HOME.name} at ${FEATURED_HOME.community}`}
                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
               />

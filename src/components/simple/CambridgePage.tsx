@@ -5,6 +5,7 @@ import { COMPANY, FALCON_ESTATES } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { TextSection } from './TextSection';
 import { SOLD_HOME_COPY } from '../../data/pageCopy';
+import { responsive } from '../../lib/responsive';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -167,7 +168,7 @@ export function CambridgePage() {
             {GALLERY.map((photo, i) => (
               <Reveal key={photo.src} type="fade-in-up" delay={(i % 3) * 100}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-1)', marginBottom: 12 }}>
-                  <img src={photo.src} alt={photo.alt} loading="lazy" style={{ width: '100%', height: 300, objectFit: 'cover' }} />
+                  <img {...responsive(photo.src)} alt={photo.alt} loading="lazy" style={{ width: '100%', height: 300, objectFit: 'cover' }} />
                 </span>
                 <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fg3)' }}>{photo.caption}</p>
               </Reveal>

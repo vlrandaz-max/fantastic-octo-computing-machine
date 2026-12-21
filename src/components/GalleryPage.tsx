@@ -4,6 +4,7 @@ import { SimpleFooter } from './simple/SimpleFooter';
 import { Reveal } from './Reveal';
 import { GALLERY_PHOTOS } from '../data/galleryPhotos';
 import { withBase } from '../lib/url';
+import { responsive } from '../lib/responsive';
 
 type Filter = 'all' | 'exterior' | 'interior';
 
@@ -140,7 +141,7 @@ export function GalleryPage() {
                   className="explore-tile gallery-tile"
                   aria-label={`View larger: ${photo.alt}`}
                 >
-                  <img src={photo.src} alt="" loading="lazy" />
+                  <img {...responsive(photo.src)} alt="" loading="lazy" />
                   <span className="explore-tile-frame" aria-hidden="true" />
                   <span className="explore-tile-body">
                     <span className="explore-tile-title">{title}</span>

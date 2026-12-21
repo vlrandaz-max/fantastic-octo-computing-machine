@@ -4,6 +4,7 @@ import { HomeCard } from './HomeCard';
 import { Reveal } from '../Reveal';
 import { COMPANY, FALCON_ESTATES, FALCON_ESTATES_HOMES } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -166,7 +167,7 @@ export function SimpleHome() {
             <Reveal type="fade-in-left" style={{ position: 'absolute', top: 0, left: 0, width: '78%', height: '65%' }}>
               <span className="photo-zoom" style={{ width: '100%', height: '100%', borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-2)' }}>
                 <img
-                  src={withBase('/assets/home/grandeur-exterior-twilight.jpg')}
+                  {...responsive(withBase('/assets/home/grandeur-exterior-twilight.jpg'))}
                   alt="The Grandeur — an L&amp;R Homes residence at twilight"
                   loading="lazy"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
@@ -262,7 +263,7 @@ export function SimpleHome() {
           <Reveal type="fade-in-right">
             <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-2)' }}>
               <img
-                src={withBase('/assets/home/foyer-staged.jpg')}
+                {...responsive(withBase('/assets/home/foyer-staged.jpg'))}
                 alt="A foyer in a home in Falcon Estates"
                 loading="lazy"
                 style={{ width: '100%', height: 420, objectFit: 'cover' }}
@@ -289,7 +290,7 @@ export function SimpleHome() {
               <Reveal key={src} type="fade-in-up" delay={i * 100}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-1)' }}>
                   <img
-                    src={src}
+                    {...responsive(src)}
                     alt={alt}
                     loading="lazy"
                     style={{ width: '100%', height: 300, objectFit: 'cover' }}

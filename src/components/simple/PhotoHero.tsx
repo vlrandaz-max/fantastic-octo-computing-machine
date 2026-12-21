@@ -1,3 +1,5 @@
+import { useDeferredSlides } from '../../lib/useDeferredSlides';
+
 export interface HeroSlide {
   src: string;
   /** CSS background-position, to keep each photo's subject in frame. */
@@ -20,14 +22,15 @@ export function PhotoHero({
   title: React.ReactNode;
   subtitle: string;
 }) {
+  const { show } = useDeferredSlides<HTMLDivElement>();
   return (
     <section className="photo-hero">
       <div style={{ position: 'absolute', inset: 0 }}>
-        {slides.map((slide) => (
+        {slides.map((slide, i) => (
           <div
             key={slide.src}
             className="classic-bg-slide"
-            style={{ backgroundImage: `url('${slide.src}')`, backgroundPosition: slide.position }}
+            style={{ backgroundImage: show(i) ? `url('${slide.src}')` : undefined, backgroundPosition: slide.position }}
           />
         ))}
       </div>

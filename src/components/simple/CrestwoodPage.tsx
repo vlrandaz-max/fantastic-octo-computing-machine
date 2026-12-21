@@ -5,6 +5,7 @@ import { COMPANY, FALCON_ESTATES } from '../../data/site';
 import { withBase } from '../../lib/url';
 import { TextSection } from './TextSection';
 import { SOLD_HOME_COPY } from '../../data/pageCopy';
+import { responsive } from '../../lib/responsive';
 
 const eyebrow: React.CSSProperties = {
   fontFamily: 'var(--font-body)',
@@ -165,7 +166,7 @@ export function CrestwoodPage() {
             {GALLERY.map((photo, i) => (
               <Reveal key={photo.src} type={i % 2 === 0 ? 'fade-in-left' : 'fade-in-right'} delay={Math.floor(i / 2) * 100}>
                 <span className="photo-zoom" style={{ borderRadius: 'var(--radius-sm)', boxShadow: 'var(--shadow-1)', marginBottom: 12 }}>
-                  <img src={photo.src} alt={photo.alt} loading="lazy" style={{ width: '100%', height: 340, objectFit: 'cover' }} />
+                  <img {...responsive(photo.src)} alt={photo.alt} loading="lazy" style={{ width: '100%', height: 340, objectFit: 'cover' }} />
                 </span>
                 <p style={{ fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--fg3)' }}>{photo.caption}</p>
               </Reveal>

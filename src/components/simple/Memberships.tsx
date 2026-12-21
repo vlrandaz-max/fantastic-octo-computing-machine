@@ -1,5 +1,6 @@
 import { MEMBERSHIPS } from '../../data/site';
 import { withBase } from '../../lib/url';
+import { responsive } from '../../lib/responsive';
 
 /** "Proud member of" row for the site footers: logos when uploaded, names until then. */
 export function Memberships() {
@@ -27,7 +28,7 @@ export function Memberships() {
           className="nav-link-hover"
           style={{ color: 'var(--fg2)', display: 'inline-flex', alignItems: 'center' }}
         >
-          {m.logo ? <img src={withBase(m.logo)} alt={m.name} style={{ height: 72, width: 'auto' }} /> : m.name}
+          {m.logo ? <img {...responsive(withBase(m.logo))} alt={m.name} style={{ height: 72, width: 'auto' }} /> : m.name}
           <span className="visually-hidden"> (opens in new tab)</span>
         </a>
       ))}

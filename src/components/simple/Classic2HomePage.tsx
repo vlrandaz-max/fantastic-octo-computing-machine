@@ -8,6 +8,8 @@ import { withBase } from '../../lib/url';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { TextSection } from './TextSection';
 import { HOME_ABOUT } from '../../data/pageCopy';
+import { responsive, variantUrl } from '../../lib/responsive';
+import { useDeferredSlides } from '../../lib/useDeferredSlides';
 
 const kicker: React.CSSProperties = {
   fontFamily: "'Jost', var(--font-body)",
@@ -56,7 +58,7 @@ function AccordionPanel({ label, image, direction, delay }: { label: string; ima
     <div
       ref={ref}
       className={`classic2-accordion-item reveal ${direction}${visible ? ' is-visible' : ''}`}
-      style={{ backgroundImage: `url('${image}')`, animationDelay: `${delay}ms` }}
+      style={{ backgroundImage: `url('${variantUrl(image, 1200)}')`, animationDelay: `${delay}ms` }}
       role="img"
       aria-label={label}
     >
@@ -79,6 +81,7 @@ const HERO_POSTER_HOLD_MS = 2000;
 export function Classic2HomePage() {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const ctaSlides = useDeferredSlides<HTMLDivElement>(true);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   // Visitors who ask their device for reduced motion see the still poster;
@@ -213,7 +216,7 @@ export function Classic2HomePage() {
           </div>
           <Reveal type="fade-in-right" delay={200}>
             <img
-              src={withBase('/assets/home/grandeur-kitchen-staged.jpg')}
+              {...responsive(withBase('/assets/home/grandeur-kitchen-staged.jpg'))}
               alt="A staged kitchen in an L&amp;R Homes residence"
               loading="lazy"
               style={{ width: '100%', height: 520, objectFit: 'cover', boxShadow: 'var(--shadow-3)' }}
@@ -262,9 +265,9 @@ export function Classic2HomePage() {
 
       {/* New Construction CTA — identical to /classic */}
       <section style={{ position: 'relative', minHeight: 540, display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0 }}>
-          {CTA_SLIDES.map((src) => (
-            <div key={src} className="classic-bg-slide" style={{ backgroundImage: `url('${src}')` }} />
+        <div ref={ctaSlides.ref} style={{ position: 'absolute', inset: 0 }}>
+          {CTA_SLIDES.map((src, i) => (
+            <div key={src} className="classic-bg-slide" style={{ backgroundImage: ctaSlides.show(i) ? `url('${src}')` : undefined }} />
           ))}
         </div>
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(11,11,11,0.66)' }} />
