@@ -3,13 +3,19 @@
 # Pages ignores .htaccess entirely; the WordPress shell theme serves its
 # dist/ folder's real files directly, so this only adds caching there).
 
-# Hashed assets (js/css/images) are safe to cache forever — their filename
-# changes whenever the content does. index.html must never be cached, or
-# a stale copy will keep pointing at a JS/CSS bundle that's since been
-# deleted by a later deploy, breaking the site until a hard refresh.
+# Caching. Vite's js/css bundles have a content hash in their filename
+# (index-D94jRWvw.js), so they can be cached "forever": a changed file gets
+# a new name. Photos, logos and videos keep their names when replaced, so
+# they get 30 days without "immutable" — a swapped-in photo reaches
+# returning visitors within a month (give a replacement a new filename to
+# make it show up immediately). index.html must never be cached, or a
+# stale copy will keep pointing at a bundle a later deploy has deleted.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css|jpg|jpeg|png|webp|gif|svg|ico|woff2?)$">
+  <FilesMatch "\.(js|css|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|gif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
