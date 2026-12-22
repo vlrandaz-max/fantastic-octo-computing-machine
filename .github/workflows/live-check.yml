@@ -9,16 +9,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Headers
+      - name: Repeat yesterday's request
         run: |
-          js=$(curl -s https://landrhomes.com/ | grep -o '/assets/index-[A-Za-z0-9_-]*\.js' | head -1)
-          css=$(curl -s https://landrhomes.com/ | grep -o '/assets/index-[A-Za-z0-9_-]*\.css' | head -1)
-          for u in https://landrhomes.com/ "https://landrhomes.com$js" "https://landrhomes.com$css" https://landrhomes.com/assets/lr-logo-badge-128.png https://landrhomes.com/assets/video/household-tour-portrait.mp4; do
-            echo "===== $u"; curl -s -o /dev/null -D - "$u" | tr -d '\r'
+          for n in 1 2 3; do
+            echo "== try $n"
+            curl -s -o /dev/null -D - -H 'Accept: image/webp' https://landrhomes.com/assets/home/grandeur-exterior.jpg | tr -d '\r' | grep -iE '^(http|content-type|vary|cache-control|content-length|x-webcom)'
+            sleep 2
           done
-          echo "===== jpg, WebP-capable browser"
-          curl -s -o /dev/null -D - -H 'Accept: image/avif,image/webp,*/*' https://landrhomes.com/assets/home/grandeur-exterior.jpg | tr -d '\r'
-          echo "===== jpg, no WebP"
-          curl -s -o /dev/null -D - -H 'Accept: image/jpeg,*/*' https://landrhomes.com/assets/home/grandeur-exterior.jpg | tr -d '\r'
-          echo "===== compressed?"
-          curl -s -o /dev/null -D - -H 'Accept-Encoding: gzip, br' "https://landrhomes.com$js" | tr -d '\r' | grep -i 'content-encoding\|content-length' || echo "(no content-encoding)"
+          echo "== other photos"
+          for f in cambridge-foyer.jpg madison-twilight-aerial.jpg falcon-estates-hero.jpg; do curl -s -o /dev/null -D - -H 'Accept: image/avif,image/webp,*/*' https://landrhomes.com/assets/home/$f | tr -d '\r' | grep -iE '^(content-type|vary|cache-control|x-webcom)' | tr '\n' ' '; echo; done
