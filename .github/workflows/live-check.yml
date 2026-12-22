@@ -1,5 +1,4 @@
-# Temporary: prints raw HTTP response headers from landrhomes.com so server
-# rules can be verified from outside. Read-only; remove once done.
+# Temporary: prints raw HTTP response headers from landrhomes.com. Read-only.
 name: Live server check
 on:
   push:
@@ -9,12 +8,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Repeat yesterday's request
+      - name: Cache headers after deploy
         run: |
-          for n in 1 2 3; do
-            echo "== try $n"
-            curl -s -o /dev/null -D - -H 'Accept: image/webp' https://landrhomes.com/assets/home/grandeur-exterior.jpg | tr -d '\r' | grep -iE '^(http|content-type|vary|cache-control|content-length|x-webcom)'
-            sleep 2
+          js=$(curl -s https://landrhomes.com/ | grep -o '/assets/index-[A-Za-z0-9_-]*\.js' | head -1)
+          for u in / /grandeur/ "$js" /assets/home/grandeur-exterior.jpg /assets/home/cambridge-foyer-800w.jpg /assets/lr-logo-badge-128.png /assets/video/household-tour-portrait.mp4 /assets/video/household-tour.mp4; do
+            printf '%-46s ' "$u"; curl -s -o /dev/null -D - -H 'Accept: image/avif,image/webp,*/*' "https://landrhomes.com$u" | tr -d '\r' | grep -iE '^(http/|content-type|cache-control|vary:)' | tr '\n' ' '; echo
           done
-          echo "== other photos"
-          for f in cambridge-foyer.jpg madison-twilight-aerial.jpg falcon-estates-hero.jpg; do curl -s -o /dev/null -D - -H 'Accept: image/avif,image/webp,*/*' https://landrhomes.com/assets/home/$f | tr -d '\r' | grep -iE '^(content-type|vary|cache-control|x-webcom)' | tr '\n' ' '; echo; done
