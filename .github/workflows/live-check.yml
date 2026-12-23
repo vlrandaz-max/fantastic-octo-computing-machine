@@ -1,4 +1,4 @@
-# Temporary: read-only check of the /preview/ deploy. Remove after.
+# Temporary: read-only check of the live deploy. Remove after.
 name: Live server check
 on:
   push:
@@ -10,9 +10,9 @@ jobs:
     steps:
       - name: Status codes
         run: |
-          for p in /preview/ /preview/grandeur/ /preview/majestic/ /preview/gallery/ /preview/grandeur /preview/index.html "/preview/index.html?x=1" /preview/grandeur/index.html /preview/about-us/ /preview/wp-login.php /preview/old/thing.jpg /preview/assets/home/grandeur-exterior.jpg / /grandeur/ /about-us/; do
+          for p in / /homes-available/ /falcon-estates-rochester-hills/ /pine-woods/ /majestic/ /heritage/ /grandeur/ /crestwood/ /cambridge/ /stratford/ /madison/ /gallery/ /contact-us/ /sitemap.xml /robots.txt /grandeur /index.html /grandeur/index.html /about-us/ /falcon-estates/ /old/thing.jpg /assets/home/grandeur-exterior.jpg /assets/video/household-tour.mp4 /_wp_backup_20260921/ /preview/; do
             printf '%-40s ' "$p"; curl -s -o /tmp/b -D /tmp/h -H 'Accept: image/webp,*/*' -w '%{http_code} %{redirect_url} %{content_type}' "https://landrhomes.com$p"
             printf ' | %s | %s\n' "$(grep -o '<title>[^<]*' /tmp/b | head -1 | sed 's/<title>//')" "$(grep -i '^x-robots' /tmp/h | tr -d '\r')"
           done
           echo "== assets referenced by the 404 page load?"
-          curl -s https://landrhomes.com/preview/about-us/ | grep -o 'src="/preview/assets/[^"]*\.js"\|href="/preview/assets/[^"]*\.css"' | sed 's/.*="//;s/"$//' | while read a; do printf '%s ' "$a"; curl -s -o /dev/null -w '%{http_code}\n' "https://landrhomes.com$a"; done
+          curl -s https://landrhomes.com/about-us/ | grep -o 'src="/assets/[^"]*\.js"\|href="/assets/[^"]*\.css"' | sed 's/.*="//;s/"$//' | while read a; do printf '%s ' "$a"; curl -s -o /dev/null -w '%{http_code}\n' "https://landrhomes.com$a"; done
