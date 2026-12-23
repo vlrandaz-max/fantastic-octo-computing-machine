@@ -289,6 +289,40 @@ REELS["grandeur_holiday_aerial_b_specs"] = dict(
 REELS["grandeur_holiday_aerial_c_preserve"] = dict(
     _A, hook_lines=["A neighborhood nestled", "in a 10-acre preserve."])
 
+# Grandeur round 2 (Dec 2026) -- photos in holiday-staging/grandeur/, checked
+# against their originals for drift. Preserve wording: see README listing facts.
+_GR = dict(
+    logo=_A["logo"], cta_brand=_A["cta_brand"], greeting=_A["greeting"],
+    cta_line=_A["cta_line"], cta_url=_A["cta_url"],
+    hook_eyebrow="The Grandeur  \u00b7  Rochester Hills, MI",
+    hook_facts="4 Bed  \u00b7  4.5 Bath  \u00b7  4,170 Sq Ft",
+)
+REELS["grandeur_holiday_hosting"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior 12-16-26.jpeg", 0.64, 0.52),
+    hook_lines=["Built for hosting", "the holidays."],
+    rooms=[
+        (HS + "Kitchen Holiday Prep.jpeg", 0.30, 0.48, "The Prep Kitchen", "Cookies by the Tray"),
+        (HS + "Butlers Pantry.jpeg", 0.00, 0.06, "The Butler's Pantry", "Bubbly on Standby"),
+        (HS + "Flex room.jpeg", 0.35, 0.65, "The Flex Room", "Holiday Mission Control"),
+        (HS + "Holiday Exterior Rear 12-16-26.jpeg", 0.70, 0.56, "Out Back  \u00b7  Falcon Estates", "The Whole Yard Glows"),
+    ],
+    end_bg=HS + "Holiday Exterior Rear 12-16-26.jpeg", end_bg_x=0.5,
+)
+REELS["grandeur_upstairs_retreat"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior Twilight 12-17-26.jpeg", 0.50, 0.62),
+    hook_lines=["When the guests", "finally go home."],
+    rooms=[
+        (HS + "Upper Sitting Room.jpeg", 0.50, 0.50, "Overlooking the Foyer", "Up to the Primary Suite"),
+        (HS + "Primary Sitting Area.jpeg", 0.62, 0.80, "The Primary Sitting Area", "Curl Up by the Window"),
+        (HS + "Coffee Station.jpeg", 0.50, 0.50, "Primary Closet Coffee Nook", "Cocoa, No Stairs Needed"),
+        (HS + "Primary Suite -2nd angle.jpeg", 0.52, 0.66, "The Primary Suite", "Coffered & Cozy"),
+        (HS + "Primary Bath.jpeg", 0.80, 0.96, "The Spa Bath", "A Long, Warm Soak"),
+    ],
+    end_bg=HS + "Holiday Exterior Twilight 12-17-26.jpeg", end_bg_x=0.55,
+)
+
 MS = "holiday-staging/majestic/"
 _TOWN = dict(
     logo="public/assets/town-properties-logo.png", logo_w=210, logo_circle=True,
@@ -361,6 +395,40 @@ REELS["heritage_whole_family"] = dict(
         (HE + "Family Room.jpeg", 0.80, 0.64, "The Family Room", "Gather by the Fire"),
         (HE + "Drop Zone.jpeg", 0.16, 0.02, "The Drop Zone", "A Hook for Every Coat"),
     ],
+)
+
+# Reel 23 (Dec 23, 2026): new holiday front (no added trees, checked against
+# grandeur-exterior-twilight.jpg) into the kitchen shots not used before.
+REELS["grandeur_lights_are_up"] = dict(
+    _GR,
+    hook=(HS + "Front Exterior Holiday 12-23-26.jpeg", 0.40, 0.52),
+    hook_lines=["The lights are up.", "Come on in."],
+    rooms=[
+        (HS + "Front Exterior Holiday 12-23-26.jpeg", 0.72, 0.58, "Falcon Estates  \u00b7  Rochester Hills", "Every Gable Glowing"),
+        (HS + "Holiday Kitchen-Nook-Family2.jpg", 0.30, 0.44, "The Kitchen", "Open to Everyone"),
+        (HS + "Holiday Kitchen1.jpg", 0.40, 0.56, "The Kitchen", "Something's Simmering"),
+        (HS + "Kitchen Holiday 3.jpg", 0.62, 0.46, "The Island", "Cookies Are Cooling"),
+        (HS + "Holiday Kitchen-Nook-Family.jpg", 0.12, 0.28, "Kitchen to Family Room", "One Big Gathering Space"),
+    ],
+    end_bg=HS + "Front Exterior Holiday 12-23-26.jpeg", end_bg_x=0.5,
+)
+
+# Reel 24 (Dec 23, 2026): both Pine Woods homes in one reel. Non-denominational
+# (mosque next door): only photos/framings already cleared for reels 19-22.
+REELS["pine_woods_two_homes"] = dict(
+    _TOWN,
+    hook=(MS + "Holiday Exterior.jpg", 0.30, 0.42),
+    hook_eyebrow="Pine Woods  \u00b7  Rochester Hills, MI",
+    hook_lines=["Two new homes.", "One street."],
+    hook_facts="Both Ready for Immediate Occupancy",
+    rooms=[
+        (HE + "Front Straight.jpeg", 0.10, 0.24, "The Heritage  \u00b7  4 Bed  \u00b7  3 Bath", "Wreath Up, Lanterns Lit"),
+        (MS + "Kitchen Holiday.jpg", 0.30, 0.46, "The Majestic  \u00b7  The Kitchen", "Dinner for a Crowd"),
+        (HE + "Kitchen.jpeg", 0.50, 0.66, "The Heritage  \u00b7  The Kitchen", "Room to Bake Together"),
+        (MS + "Primary Bedroom Holiday.jpg", 1.0, 0.95, "The Majestic  \u00b7  3 Bed  \u00b7  3.1 Bath", "First-Floor Primary Suite"),
+        (HE + "Family Room.jpeg", 0.72, 0.58, "The Heritage  \u00b7  The Family Room", "Gather by the Fire"),
+    ],
+    cta_url="landrhomes.com/pine-woods",
 )
 
 if __name__ == "__main__":
