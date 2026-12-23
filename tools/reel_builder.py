@@ -397,5 +397,39 @@ REELS["heritage_whole_family"] = dict(
     ],
 )
 
+# Reel 23 (Dec 23, 2026): new holiday front (no added trees, checked against
+# grandeur-exterior-twilight.jpg) into the kitchen shots not used before.
+REELS["grandeur_lights_are_up"] = dict(
+    _GR,
+    hook=(HS + "Front Exterior Holiday 12-23-26.jpeg", 0.40, 0.52),
+    hook_lines=["The lights are up.", "Come on in."],
+    rooms=[
+        (HS + "Front Exterior Holiday 12-23-26.jpeg", 0.72, 0.58, "Falcon Estates  \u00b7  Rochester Hills", "Every Gable Glowing"),
+        (HS + "Holiday Kitchen-Nook-Family2.jpg", 0.30, 0.44, "The Kitchen", "Open to Everyone"),
+        (HS + "Holiday Kitchen1.jpg", 0.40, 0.56, "The Kitchen", "Something's Simmering"),
+        (HS + "Kitchen Holiday 3.jpg", 0.62, 0.46, "The Island", "Cookies Are Cooling"),
+        (HS + "Holiday Kitchen-Nook-Family.jpg", 0.12, 0.28, "Kitchen to Family Room", "One Big Gathering Space"),
+    ],
+    end_bg=HS + "Front Exterior Holiday 12-23-26.jpeg", end_bg_x=0.5,
+)
+
+# Reel 24 (Dec 23, 2026): both Pine Woods homes in one reel. Non-denominational
+# (mosque next door): only photos/framings already cleared for reels 19-22.
+REELS["pine_woods_two_homes"] = dict(
+    _TOWN,
+    hook=(MS + "Holiday Exterior.jpg", 0.30, 0.42),
+    hook_eyebrow="Pine Woods  \u00b7  Rochester Hills, MI",
+    hook_lines=["Two new homes.", "One street."],
+    hook_facts="Both Ready for Immediate Occupancy",
+    rooms=[
+        (HE + "Front Straight.jpeg", 0.10, 0.24, "The Heritage  \u00b7  4 Bed  \u00b7  3 Bath", "Wreath Up, Lanterns Lit"),
+        (MS + "Kitchen Holiday.jpg", 0.30, 0.46, "The Majestic  \u00b7  The Kitchen", "Dinner for a Crowd"),
+        (HE + "Kitchen.jpeg", 0.50, 0.66, "The Heritage  \u00b7  The Kitchen", "Room to Bake Together"),
+        (MS + "Primary Bedroom Holiday.jpg", 1.0, 0.95, "The Majestic  \u00b7  3 Bed  \u00b7  3.1 Bath", "First-Floor Primary Suite"),
+        (HE + "Family Room.jpeg", 0.72, 0.58, "The Heritage  \u00b7  The Family Room", "Gather by the Fire"),
+    ],
+    cta_url="landrhomes.com/pine-woods",
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")

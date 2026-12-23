@@ -360,3 +360,23 @@ Note: the windows in the primary suite and spa bath still show green trees from 
 **Pin as first comment:** After the party: soaking tub, or cocoa by the window?
 
 **DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+## 23. `grandeur_lights_are_up.mp4` — The lights are up. Come on in. (post December 2026)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Sixth holiday reel. Opens on "The lights are up. Come on in." with the facts over the new holiday front at dusk (`Front Exterior Holiday 12-23-26.jpeg`: light snow, warm white lights on every gable and the roofline, lit trees by the windows, garland around the arched entry, wreaths on the double doors, lanterns on the steps — checked against the real photo, nothing added to the house or yard). Then Every Gable Glowing (right side of the front), Open to Everyone (kitchen looking through to the dining and family rooms), Something's Simmering (kitchen counter and farmhouse sink), Cookies Are Cooling (the island), One Big Gathering Space (kitchen to family room), and the L&R Homes "Happy Holidays" card with the tour call to action. 16.4 seconds, 1080×1920; use frame 1 as the cover. Every kitchen shot in this reel is new — none were used in reels 13–16.
+
+**Caption**
+> The lights are up — come on in. At The Grandeur, the front door opens toward a kitchen built for the holidays: white shaker cabinets with brass hardware, a farmhouse sink, a big island for the cookie trays, and an open view straight through to the dining room and the fireplace in the family room. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+>
+> Snow and holiday décor virtually staged.
+
+**IG hashtags:** `#HappyHolidays #FalconEstates #RochesterHillsMI #HolidayKitchen #DreamKitchen`
+
+**FB hashtags:** `#HappyHolidays #HolidayKitchen #DreamKitchen #OpenConcept #HolidayLights #CurbAppeal #WinterHome #HomeForTheHolidays #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate`
+
+**Pin as first comment:** First stop when you walk in: the cookie tray or the fireplace?
+
+**DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
