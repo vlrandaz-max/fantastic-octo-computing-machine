@@ -1,0 +1,34 @@
+# Temporary: read-only crawl of landrhomes.com for an SEO audit. Remove after.
+name: Live server check
+on:
+  push:
+    branches: [claude/great-carson-0sfpwq]
+    paths: ['.github/workflows/live-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Crawl
+        run: |
+          UA='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
+          echo "== robots.txt"; curl -s -A "$UA" https://landrhomes.com/robots.txt
+          echo; echo "== sitemap pages: status | x-robots | canonical | title"
+          for u in $(curl -s https://landrhomes.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//'); do
+            h=$(curl -s -A "$UA" -D /tmp/h -o /tmp/b "$u" -w '%{http_code}')
+            canon=$(grep -o '<link rel="canonical" href="[^"]*"' /tmp/b | sed 's/.*href="//;s/"$//')
+            title=$(grep -o '<title>[^<]*' /tmp/b | sed 's/<title>//')
+            xr=$(grep -i '^x-robots-tag' /tmp/h | tr -d '\r')
+            same=$([ "$canon" = "$u" ] && echo "self" || echo "OTHER:$canon")
+            words=$(sed 's/<script[^>]*>.*<\/script>//g;s/<[^>]*>/ /g' /tmp/b | wc -w)
+            echo "$h | ${xr:-none} | $same | ${words}w | $title"
+          done
+          echo; echo "== redirects (first hop only)"
+          for u in http://landrhomes.com/ http://www.landrhomes.com/ https://www.landrhomes.com/grandeur/ https://landrhomes.com/grandeur https://landrhomes.com/index.html; do
+            printf '%-42s ' "$u"; curl -s -o /dev/null -A "$UA" -w '%{http_code} -> %{redirect_url}\n' "$u"; done
+          echo; echo "== old WordPress-style and missing addresses"
+          for p in /about-us/ /feed/ /wp-admin/ /wp-login.php /wp-content/uploads/2024/01/x.jpg /?p=123 /falcon-estates/ /homes/ /contact/ /preview/ /_wp_backup_20260921/; do
+            printf '%-42s ' "$p"; curl -s -o /tmp/b -A "$UA" -w '%{http_code} -> %{redirect_url} ' "https://landrhomes.com$p"; grep -o '<title>[^<]*' /tmp/b | head -1 | sed 's/<title>//'; echo; done
+          echo; echo "== /preview/ copy: canonical + robots"
+          curl -s https://landrhomes.com/preview/grandeur/ | grep -o '<link rel="canonical"[^>]*>\|<meta name="robots"[^>]*>'
+          echo; echo "== TTFB / size for 3 pages"
+          for u in https://landrhomes.com/ https://landrhomes.com/grandeur/ https://landrhomes.com/gallery/; do curl -s -o /dev/null -H 'Accept-Encoding: gzip' -w "$u ttfb=%{time_starttransfer}s total=%{time_total}s bytes=%{size_download}\n" "$u"; done
