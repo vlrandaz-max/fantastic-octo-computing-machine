@@ -262,7 +262,16 @@ if (existsSync(htaccessPath)) {
   const siteBase = process.env.SITE_BASE || '/';
   const htaccess = readFileSync(htaccessPath, 'utf-8');
   if (!/^  RewriteBase \/$/m.test(htaccess)) throw new Error('prerender-meta: RewriteBase line not found in .htaccess');
-  writeFileSync(htaccessPath, htaccess.replace(/^  RewriteBase \/$/m, `  RewriteBase ${siteBase}`));
+  if (!/^ErrorDocument 404 \/_404\.html$/m.test(htaccess)) throw new Error('prerender-meta: ErrorDocument line not found in .htaccess');
+  let out = htaccess
+    .replace(/^  RewriteBase \/$/m, `  RewriteBase ${siteBase}`)
+    .replace(/^ErrorDocument 404 \/_404\.html$/m, `ErrorDocument 404 ${siteBase}_404.html`);
+  // A preview copy (e.g. /preview/) is a duplicate of the real site: keep
+  // it out of search results entirely.
+  if (siteBase !== '/') {
+    out += '\n# Preview build: never index this copy.\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n';
+  }
+  writeFileSync(htaccessPath, out);
 }
 
 console.log(`prerender-meta: wrote ${count} route-specific index.html files plus _404.html under ${distDir}/`);

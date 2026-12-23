@@ -22,6 +22,10 @@
   </FilesMatch>
 </IfModule>
 
+# The Page Not Found page shown with every 404. scripts/prerender-meta.mjs
+# rewrites this path for preview builds (/preview/_404.html).
+ErrorDocument 404 /_404.html
+
 # All rewrite rules live in one block so their order is explicit.
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -63,19 +67,23 @@
   RewriteCond %{REQUEST_FILENAME}.webp -f
   RewriteRule ^(.+\.jpe?g)$ $1.webp [NC,T=image/webp,L]
 
-  # Fallback: every real page is its own folder now, so anything that
-  # isn't a real file or directory is a missing page. Serve the prerendered
-  # "Page Not Found" page (noindex in its static HTML); the app's
-  # client-side routing (App.tsx) still takes over once it loads.
-  #
-  # A tighter, whitelist-based version of this rule plus an ErrorDocument
-  # 404 directive (so unknown paths get a real HTTP 404 status instead of
-  # this 200) was tried and reverted — it broke the live homepage itself
-  # on this host. Revisit with cautious, incremental testing against the
-  # /preview/ subfolder first.
+  # /index.html and /grandeur/index.html are the same pages as / and
+  # /grandeur/ — send them to the clean address so search engines see one
+  # URL per page. THE_REQUEST is the browser's original request line, so
+  # Apache's own internal index.html lookups don't trigger this.
+  RewriteCond %{THE_REQUEST} ^\S+\s(/(?:\S*/)?)index\.html[?\s]
+  RewriteRule ^ https://%{HTTP_HOST}%1 [R=301,L]
+
+  # Fallback: every real page is its own folder, so anything that isn't a
+  # real file or directory is a missing page. Answer with a real 404 status
+  # (search engines drop the old address instead of flagging a "soft 404")
+  # and show the prerendered Page Not Found page via ErrorDocument below.
+  # (An earlier, bigger version of this — a whitelist of page names — broke
+  # the live homepage and was reverted; this one only touches requests the
+  # old rule already sent to _404.html.)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^ _404.html [L]
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # Caches must keep the JPEG and WebP answers for the same URL apart.
