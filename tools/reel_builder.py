@@ -431,5 +431,23 @@ REELS["pine_woods_two_homes"] = dict(
     cta_url="landrhomes.com/pine-woods",
 )
 
+# Reel 25 (post Dec 31, 2026 / Jan 1, 2027): Happy New Year. Evening shots
+# plus the butler's pantry champagne; same photos as reels 14-16 and 23.
+REELS["grandeur_new_year"] = dict(
+    _GR,
+    hook=(HS + "Front Exterior Holiday 12-23-26.jpeg", 0.46, 0.56),
+    hook_lines=["New year.", "New address."],
+    rooms=[
+        (HS + "Holiday Exterior Twilight 12-17-26.jpeg", 0.50, 0.62, "Falcon Estates  \u00b7  Rochester Hills", "Ring It In at Home"),
+        (HS + "Butlers Pantry.jpeg", 0.00, 0.08, "The Butler's Pantry", "Champagne Is Chilled"),
+        (HS + "Family Room Holiday.jpg", 0.04, 0.18, "The Family Room", "Countdown by the Fire"),
+        (HS + "Dining Room Holiday.jpg", 0.58, 0.46, "The Dining Room", "Raise a Glass"),
+        (HS + "Primary Suite -2nd angle.jpeg", 0.52, 0.66, "The Primary Suite", "Sleep In on New Year's Day"),
+    ],
+    greeting=["Happy New Year", "from our family to yours.",
+              "Wishing you a bright", "and happy 2027."],
+    end_bg=HS + "Holiday Exterior Rear 12-16-26.jpeg", end_bg_x=0.6,
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")

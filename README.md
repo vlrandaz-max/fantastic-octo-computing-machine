@@ -380,3 +380,32 @@ Sixth holiday reel. Opens on "The lights are up. Come on in." with the facts ove
 **Pin as first comment:** First stop when you walk in: the cookie tray or the fireplace?
 
 **DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+## 25. `grandeur_new_year.mp4` — New year. New address. (post December 31 or January 1)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Happy New Year reel. Opens on "New year. New address." with the facts over the holiday front at dusk (`Front Exterior Holiday 12-23-26.jpeg`), then Ring It In at Home (the snowy twilight front aerial), Champagne Is Chilled (butler's pantry, champagne and flutes on the counter), Countdown by the Fire (family room), Raise a Glass (dining room set with candles), Sleep In on New Year's Day (primary suite), and the L&R Homes "Happy New Year … Wishing you a bright and happy 2027" card over the glowing back of the house, with the tour call to action. 16.4 seconds, 1080×1920; use frame 1 as the cover. Reel 23 opens on the same front photo with different words; post this one about a week later.
+
+**Instagram (caption + hashtags, paste as one):**
+```
+New year, new address? The Grandeur is ready to ring it in: champagne chilled in the butler's pantry, a fireplace for the countdown, a dining room set for a toast, and a primary suite made for sleeping in on New Year's Day. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy New Year from all of us at L&R Homes — wishing you a bright and happy 2027. Comment or DM "TOUR" for a private showing.
+
+Snow and holiday décor virtually staged.
+
+#HappyNewYear #FalconEstates #RochesterHillsMI #NewYearNewHome #MoveInReady
+```
+
+**Facebook (caption + hashtags, paste as one):**
+```
+New year, new address? The Grandeur is ready to ring it in: champagne chilled in the butler's pantry, a fireplace for the countdown, a dining room set for a toast, and a primary suite made for sleeping in on New Year's Day. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy New Year from all of us at L&R Homes — wishing you a bright and happy 2027. Comment or DM "TOUR" for a private showing.
+
+Snow and holiday décor virtually staged.
+
+#HappyNewYear #NewYearNewHome #HappyNewYear2027 #NewYearsEve #CheersTo2027 #ButlersPantry #WinterHome #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate
+```
+
+**Pin as first comment:** New Year's Eve plans: out on the town, or countdown by the fire?
+
+**DM automation:** trigger — "Happy New Year from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. Start the new year with a private tour: [calendar link]"
