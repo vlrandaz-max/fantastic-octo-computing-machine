@@ -452,7 +452,7 @@ REELS["grandeur_new_year"] = dict(
 # Reel 26 (post Dec 27-30, 2026): the week between Christmas and New Year.
 REELS["grandeur_week_between"] = dict(
     _GR,
-    hook=(HS + "Holiday Exterior Rear 12-16-26.jpeg", 0.62, 0.52),
+    hook=(HS + "Front Exterior Holiday 12-23-26.jpeg", 0.56, 0.46),
     hook_lines=["Nobody knows", "what day it is."],
     rooms=[
         (HS + "Primary Suite 1.jpg", 0.56, 0.66, "The Primary Suite", "Pajamas Till Noon"),
