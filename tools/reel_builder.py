@@ -449,5 +449,22 @@ REELS["grandeur_new_year"] = dict(
     end_bg=HS + "Holiday Exterior Rear 12-16-26.jpeg", end_bg_x=0.6,
 )
 
+# Reel 26 (post Dec 27-30, 2026): the week between Christmas and New Year.
+REELS["grandeur_week_between"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior Rear 12-16-26.jpeg", 0.62, 0.52),
+    hook_lines=["Nobody knows", "what day it is."],
+    rooms=[
+        (HS + "Primary Suite 1.jpg", 0.56, 0.66, "The Primary Suite", "Pajamas Till Noon"),
+        (HS + "Coffee Station.jpeg", 0.50, 0.50, "Primary Closet Coffee Nook", "Cocoa, Round Three"),
+        (HS + "Kitchen Holiday 2.jpg", 0.66, 0.54, "The Kitchen Island", "Cookies Count as Breakfast"),
+        (HS + "Family Room Holiday.jpg", 0.06, 0.20, "The Family Room", "Movie Marathon, Day Three"),
+        (HS + "Flex room.jpeg", 0.30, 0.55, "The Flex Room", "Thank-You Notes Can Wait"),
+    ],
+    greeting=["Happy Holidays", "from our family to yours.",
+              "Enjoy the week in between \u2014", "a happy new year is almost here."],
+    end_bg=HS + "Holiday Exterior 12-16-26.jpeg", end_bg_x=0.5,
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")

@@ -409,3 +409,32 @@ Snow and holiday décor virtually staged.
 **Pin as first comment:** New Year's Eve plans: out on the town, or countdown by the fire?
 
 **DM automation:** trigger — "Happy New Year from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. Start the new year with a private tour: [calendar link]"
+
+## 26. `grandeur_week_between.mp4` — Nobody knows what day it is (post December 27–30)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+For the week between Christmas and New Year. Opens on "Nobody knows what day it is." with the facts over the back of the house at twilight (`Holiday Exterior Rear 12-16-26.jpeg`), then Pajamas Till Noon (primary suite, plaid throw on the bed), Cocoa, Round Three (primary closet coffee nook), Cookies Count as Breakfast (kitchen island), Movie Marathon, Day Three (family room), Thank-You Notes Can Wait (flex room desk), and the L&R Homes "Happy Holidays … Enjoy the week in between — a happy new year is almost here" card over the snowy morning aerial, with the tour call to action. 16.4 seconds, 1080×1920; use frame 1 as the cover. Post before reel 25 (New Year).
+
+**Instagram (caption + hashtags, paste as one):**
+```
+That week between the holidays when nobody knows what day it is. Pajamas till noon in the primary suite, cocoa from the coffee nook built into the closet, cookies for breakfast at the island, a movie marathon by the fire — and the thank-you notes can wait. The Grandeur: 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+
+Snow and holiday décor virtually staged.
+
+#HappyHolidays #FalconEstates #RochesterHillsMI #CozyHome #MoveInReady
+```
+
+**Facebook (caption + hashtags, paste as one):**
+```
+That week between the holidays when nobody knows what day it is. Pajamas till noon in the primary suite, cocoa from the coffee nook built into the closet, cookies for breakfast at the island, a movie marathon by the fire — and the thank-you notes can wait. The Grandeur: 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+
+Snow and holiday décor virtually staged.
+
+#HappyHolidays #CozyHome #CozySeason #WinterHome #HolidayWeek #HomeForTheHolidays #CoffeeNook #PrimarySuite #MoveInReady #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate
+```
+
+**Pin as first comment:** Be honest — what day did you think it was today?
+
+**DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
