@@ -415,7 +415,7 @@ Snow and holiday décor virtually staged.
 - [ ] Posted to IG
 - [ ] Posted to FB
 
-For the week between Christmas and New Year. Opens on "Nobody knows what day it is." with the facts over the holiday front at dusk (`Front Exterior Holiday 12-23-26.jpeg`; swap in a new daytime-snow opener if one is made), then Pajamas Till Noon (primary suite, plaid throw on the bed), Cocoa, Round Three (primary closet coffee nook), Cookies Count as Breakfast (kitchen island), Movie Marathon, Day Three (family room), Thank-You Notes Can Wait (flex room desk), and the L&R Homes "Happy Holidays … Enjoy the week in between — a happy new year is almost here" card over the snowy morning aerial, with the tour call to action. 16.4 seconds, 1080×1920; use frame 1 as the cover. Post before reel 25 (New Year).
+For the week between Christmas and New Year. Opens on "Nobody knows what day it is." with the facts over a new twilight drone shot of the front (`Front Exterior Holiday 12-27-26.jpeg`: fresh snow, every gable lit, the front-yard tree wrapped in lights; made from the summer drone photo with the yard signs removed and checked against it — no other reel uses this view), then Pajamas Till Noon (primary suite, plaid throw on the bed), Cocoa, Round Three (primary closet coffee nook), Cookies Count as Breakfast (kitchen island), Movie Marathon, Day Three (family room), Thank-You Notes Can Wait (flex room desk), and the L&R Homes "Happy Holidays … Enjoy the week in between — a happy new year is almost here" card over the snowy morning aerial, with the tour call to action. 16.4 seconds, 1080×1920; use frame 1 as the cover. Post before reel 25 (New Year).
 
 **Instagram (caption + hashtags, paste as one):**
 ```
