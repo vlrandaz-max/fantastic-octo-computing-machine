@@ -438,3 +438,32 @@ Snow and holiday décor virtually staged.
 **Pin as first comment:** Be honest — what day did you think it was today?
 
 **DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"
+
+## 27. `grandeur_snow_day.mp4` — No alarms. No plans. Just snow. (post December 28–30)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+One snow day at The Grandeur, morning to night. Opens on "No alarms. No plans. Just snow." with the facts over the new sunny snow-day drone shot (`Holiday Exterior Daylight 12-27-26.jpeg`, snowman by the boulders), then Morning · Watch It Come Down (primary sitting area), Afternoon · Something in the Oven (prep kitchen cookie trays), Golden Hour · The Snow Turns Gold (`Holiday Exterior GH 12-27-26.jpeg`), Evening · Dinner by Candlelight (dining room), Nightfall · Lights On, Snow Day Done (`Holiday Exterior Twilight 12-27-26.jpeg`), and the L&R Homes "Happy Holidays … Enjoy every snow day — a happy new year is almost here" card with the tour call to action. 18.4 seconds, 1080×1920; use frame 1 as the cover. The three drone shots are Gemini versions of the wide summer drone photo (Dec 27), yard signs removed, checked against the original; the woods on the left are neighboring land — don't call them the preserve.
+
+**Instagram (caption + hashtags, paste as one):**
+```
+No alarms. No plans. Just snow. One snow day at The Grandeur, start to finish: watching it come down from the primary sitting area, something in the oven in the prep kitchen, the snow turning gold at sunset, dinner by candlelight, and every light on by nightfall. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+
+Snow and holiday décor virtually staged.
+
+#SnowDay #LuxuryHomes #RochesterHillsMI #CozyHome #MoveInReady
+```
+
+**Facebook (caption + hashtags, paste as one):**
+```
+No alarms. No plans. Just snow. One snow day at The Grandeur, start to finish: watching it come down from the primary sitting area, something in the oven in the prep kitchen, the snow turning gold at sunset, dinner by candlelight, and every light on by nightfall. 4 bed, 4.5 bath, 4,170 sq ft, move-in ready in Falcon Estates, Rochester Hills. Happy holidays from all of us at L&R Homes. Comment or DM "TOUR" for a private showing.
+
+Snow and holiday décor virtually staged.
+
+#SnowDay #HappyHolidays #CozyHome #CozySeason #WinterHome #MichiganWinter #GoldenHour #HomeForTheHolidays #MoveInReady #LuxuryHomes #LuxuryRealEstate #NewConstructionHomes #FalconEstates #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #LRHomes #CraftsmanshipMatters #CustomHomeBuilder #OaklandCountyRealEstate
+```
+
+**Pin as first comment:** Morning, golden hour or nightfall — which version of The Grandeur is your favorite?
+
+**DM automation:** trigger — "Happy holidays from L&R Homes! Want the private video tour + spec sheet for The Grandeur? Reply YES." · YES reply — "Here's The Grandeur's full brochure + floor plans: [link]. We'd love to show you around before the new year: [calendar link]"

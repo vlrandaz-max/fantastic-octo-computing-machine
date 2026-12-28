@@ -468,5 +468,23 @@ REELS["grandeur_week_between"] = dict(
     end_bg=HS + "Holiday Exterior 12-16-26.jpeg", end_bg_x=0.5,
 )
 
+# Reel 27 (post Dec 28-30, 2026): one snow day, morning to night. Openers are
+# Gemini versions of the wide summer drone photo (signs removed, checked).
+REELS["grandeur_snow_day"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior Daylight 12-27-26.jpeg", 0.44, 0.54),
+    hook_lines=["No alarms. No plans.", "Just snow."],
+    rooms=[
+        (HS + "Primary Sitting Area.jpeg", 0.60, 0.76, "Morning  \u00b7  Primary Sitting Area", "Watch It Come Down"),
+        (HS + "Kitchen Holiday Prep.jpeg", 0.30, 0.46, "Afternoon  \u00b7  The Prep Kitchen", "Something in the Oven"),
+        (HS + "Holiday Exterior GH 12-27-26.jpeg", 0.44, 0.54, "Golden Hour  \u00b7  Falcon Estates", "The Snow Turns Gold"),
+        (HS + "Dining Room Holiday.jpg", 0.56, 0.44, "Evening  \u00b7  The Dining Room", "Dinner by Candlelight"),
+        (HS + "Holiday Exterior Twilight 12-27-26.jpeg", 0.54, 0.44, "Nightfall  \u00b7  Rochester Hills", "Lights On, Snow Day Done"),
+    ],
+    greeting=["Happy Holidays", "from our family to yours.",
+              "Enjoy every snow day \u2014", "a happy new year is almost here."],
+    end_bg=HS + "Holiday Exterior Twilight 12-27-26.jpeg", end_bg_x=0.5,
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")
