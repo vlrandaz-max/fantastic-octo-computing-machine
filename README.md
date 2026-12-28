@@ -480,3 +480,61 @@ Both Pine Woods homes in one holiday reel. Opens on "Two new homes. One street."
 **Pin as first comment:** The Majestic or The Heritage — which one would you tour first?
 
 **DM automation:** trigger — "Happy holidays from Town Properties! Want the private video tours + spec sheets for The Majestic and The Heritage? Reply YES." · YES reply — "Here are the brochures + floor plans for both homes: [link]. We'd love to show you around before the new year: [calendar link]"
+
+## 28. `pine_woods_new_year.mp4` — A fresh start for the new year (post December 31 or January 1)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+Happy New Year reel for both Pine Woods homes. Opens on "A fresh start for the new year." over The Heritage's angled snowy front (lit birch, garland on the arched entry) with **Two Homes · Immediate Occupancy** on screen, then Ready When You Are (The Majestic's front, 3 bed · 3.1 bath), New Year's Day Brunch (The Majestic's breakfast nook), Room for New Traditions (The Heritage's dinette, 4 bed · 3 bath), Countdown by the Fire (The Heritage's family room), Your New Address (The Heritage's front entry), and the Town Properties "Happy New Year … Wishing you a bright and happy 2027" card with landrhomes.com/pine-woods. 16.4 seconds, 1080×1920; use frame 1 as the cover. Non-denominational and no alcohol shown or mentioned (mosque next door); only photos and framings already cleared for reels 19–24.
+
+**Instagram (caption + hashtags, paste as one):**
+```
+A fresh start for the new year — and two new homes ready for it. The Majestic: 3 bed, 3.1 bath, 2,662 sq ft, with a first-floor primary suite and a sunny breakfast nook for New Year's Day brunch. The Heritage: 4 bed, 3 bath, 3,143 sq ft, with room for new traditions and a fireplace for the countdown. Both ready for immediate occupancy in Pine Woods, Rochester Hills. Happy New Year from all of us at Town Properties — wishing you a bright and happy 2027. Comment or DM "TOUR" to see one or both.
+
+Snow and seasonal décor virtually staged.
+
+#HappyNewYear #PineWoodsRochesterHills #RochesterHillsMI #NewYearNewHome #ImmediateOccupancy
+```
+
+**Facebook (caption + hashtags, paste as one):**
+```
+A fresh start for the new year — and two new homes ready for it. The Majestic: 3 bed, 3.1 bath, 2,662 sq ft, with a first-floor primary suite and a sunny breakfast nook for New Year's Day brunch. The Heritage: 4 bed, 3 bath, 3,143 sq ft, with room for new traditions and a fireplace for the countdown. Both ready for immediate occupancy in Pine Woods, Rochester Hills. Happy New Year from all of us at Town Properties — wishing you a bright and happy 2027. Comment or DM "TOUR" to see one or both.
+
+Snow and seasonal décor virtually staged.
+
+#HappyNewYear #HappyNewYear2027 #NewYearNewHome #FreshStart #WinterHome #NewConstructionHomes #ImmediateOccupancy #MoveInReady #FirstFloorPrimary #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #HomeBuildersMichigan #OaklandCountyRealEstate
+```
+
+**Pin as first comment:** New year, new address — The Majestic or The Heritage?
+
+**DM automation:** trigger — "Happy New Year from Town Properties! Want the private video tours + spec sheets for The Majestic and The Heritage? Reply YES." · YES reply — "Here are the brochures + floor plans for both homes: [link]. Start the new year with a private tour: [calendar link]"
+
+## 29. `pine_woods_week_between.mp4` — The slowest week of the year (post December 28–30)
+
+- [ ] Posted to IG
+- [ ] Posted to FB
+
+For the week between the holidays, both Pine Woods homes. Opens on "The slowest week of the year." over The Heritage's snowy front entry with **Two Homes · Immediate Occupancy** on screen, then Sleep In, Again (The Majestic's first-floor primary, framed on the bed side), Coffee, Refilled (The Majestic's breakfast nook), Cookies for Lunch (The Heritage's kitchen), Something Simmering (The Majestic's kitchen), Boots Off, Staying In (The Heritage's drop zone), and the Town Properties "Happy Holidays … Enjoy the week in between — a happy new year is almost here" card with landrhomes.com/pine-woods. 16.4 seconds, 1080×1920; use frame 1 as the cover. Same rules as reel 28. Post before reel 28.
+
+**Instagram (caption + hashtags, paste as one):**
+```
+The slowest week of the year, and we're here for it. Sleeping in at The Majestic's first-floor primary suite, coffee refilled in the breakfast nook, cookies for lunch at The Heritage's kitchen island, something simmering on the stove, and boots off at the drop zone because nobody's going anywhere. Two new homes in Pine Woods, Rochester Hills — The Majestic (3 bed, 3.1 bath) and The Heritage (4 bed, 3 bath) — both ready for immediate occupancy. Happy holidays from all of us at Town Properties. Comment or DM "TOUR" to see one or both.
+
+Snow and seasonal décor virtually staged.
+
+#HappyHolidays #PineWoodsRochesterHills #RochesterHillsMI #CozyHome #ImmediateOccupancy
+```
+
+**Facebook (caption + hashtags, paste as one):**
+```
+The slowest week of the year, and we're here for it. Sleeping in at The Majestic's first-floor primary suite, coffee refilled in the breakfast nook, cookies for lunch at The Heritage's kitchen island, something simmering on the stove, and boots off at the drop zone because nobody's going anywhere. Two new homes in Pine Woods, Rochester Hills — The Majestic (3 bed, 3.1 bath) and The Heritage (4 bed, 3 bath) — both ready for immediate occupancy. Happy holidays from all of us at Town Properties. Comment or DM "TOUR" to see one or both.
+
+Snow and seasonal décor virtually staged.
+
+#HappyHolidays #SeasonsGreetings #CozyHome #CozySeason #WinterHome #HomeForTheHolidays #MichiganWinter #NewConstructionHomes #ImmediateOccupancy #MoveInReady #FirstFloorPrimary #PineWoodsRochesterHills #TownPropertiesLLC #RochesterHillsMI #OaklandCountyMI #MetroDetroitHomes #PureMichigan #MichiganRealEstate #HomeBuildersMichigan #OaklandCountyRealEstate
+```
+
+**Pin as first comment:** This week's plans: sleep in, or cookies for lunch?
+
+**DM automation:** trigger — "Happy holidays from Town Properties! Want the private video tours + spec sheets for The Majestic and The Heritage? Reply YES." · YES reply — "Here are the brochures + floor plans for both homes: [link]. We'd love to show you around before the new year: [calendar link]"

@@ -431,5 +431,103 @@ REELS["pine_woods_two_homes"] = dict(
     cta_url="landrhomes.com/pine-woods",
 )
 
+# Reel 25 (post Dec 31, 2026 / Jan 1, 2027): Happy New Year. Evening shots
+# plus the butler's pantry champagne; same photos as reels 14-16 and 23.
+REELS["grandeur_new_year"] = dict(
+    _GR,
+    hook=(HS + "Front Exterior Holiday 12-23-26.jpeg", 0.46, 0.56),
+    hook_lines=["New year.", "New address."],
+    rooms=[
+        (HS + "Holiday Exterior Twilight 12-17-26.jpeg", 0.50, 0.62, "Falcon Estates  \u00b7  Rochester Hills", "Ring It In at Home"),
+        (HS + "Butlers Pantry.jpeg", 0.00, 0.08, "The Butler's Pantry", "Champagne Is Chilled"),
+        (HS + "Family Room Holiday.jpg", 0.04, 0.18, "The Family Room", "Countdown by the Fire"),
+        (HS + "Dining Room Holiday.jpg", 0.58, 0.46, "The Dining Room", "Raise a Glass"),
+        (HS + "Primary Suite -2nd angle.jpeg", 0.52, 0.66, "The Primary Suite", "Sleep In on New Year's Day"),
+    ],
+    greeting=["Happy New Year", "from our family to yours.",
+              "Wishing you a bright", "and happy 2027."],
+    end_bg=HS + "Holiday Exterior Rear 12-16-26.jpeg", end_bg_x=0.6,
+)
+
+# Reel 26 (post Dec 27-30, 2026): the week between Christmas and New Year.
+# Opener: Gemini twilight/snow version of the summer front drone photo, yard
+# signs removed, checked against the original (Dec 27).
+REELS["grandeur_week_between"] = dict(
+    _GR,
+    hook=(HS + "Front Exterior Holiday 12-27-26.jpeg", 0.40, 0.54),
+    hook_lines=["Nobody knows", "what day it is."],
+    rooms=[
+        (HS + "Primary Suite 1.jpg", 0.56, 0.66, "The Primary Suite", "Pajamas Till Noon"),
+        (HS + "Coffee Station.jpeg", 0.50, 0.50, "Primary Closet Coffee Nook", "Cocoa, Round Three"),
+        (HS + "Kitchen Holiday 2.jpg", 0.66, 0.54, "The Kitchen Island", "Cookies Count as Breakfast"),
+        (HS + "Family Room Holiday.jpg", 0.06, 0.20, "The Family Room", "Movie Marathon, Day Three"),
+        (HS + "Flex room.jpeg", 0.30, 0.55, "The Flex Room", "Thank-You Notes Can Wait"),
+    ],
+    greeting=["Happy Holidays", "from our family to yours.",
+              "Enjoy the week in between \u2014", "a happy new year is almost here."],
+    end_bg=HS + "Holiday Exterior 12-16-26.jpeg", end_bg_x=0.5,
+)
+
+# Reel 27 (post Dec 28-30, 2026): one snow day, morning to night. Openers are
+# Gemini versions of the wide summer drone photo (signs removed, checked).
+REELS["grandeur_snow_day"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior Daylight 12-27-26.jpeg", 0.44, 0.54),
+    hook_lines=["No alarms. No plans.", "Just snow."],
+    rooms=[
+        (HS + "Primary Sitting Area.jpeg", 0.60, 0.76, "Morning  \u00b7  Primary Sitting Area", "Watch It Come Down"),
+        (HS + "Kitchen Holiday Prep.jpeg", 0.30, 0.46, "Afternoon  \u00b7  The Prep Kitchen", "Something in the Oven"),
+        (HS + "Holiday Exterior GH 12-27-26.jpeg", 0.44, 0.54, "Golden Hour  \u00b7  Falcon Estates", "The Snow Turns Gold"),
+        (HS + "Dining Room Holiday.jpg", 0.56, 0.44, "Evening  \u00b7  The Dining Room", "Dinner by Candlelight"),
+        (HS + "Holiday Exterior Twilight 12-27-26.jpeg", 0.54, 0.44, "Nightfall  \u00b7  Rochester Hills", "Lights On, Snow Day Done"),
+    ],
+    greeting=["Happy Holidays", "from our family to yours.",
+              "Enjoy every snow day \u2014", "a happy new year is almost here."],
+    end_bg=HS + "Holiday Exterior Twilight 12-27-26.jpeg", end_bg_x=0.5,
+)
+
+# Reel 28 (post Dec 31, 2026 / Jan 1, 2027): Pine Woods Happy New Year.
+# Non-denominational (mosque next door) and no alcohol shown or mentioned;
+# only photos/framings already cleared for reels 19-22 and 24.
+REELS["pine_woods_new_year"] = dict(
+    _TOWN,
+    hook=(HE + "Front Angled.jpeg", 0.30, 0.42),
+    hook_eyebrow="Pine Woods  \u00b7  Rochester Hills, MI",
+    hook_lines=["A fresh start", "for the new year."],
+    hook_facts="Two Homes  \u00b7  Immediate Occupancy",
+    rooms=[
+        (MS + "Holiday Exterior.jpg", 0.52, 0.40, "The Majestic  \u00b7  3 Bed  \u00b7  3.1 Bath", "Ready When You Are"),
+        (MS + "Breakfast Nook Holiday.jpg", 0.10, 0.24, "The Majestic  \u00b7  Breakfast Nook", "New Year's Day Brunch"),
+        (HE + "Dinette+Family room.jpeg", 0.30, 0.44, "The Heritage  \u00b7  4 Bed  \u00b7  3 Bath", "Room for New Traditions"),
+        (HE + "Family Room.jpeg", 0.64, 0.78, "The Heritage  \u00b7  Family Room", "Countdown by the Fire"),
+        (HE + "Front Straight.jpeg", 0.12, 0.26, "Pine Woods  \u00b7  Rochester Hills", "Your New Address"),
+    ],
+    greeting=["Happy New Year", "from our family to yours.",
+              "Wishing you a bright", "and happy 2027."],
+    end_bg=MS + "Holiday Exterior.jpg", end_bg_x=0.42,
+    cta_url="landrhomes.com/pine-woods",
+)
+
+# Reel 29 (post Dec 28-30, 2026): Pine Woods, the week between the holidays.
+# Same rules as reel 28.
+REELS["pine_woods_week_between"] = dict(
+    _TOWN,
+    hook=(HE + "Front Straight.jpeg", 0.18, 0.30),
+    hook_eyebrow="Pine Woods  \u00b7  Rochester Hills, MI",
+    hook_lines=["The slowest week", "of the year."],
+    hook_facts="Two Homes  \u00b7  Immediate Occupancy",
+    rooms=[
+        (MS + "Primary Bedroom Holiday.jpg", 1.0, 0.95, "The Majestic  \u00b7  First-Floor Primary", "Sleep In, Again"),
+        (MS + "Breakfast Nook Holiday2.jpg", 0.08, 0.24, "The Majestic  \u00b7  Breakfast Nook", "Coffee, Refilled"),
+        (HE + "Kitchen.jpeg", 0.68, 0.80, "The Heritage  \u00b7  The Kitchen", "Cookies for Lunch"),
+        (MS + "Kitchen Holiday.jpg", 0.86, 0.70, "The Majestic  \u00b7  The Kitchen", "Something Simmering"),
+        (HE + "Drop Zone.jpeg", 0.00, 0.14, "The Heritage  \u00b7  Drop Zone", "Boots Off, Staying In"),
+    ],
+    greeting=["Happy Holidays", "from our family to yours.",
+              "Enjoy the week in between \u2014", "a happy new year is almost here."],
+    end_bg=HE + "Front Angled.jpeg", end_bg_x=0.4,
+    cta_url="landrhomes.com/pine-woods",
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")
