@@ -486,5 +486,23 @@ REELS["grandeur_snow_day"] = dict(
     end_bg=HS + "Holiday Exterior Twilight 12-27-26.jpeg", end_bg_x=0.5,
 )
 
+# Reel 30 (post Jan 1, 2027): second Happy New Year reel, different from reel
+# 25 -- wide twilight drone opener and rooms reel 25 didn't use.
+REELS["grandeur_new_chapter"] = dict(
+    _GR,
+    hook=(HS + "Holiday Exterior Twilight 12-27-26.jpeg", 0.44, 0.54),
+    hook_lines=["Here's to", "a new chapter."],
+    rooms=[
+        (HS + "Front Exterior Holiday 12-27-26.jpeg", 0.40, 0.52, "Falcon Estates  \u00b7  Rochester Hills", "Lights On Till Midnight"),
+        (HS + "Foyer Staged.jpg", 0.50, 0.58, "The Foyer", "Come In from the Cold"),
+        (HS + "Holiday Kitchen-Nook-Family2.jpg", 0.44, 0.30, "The Kitchen", "Midnight Snacks, Ready"),
+        (HS + "Primary Sitting Area.jpeg", 0.76, 0.60, "The Primary Sitting Area", "Write Your Resolutions"),
+        (HS + "Coffee Station.jpeg", 0.50, 0.50, "Primary Closet Coffee Nook", "First Coffee of 2027"),
+    ],
+    greeting=["Happy New Year", "from our family to yours.",
+              "Here's to a bright", "and happy 2027."],
+    end_bg=HS + "Holiday Exterior GH 12-27-26.jpeg", end_bg_x=0.5,
+)
+
 if __name__ == "__main__":
     build(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == "preview")
